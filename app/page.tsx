@@ -5,6 +5,8 @@ import { FrownOutlined, SmileOutlined } from '@ant-design/icons';
 import { Slider, SliderSingleProps } from 'antd';
 import { Inter } from 'next/font/google'
 
+import { Estimate, MAX_LEVEL, getPoints, getStatus } from '@/lib/estimate'
+
 const inter = Inter({ subsets: ['latin'] })
 
 const MESSAGES = {
@@ -36,24 +38,13 @@ const RANGE_OPTIONS = [
   { value: 5, label: 'Máxima' }
 ]
 
-const MATRIX = [
-  [1, 2, 3, 5, 8],
-  [2, 3, 5, 8, 13],
-  [3, 5, 8, 13, 20],
-  [5, 8, 13, 20, 40],
-  [8, 13, 20, 40, 100],
-];
-
-const LIMIT_POINTS_TO_UNCERTAINTY = 3
-
-const LIMIT_POINTS_TO_COMPLEXITY = 3
+const STATUS_COLORS = {
+  complexityHigh: 'bg-red-200',
+  uncertaintyHigh: 'bg-yellow-200',
+  ok: 'bg-green-200',
+}
 
 type FormProps = {};
-
-type FormData = {
-  uncertainty: number;
-  complexity: number;
-};
 
 const IconSlider: React.FC<SliderSingleProps> = (props) => {
   const { max, min, value } = props;
@@ -71,14 +62,14 @@ const IconSlider: React.FC<SliderSingleProps> = (props) => {
 };
 
 const Home: React.FC<FormProps> = () => {
-  const [formData, setFormData] = useState<FormData>({
+  const [formData, setFormData] = useState<Estimate>({
     uncertainty: 0,
     complexity: 0,
   });
 
   const handleInputChange = (
     value: number,
-    field: keyof FormData
+    field: keyof Estimate
   ) => {
     setFormData({
       ...formData,
@@ -86,40 +77,18 @@ const Home: React.FC<FormProps> = () => {
     });
   };
 
-  const result = MATRIX[formData.uncertainty][formData.complexity];
+  const result = getPoints(formData)
+
+  const status = getStatus(formData)
 
   const formatter = (value: any) => RANGE_OPTIONS[value].label;
-
-  const description = () => {
-    if (formData.complexity >= LIMIT_POINTS_TO_COMPLEXITY) {
-      return MESSAGES.description.get('complexityHigh')
-    }
-
-    if (formData.uncertainty >= LIMIT_POINTS_TO_UNCERTAINTY) {
-      return MESSAGES.description.get('uncertaintyHigh')
-    }
-
-    return MESSAGES.description.get('ok')
-  }
-
-  const contextBackgroundColorClass = () => {
-    if (formData.complexity >= LIMIT_POINTS_TO_COMPLEXITY) {
-      return 'bg-red-200'
-    }
-
-    if (formData.uncertainty >= LIMIT_POINTS_TO_UNCERTAINTY) {
-      return 'bg-yellow-200'
-    }
-
-    return 'bg-green-200'
-  }
 
   return (
     <main className={`min-h-screen text-center bg-white ${inter.className}`}>
       {
         MESSAGES.points.get(result) &&
         <section
-          className={`grid content-center ${contextBackgroundColorClass()}`}
+          className={`grid content-center ${STATUS_COLORS[status]}`}
           style={{ gridArea: 'result' }}
         >
           <p className="leading-normal text-8xl">
@@ -129,7 +98,7 @@ const Home: React.FC<FormProps> = () => {
             {MESSAGES.points.get(result)?.title}
           </p>
           <p className="max-w-2xl mx-auto text-3xl leading-snug line">
-            {description()}
+            {MESSAGES.description.get(status)}
           </p>
         </section>
       }
@@ -144,7 +113,7 @@ const Home: React.FC<FormProps> = () => {
             {MESSAGES.uncertainty}
           </p>
           <IconSlider
-            min={0} max={4}
+            min={0} max={MAX_LEVEL}
             value={formData.uncertainty}
             tooltip={{ formatter }}
             onChange={value => handleInputChange(value, 'uncertainty')}
@@ -156,7 +125,7 @@ const Home: React.FC<FormProps> = () => {
             {MESSAGES.complexity}
           </p>
           <IconSlider
-            min={0} max={4}
+            min={0} max={MAX_LEVEL}
             value={formData.complexity}
             tooltip={{ formatter }}
             onChange={value => handleInputChange(value, 'complexity')}
