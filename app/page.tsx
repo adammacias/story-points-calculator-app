@@ -48,9 +48,9 @@ const IconSlider: React.FC<SliderSingleProps> = (props) => {
 
   return (
     <div className="icon-wrapper">
-      <SmileOutlined className={preColorCls} />
+      <SmileOutlined aria-hidden className={preColorCls} />
       <Slider {...props} />
-      <FrownOutlined className={nextColorCls} />
+      <FrownOutlined aria-hidden className={nextColorCls} />
     </div>
   );
 };
@@ -77,13 +77,17 @@ const Home: React.FC<FormProps> = () => {
 
   return (
     <main className={`min-h-dvh text-center bg-white ${inter.className}`}>
+      <h1 className="sr-only">Calculadora de Story Points</h1>
+
       {
         MESSAGES.points.get(result) &&
         <section
+          role="status"
+          aria-label="Resultado"
           className={`grid content-center gap-2 px-6 py-8 ${STATUS_COLORS[status]}`}
           style={{ gridArea: 'result' }}
         >
-          <p className="leading-normal text-7xl sm:text-8xl">
+          <p aria-hidden className="leading-normal text-7xl sm:text-8xl">
             {MESSAGES.points.get(result)?.icon}
           </p>
           <p className="text-4xl font-bold leading-normal sm:text-5xl">
@@ -101,7 +105,7 @@ const Home: React.FC<FormProps> = () => {
         className='grid content-center w-full max-w-[800px] gap-8 px-6 py-8 justify-self-center sm:gap-12'
         style={{ gridArea: 'form' }}
       >
-        <fieldset>
+        <div>
           <p className="mb-4 text-2xl">
             {MESSAGES.uncertainty}: <strong>{LEVEL_LABELS[formData.uncertainty]}</strong>
           </p>
@@ -109,14 +113,16 @@ const Home: React.FC<FormProps> = () => {
             min={0} max={MAX_LEVEL}
             value={formData.uncertainty}
             tooltip={{ open: false }}
+            ariaLabelForHandle={MESSAGES.uncertainty}
+            ariaValueTextFormatterForHandle={value => `${LEVEL_LABELS[value]}. ${LEVEL_EXAMPLES.uncertainty[value]}`}
             onChange={value => handleInputChange(value, 'uncertainty')}
           />
           <p className="mt-4 text-base text-gray-600 min-h-12">
             {LEVEL_EXAMPLES.uncertainty[formData.uncertainty]}
           </p>
-        </fieldset>
+        </div>
 
-        <fieldset>
+        <div>
           <p className="mb-4 text-2xl">
             {MESSAGES.complexity}: <strong>{LEVEL_LABELS[formData.complexity]}</strong>
           </p>
@@ -124,12 +130,14 @@ const Home: React.FC<FormProps> = () => {
             min={0} max={MAX_LEVEL}
             value={formData.complexity}
             tooltip={{ open: false }}
+            ariaLabelForHandle={MESSAGES.complexity}
+            ariaValueTextFormatterForHandle={value => `${LEVEL_LABELS[value]}. ${LEVEL_EXAMPLES.complexity[value]}`}
             onChange={value => handleInputChange(value, 'complexity')}
           />
           <p className="mt-4 text-base text-gray-600 min-h-12">
             {LEVEL_EXAMPLES.complexity[formData.complexity]}
           </p>
-        </fieldset>
+        </div>
       </form>
     </main>
   );
