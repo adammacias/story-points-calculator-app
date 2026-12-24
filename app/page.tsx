@@ -3,12 +3,9 @@
 import React, { useState } from 'react';
 import { FrownOutlined, SmileOutlined } from '@ant-design/icons';
 import { Slider, SliderSingleProps } from 'antd';
-import { Inter } from 'next/font/google'
 
 import { Estimate, MAX_LEVEL, getAdvice, getPoints, getStatus } from '@/lib/estimate'
 import { LEVEL_EXAMPLES, LEVEL_LABELS } from '@/lib/levels'
-
-const inter = Inter({ subsets: ['latin'] })
 
 const MESSAGES = {
   uncertainty: 'Incerteza',
@@ -76,7 +73,7 @@ const Home: React.FC<FormProps> = () => {
   const status = getStatus(formData)
 
   return (
-    <main className={`min-h-dvh text-center bg-white ${inter.className}`}>
+    <main className="min-h-dvh text-center bg-white">
       <h1 className="sr-only">Calculadora de Story Points</h1>
 
       {
