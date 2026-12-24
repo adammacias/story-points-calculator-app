@@ -6,11 +6,12 @@ import { Slider, SliderSingleProps } from 'antd';
 import { Inter } from 'next/font/google'
 
 import { Estimate, MAX_LEVEL, getAdvice, getPoints, getStatus } from '@/lib/estimate'
+import { LEVEL_EXAMPLES, LEVEL_LABELS } from '@/lib/levels'
 
 const inter = Inter({ subsets: ['latin'] })
 
 const MESSAGES = {
-  uncertainty: ' Incerteza',
+  uncertainty: 'Incerteza',
   complexity: 'Complexidade',
   points: new Map([
     [1, { icon: '🛴', title: '1 Ponto' }],
@@ -30,14 +31,6 @@ const MESSAGES = {
     ['ok', 'Tudo certo! Tarefa com tamanho ideal.']
   ])
 }
-
-const RANGE_OPTIONS = [
-  { value: 1, label: 'Mínima' },
-  { value: 2, label: 'Pouca' },
-  { value: 3, label: 'Moderada' },
-  { value: 4, label: 'Extrema' },
-  { value: 5, label: 'Máxima' }
-]
 
 const STATUS_COLORS = {
   danger: 'bg-red-200',
@@ -82,8 +75,6 @@ const Home: React.FC<FormProps> = () => {
 
   const status = getStatus(formData)
 
-  const formatter = (value: any) => RANGE_OPTIONS[value].label;
-
   return (
     <main className={`min-h-dvh text-center bg-white ${inter.className}`}>
       {
@@ -112,26 +103,32 @@ const Home: React.FC<FormProps> = () => {
       >
         <fieldset>
           <p className="mb-4 text-2xl">
-            {MESSAGES.uncertainty}
+            {MESSAGES.uncertainty}: <strong>{LEVEL_LABELS[formData.uncertainty]}</strong>
           </p>
           <IconSlider
             min={0} max={MAX_LEVEL}
             value={formData.uncertainty}
-            tooltip={{ formatter }}
+            tooltip={{ open: false }}
             onChange={value => handleInputChange(value, 'uncertainty')}
           />
+          <p className="mt-4 text-base text-gray-600 min-h-12">
+            {LEVEL_EXAMPLES.uncertainty[formData.uncertainty]}
+          </p>
         </fieldset>
 
         <fieldset>
           <p className="mb-4 text-2xl">
-            {MESSAGES.complexity}
+            {MESSAGES.complexity}: <strong>{LEVEL_LABELS[formData.complexity]}</strong>
           </p>
           <IconSlider
             min={0} max={MAX_LEVEL}
             value={formData.complexity}
-            tooltip={{ formatter }}
+            tooltip={{ open: false }}
             onChange={value => handleInputChange(value, 'complexity')}
           />
+          <p className="mt-4 text-base text-gray-600 min-h-12">
+            {LEVEL_EXAMPLES.complexity[formData.complexity]}
+          </p>
         </fieldset>
       </form>
     </main>
