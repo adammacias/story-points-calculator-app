@@ -5,9 +5,13 @@ export type Estimate = {
   complexity: number;
 };
 
-export type Status = 'ok' | 'uncertaintyHigh' | 'complexityHigh';
+export type Status = 'ok' | 'warning' | 'danger';
+
+export type Advice = 'ok' | 'simplify' | 'refine' | 'split';
 
 const HIGH_LEVEL = 3
+
+const SPLIT_FROM_POINTS = 13
 
 // Linhas: incerteza. Colunas: complexidade.
 export const MATRIX = [
@@ -21,8 +25,24 @@ export const MATRIX = [
 export const getPoints = ({ uncertainty, complexity }: Estimate) =>
   MATRIX[uncertainty][complexity]
 
-export const getStatus = ({ uncertainty, complexity }: Estimate): Status => {
-  if (complexity >= HIGH_LEVEL) return 'complexityHigh'
-  if (uncertainty >= HIGH_LEVEL) return 'uncertaintyHigh'
-  return 'ok'
+// Refinar vem antes de dividir: não dá para dividir bem o que ainda não está claro.
+export const getAdvice = (estimate: Estimate): Advice[] => {
+  const advice: Advice[] = []
+
+  if (estimate.uncertainty >= HIGH_LEVEL) advice.push('refine')
+
+  if (getPoints(estimate) >= SPLIT_FROM_POINTS) {
+    advice.push('split')
+  } else if (estimate.complexity >= HIGH_LEVEL) {
+    advice.push('simplify')
+  }
+
+  return advice.length > 0 ? advice : ['ok']
+}
+
+export const getStatus = (estimate: Estimate): Status => {
+  const advice = getAdvice(estimate)
+
+  if (advice.includes('split')) return 'danger'
+  return advice.includes('ok') ? 'ok' : 'warning'
 }

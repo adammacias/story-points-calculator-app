@@ -5,7 +5,7 @@ import { FrownOutlined, SmileOutlined } from '@ant-design/icons';
 import { Slider, SliderSingleProps } from 'antd';
 import { Inter } from 'next/font/google'
 
-import { Estimate, MAX_LEVEL, getPoints, getStatus } from '@/lib/estimate'
+import { Estimate, MAX_LEVEL, getAdvice, getPoints, getStatus } from '@/lib/estimate'
 
 const inter = Inter({ subsets: ['latin'] })
 
@@ -24,8 +24,9 @@ const MESSAGES = {
     [100, { icon: '🚀', title: '100 Pontos' }],
   ]),
   description: new Map([
-    ['complexityHigh', 'Complexidade e o esforço para entregar está alta, que tal DIVIDIR a tarefa em partes menores?'],
-    ['uncertaintyHigh', 'Incerteza técnica e/ou de negócio está alta, que tal REFINAR a tarefa?'],
+    ['refine', 'Incerteza técnica e/ou de negócio está alta, que tal REFINAR a tarefa?'],
+    ['split', 'A tarefa está grande, que tal DIVIDIR em partes menores?'],
+    ['simplify', 'Complexidade está alta, mas o tamanho é aceitável. Dá para SIMPLIFICAR algo?'],
     ['ok', 'Tudo certo! Tarefa com tamanho ideal.']
   ])
 }
@@ -39,8 +40,8 @@ const RANGE_OPTIONS = [
 ]
 
 const STATUS_COLORS = {
-  complexityHigh: 'bg-red-200',
-  uncertaintyHigh: 'bg-yellow-200',
+  danger: 'bg-red-200',
+  warning: 'bg-yellow-200',
   ok: 'bg-green-200',
 }
 
@@ -97,9 +98,11 @@ const Home: React.FC<FormProps> = () => {
           <p className="text-5xl font-bold leading-normal">
             {MESSAGES.points.get(result)?.title}
           </p>
-          <p className="max-w-2xl mx-auto text-3xl leading-snug line">
-            {MESSAGES.description.get(status)}
-          </p>
+          {getAdvice(formData).map((advice) => (
+            <p key={advice} className="max-w-2xl mx-auto text-3xl leading-snug">
+              {MESSAGES.description.get(advice)}
+            </p>
+          ))}
         </section>
       }
 
