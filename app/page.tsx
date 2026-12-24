@@ -85,21 +85,21 @@ const Home: React.FC<FormProps> = () => {
   const formatter = (value: any) => RANGE_OPTIONS[value].label;
 
   return (
-    <main className={`min-h-screen text-center bg-white ${inter.className}`}>
+    <main className={`min-h-dvh text-center bg-white ${inter.className}`}>
       {
         MESSAGES.points.get(result) &&
         <section
-          className={`grid content-center ${STATUS_COLORS[status]}`}
+          className={`grid content-center gap-2 px-6 py-8 ${STATUS_COLORS[status]}`}
           style={{ gridArea: 'result' }}
         >
-          <p className="leading-normal text-8xl">
+          <p className="leading-normal text-7xl sm:text-8xl">
             {MESSAGES.points.get(result)?.icon}
           </p>
-          <p className="text-5xl font-bold leading-normal">
+          <p className="text-4xl font-bold leading-normal sm:text-5xl">
             {MESSAGES.points.get(result)?.title}
           </p>
           {getAdvice(formData).map((advice) => (
-            <p key={advice} className="max-w-2xl mx-auto text-3xl leading-snug">
+            <p key={advice} className="max-w-2xl mx-auto text-xl leading-snug sm:text-3xl">
               {MESSAGES.description.get(advice)}
             </p>
           ))}
@@ -107,9 +107,8 @@ const Home: React.FC<FormProps> = () => {
       }
 
       <form
-        className='grid content-center gap-12 justify-self-center'
-        style={{ gridArea: 'form', minWidth: '800px' }
-        }
+        className='grid content-center w-full max-w-[800px] gap-8 px-6 py-8 justify-self-center sm:gap-12'
+        style={{ gridArea: 'form' }}
       >
         <fieldset>
           <p className="mb-4 text-2xl">
