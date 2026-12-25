@@ -4,6 +4,8 @@
   "main": "src/index.ts",
   "compatibility_date": "2026-12-17",
   "preview_urls": false,
+  "workers_dev": false,
+  "routes": [{ "pattern": "story-points-rooms.macias.dev", "custom_domain": true }],
   // Os registros guardariam o endereço das salas.
   "observability": { "enabled": false },
   "vars": {
