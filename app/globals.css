@@ -242,6 +242,22 @@ main {
     "form";
 }
 
+/* No desktop o resultado ocupa meia tela e fica parado enquanto os ajustes rolam. */
+@media (min-width: 1024px) {
+  main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+    grid-template-areas: "result form";
+  }
+
+  .result {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    min-height: 100dvh;
+  }
+}
+
 /* Quem pede menos movimento no sistema não recebe nenhuma destas animações. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {

@@ -170,11 +170,11 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
       </section>
 
       <div
-        className="grid items-start w-full max-w-[800px] gap-10 px-6 py-8 justify-self-center lg:max-w-6xl lg:grid-cols-2 lg:gap-16"
+        className="grid content-start w-full max-w-[640px] gap-10 px-6 py-8 justify-self-center lg:px-10 lg:pt-20"
         style={{ gridArea: 'form' }}
       >
         {!isSameScale(scale, teamScale) && (
-          <div className="flex flex-wrap items-center justify-center gap-3 lg:col-span-2">
+          <div className="flex flex-wrap items-center justify-center gap-3">
             <p role="status">{messages.otherScale}</p>
             <button type="button" className="button" onClick={() => handleSaveScale(scale)}>
               {messages.adoptScale}
@@ -198,7 +198,7 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
               ariaValueTextFormatterForHandle={value => `${messages.levels[value]}. ${messages.levelExamples.uncertainty[value]}`}
               onChange={value => updateEstimate({ uncertainty: value })}
             />
-            <p key={`example-${formData.uncertainty}`} className="mt-4 text-base text-gray-600 fade-in dark:text-gray-400 min-h-12">
+            <p key={`example-${formData.uncertainty}`} className="mt-4 text-base text-gray-600 fade-in dark:text-gray-400 min-h-12 lg:min-h-6">
               {messages.levelExamples.uncertainty[formData.uncertainty]}
             </p>
           </div>
@@ -215,7 +215,7 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
               ariaValueTextFormatterForHandle={value => `${messages.levels[value]}. ${messages.levelExamples.complexity[value]}`}
               onChange={value => updateEstimate({ complexity: value })}
             />
-            <p key={`example-${formData.complexity}`} className="mt-4 text-base text-gray-600 fade-in dark:text-gray-400 min-h-12">
+            <p key={`example-${formData.complexity}`} className="mt-4 text-base text-gray-600 fade-in dark:text-gray-400 min-h-12 lg:min-h-6">
               {messages.levelExamples.complexity[formData.complexity]}
             </p>
           </div>

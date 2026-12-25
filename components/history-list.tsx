@@ -19,7 +19,7 @@ export const HistoryList: React.FC<HistoryListProps> = ({ messages, onOpen }) =>
     new Date(savedAt).toLocaleDateString(messages.htmlLang, { day: '2-digit', month: 'short', year: 'numeric' })
 
   return (
-    <section aria-labelledby="history-title" className="min-w-0 text-left lg:col-span-2">
+    <section aria-labelledby="history-title" className="min-w-0 text-left">
       <h2 id="history-title" className="text-lg font-medium text-center">{messages.history}</h2>
       <p className="mt-1 text-sm text-center text-gray-600 dark:text-gray-400">
         {entries.length > 0 ? messages.historyHint : messages.historyEmpty}
