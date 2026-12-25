@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { SaveOutlined } from '@ant-design/icons';
 
 import { CopyButton } from '@/components/copy-button'
@@ -48,6 +48,8 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
 
   const [isSaved, setIsSaved] = useState(false)
 
+  const taskRef = useRef<HTMLInputElement>(null)
+
   const { showTask, showHistory } = useBrowserStore(settingsStore)
 
   const task = showTask ? formData.task.trim() : ''
@@ -86,9 +88,9 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
     setIsSaved(false)
   };
 
-  const handleSave = (event: React.SyntheticEvent) => {
-    event.preventDefault()
-    if (!showHistory || (showTask && !task)) return
+  const handleSave = () => {
+    // Sem nome, o navegador leva ao campo e explica o que falta.
+    if (taskRef.current && !taskRef.current.reportValidity()) return
 
     historyStore.write(addEntry(historyStore.read(), { ...formData, task, scaleId, savedAt: Date.now() }))
     setIsSaved(true)
@@ -161,7 +163,36 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
           </div>
         )}
 
-        <form className="grid content-center min-w-0 gap-8 sm:gap-10" onSubmit={handleSave}>
+        <div className="grid content-center min-w-0 gap-8 sm:gap-10">
+          {showTask && (
+            <div className="text-left">
+              <label htmlFor="task" className="block mb-1 font-medium">{messages.taskName}</label>
+              <div className="field-group">
+                <input
+                  ref={taskRef}
+                  id="task"
+                  type="text"
+                  required={showHistory}
+                  // Exige algo além de espaços.
+                  pattern=".*\S.*"
+                  maxLength={MAX_TASK_LENGTH}
+                  autoComplete="off"
+                  placeholder={messages.taskPlaceholder}
+                  className="field"
+                  value={formData.task}
+                  onChange={event => updateEstimate({ task: event.target.value })}
+                />
+                <CopyButton
+                  className="field-button"
+                  label={messages.copy}
+                  copiedLabel={messages.copied}
+                  errorLabel={messages.copyError}
+                  getText={getShareText}
+                />
+              </div>
+            </div>
+          )}
+
           <div>
             <p className="mb-4 text-2xl">
               {messages.uncertainty}: <strong key={formData.uncertainty} className="inline-block fade-in">{messages.levels[formData.uncertainty]}</strong>
@@ -196,41 +227,29 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
             </p>
           </div>
 
-          <div className="flex flex-wrap justify-center gap-3">
-            {showTask && (
-              <label className="text-left basis-full">
-                <span className="block mb-1 font-medium">{messages.taskName}</span>
-                <input
-                  type="text"
-                  required={showHistory}
-                  // Exige algo além de espaços.
-                  pattern=".*\S.*"
-                  maxLength={MAX_TASK_LENGTH}
-                  autoComplete="off"
-                  placeholder={messages.taskPlaceholder}
-                  className="field"
-                  value={formData.task}
-                  onChange={event => updateEstimate({ task: event.target.value })}
+          {(showHistory || !showTask) && (
+            <div className="flex flex-wrap justify-center gap-3">
+              {showHistory && (
+                <button type="button" className="button" onClick={handleSave}>
+                  <SaveOutlined aria-hidden />
+                  {messages.save}
+                </button>
+              )}
+              {!showTask && (
+                <CopyButton
+                  className="button button-primary"
+                  label={messages.copyEstimate}
+                  copiedLabel={messages.copied}
+                  errorLabel={messages.copyError}
+                  getText={getShareText}
                 />
-              </label>
-            )}
-            {showHistory && (
-              <button type="submit" className="button">
-                <SaveOutlined aria-hidden />
-                {messages.save}
-              </button>
-            )}
-            <CopyButton
-              label={messages.copy}
-              copiedLabel={messages.copied}
-              errorLabel={messages.copyError}
-              getText={getShareText}
-            />
-            <p role="status" className="text-sm basis-full min-h-5">
-              {isSaved && messages.saved}
-            </p>
-          </div>
-        </form>
+              )}
+              <p role="status" className="text-sm basis-full min-h-5">
+                {isSaved && messages.saved}
+              </p>
+            </div>
+          )}
+        </div>
 
         <ScaleTable estimate={formData} scale={scale} messages={messages} />
 

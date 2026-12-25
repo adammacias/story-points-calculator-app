@@ -22,6 +22,7 @@ export type Dictionary = {
   points: (points: number) => string;
   advice: Record<Advice, string>;
   copy: string;
+  copyEstimate: string;
   copied: string;
   copyError: string;
   taskName: string;
@@ -93,8 +94,9 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       simplify: 'Complexity is high, but the size is acceptable. Can you SIMPLIFY anything?',
       ok: 'All good! This task is the ideal size.',
     },
-    copy: 'Copy estimate',
-    copied: 'Copied!',
+    copy: 'Copy',
+    copyEstimate: 'Copy estimate',
+    copied: 'Copied',
     copyError: 'Could not copy. Use the link in the address bar.',
     taskName: 'Task name',
     taskPlaceholder: 'E.g. PROJ-123 Sign in with Google',
@@ -159,8 +161,9 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       simplify: 'Complexidade está alta, mas o tamanho é aceitável. Dá para SIMPLIFICAR algo?',
       ok: 'Tudo certo! Tarefa com tamanho ideal.',
     },
-    copy: 'Copiar estimativa',
-    copied: 'Copiado!',
+    copy: 'Copiar',
+    copyEstimate: 'Copiar estimativa',
+    copied: 'Copiado',
     copyError: 'Não foi possível copiar. Use o link da barra de endereço.',
     taskName: 'Nome da tarefa',
     taskPlaceholder: 'Ex.: PROJ-123 Login com Google',

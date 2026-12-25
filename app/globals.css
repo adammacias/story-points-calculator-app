@@ -7,6 +7,7 @@
   --background: #ffffff;
   --foreground: #000000;
   --slider-rail: rgba(0, 0, 0, 0.1);
+  --copied: #16a34a;
   --button: #1f2937;
   --button-text: #ffffff;
   --border: #6b7280;
@@ -17,6 +18,7 @@
   --background: #111827;
   --foreground: #f9fafb;
   --slider-rail: rgba(255, 255, 255, 0.2);
+  --copied: #4ade80;
   --button: #f3f4f6;
   --button-text: #111827;
   --border: #9ca3af;
@@ -110,6 +112,48 @@ body {
 .field:focus-visible {
   outline: 2px solid var(--foreground);
   outline-offset: 1px;
+}
+
+.field-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  row-gap: 4px;
+}
+
+.field-group .field {
+  border-radius: 10px 0 0 10px;
+}
+
+/* A largura fixa evita que o campo mude de tamanho quando o texto vira "Copiado". */
+.field-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 116px;
+  margin-left: -1px;
+  border: 1px solid var(--border);
+  border-radius: 0 10px 10px 0;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.field-button:hover {
+  background: color-mix(in srgb, currentcolor 6%, transparent);
+}
+
+.field-button[data-copied] {
+  border-color: var(--copied);
+  background: color-mix(in srgb, var(--copied) 25%, transparent);
+}
+
+.field-button:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 1px;
+}
+
+.field-group :focus-visible {
+  z-index: 1;
 }
 
 .history-entry {
