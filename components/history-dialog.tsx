@@ -8,7 +8,7 @@ import { useBrowserStore } from '@/lib/browser-store'
 import { getPoints } from '@/lib/estimate'
 import { HistoryEntry, historyStore, removeEntry } from '@/lib/history'
 import { Dictionary } from '@/lib/i18n'
-import { SCALES } from '@/lib/scale'
+import { getScale } from '@/lib/scale'
 
 type HistoryDialogProps = {
   messages: Dictionary;
@@ -60,7 +60,7 @@ export const HistoryDialog: React.FC<HistoryDialogProps> = ({ messages, onOpen }
                       {formatDate(entry.savedAt)}
                     </span>
                   </span>
-                  <strong className="shrink-0">{messages.points(getPoints(entry, SCALES[entry.scaleId]))}</strong>
+                  <strong className="shrink-0">{messages.points(getPoints(entry, getScale(entry.scaleId)))}</strong>
                 </button>
                 <button
                   type="button"

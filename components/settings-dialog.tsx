@@ -1,7 +1,7 @@
 "use client";
 
 import { EditOutlined, HistoryOutlined, SettingOutlined, TableOutlined } from '@ant-design/icons'
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 
 import { Dialog } from '@/components/dialog'
 import { OptionCard } from '@/components/option-card'
@@ -22,6 +22,13 @@ export const SettingsDialog: React.FC<SettingsDialogProps> = ({ scaleId, message
 
   const settings = useBrowserStore(settingsStore)
 
+  const [openCount, setOpenCount] = useState(0)
+
+  const handleOpen = () => {
+    setOpenCount(openCount + 1)
+    dialogRef.current?.showModal()
+  }
+
   return (
     <>
       <button
@@ -30,13 +37,14 @@ export const SettingsDialog: React.FC<SettingsDialogProps> = ({ scaleId, message
         aria-label={messages.settings}
         title={messages.settings}
         aria-haspopup="dialog"
-        onClick={() => dialogRef.current?.showModal()}
+        onClick={handleOpen}
       >
         <SettingOutlined aria-hidden />
       </button>
 
       <Dialog ref={dialogRef} title={messages.settings} closeLabel={messages.close}>
-        <ScalePicker scaleId={scaleId} messages={messages} onChange={onChangeScale} />
+        {/* A chave descarta valores incompletos da última vez que o modal foi aberto. */}
+        <ScalePicker key={openCount} scaleId={scaleId} messages={messages} onChange={onChangeScale} />
 
         <fieldset className="mt-6">
           <legend className="font-medium">{messages.features}</legend>

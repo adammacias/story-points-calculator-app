@@ -1,5 +1,5 @@
 import { Advice, Estimate } from './estimate'
-import { ScaleId } from './scale'
+import { PresetId } from './scale'
 
 export type Locale = 'en' | 'pt-br'
 
@@ -37,7 +37,11 @@ export type Dictionary = {
   scaleTitle: string;
   scale: string;
   scaleHint: string;
-  scaleNames: Record<ScaleId, string>;
+  scaleNames: Record<PresetId, string>;
+  customScale: string;
+  customScaleHint: string;
+  scaleValue: (position: number, total: number) => string;
+  scaleError: string;
   otherScale: string;
   adoptScale: string;
   useMyScale: string;
@@ -117,6 +121,10 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       double: 'Doubling',
       linear: '1 to 9',
     },
+    customScale: 'Custom',
+    customScaleHint: 'You set the nine values.',
+    scaleValue: (position, total) => `Scale value ${position} of ${total}`,
+    scaleError: 'Use values from 0.1 to 999, with up to one decimal place, each equal to or greater than the previous one.',
     otherScale: 'This estimate uses a different scale from yours.',
     adoptScale: 'Adopt this scale',
     useMyScale: 'Use my scale',
@@ -184,6 +192,10 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       double: 'Dobrando',
       linear: 'De 1 a 9',
     },
+    customScale: 'Personalizada',
+    customScaleHint: 'Você define os nove valores.',
+    scaleValue: (position, total) => `Valor ${position} de ${total} da escala`,
+    scaleError: 'Use valores de 0,1 a 999, com até uma casa decimal, cada um igual ou maior que o anterior.',
     otherScale: 'Esta estimativa usa uma escala diferente da sua.',
     adoptScale: 'Adotar esta escala',
     useMyScale: 'Usar a minha',

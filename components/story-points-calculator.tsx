@@ -15,7 +15,7 @@ import { useBrowserStore } from '@/lib/browser-store'
 import { getAdvice, getPoints, getStatus, getStep } from '@/lib/estimate'
 import { addEntry, historyStore } from '@/lib/history'
 import { DICTIONARIES, LOCALE_PATHS, Locale } from '@/lib/i18n'
-import { SCALES, ScaleId, scaleStore } from '@/lib/scale'
+import { ScaleId, customScaleStore, getScale, isCustomScaleId, scaleStore } from '@/lib/scale'
 import { settingsStore } from '@/lib/settings'
 import { MAX_TASK_LENGTH, SharedEstimate, buildHash, parseHash } from '@/lib/share'
 import { useHydrated } from '@/lib/use-hydrated'
@@ -58,7 +58,7 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
 
   const scaleId = formData.scaleId ?? teamScaleId
 
-  const scale = SCALES[scaleId]
+  const scale = getScale(scaleId)
 
   const hash = buildHash({ ...formData, task, scaleId })
 
@@ -103,6 +103,7 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
 
   const handleChangeScale = (newScaleId: ScaleId) => {
     scaleStore.write(newScaleId)
+    if (isCustomScaleId(newScaleId)) customScaleStore.write(newScaleId)
     updateEstimate({ scaleId: null })
   }
 

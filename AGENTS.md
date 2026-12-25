@@ -19,7 +19,7 @@ Antes de concluir uma mudança, rode lint, testes e build. O GitHub Actions roda
 - `lib/i18n.ts`: todos os textos, em inglês e português, e a detecção de idioma.
 - `lib/share.ts`: link da estimativa, lido e escrito no hash da URL. Links já enviados precisam continuar abrindo.
 - `lib/history.ts`: histórico de estimativas, salvo no `localStorage` por `lib/browser-store.ts`. Dados já salvos precisam continuar abrindo.
-- `lib/scale.ts`: escalas prontas e a escolhida pelo time, salva no `localStorage`. Links e itens do histórico guardam o nome da escala: não mude os valores de uma existente.
+- `lib/scale.ts`: escalas prontas, personalizada e a escolhida pelo time, salva no `localStorage`. Links e itens do histórico guardam o nome da escala pronta ou os valores da personalizada: não mude os valores de uma escala pronta existente.
 - `lib/settings.ts`: o que aparece na página, salvo no `localStorage`.
 - `lib/theme.ts`: tema claro e escuro.
 - `components/story-points-calculator.tsx`: a tela, igual para os dois idiomas.

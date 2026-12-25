@@ -222,6 +222,27 @@ body {
   visibility: visible;
 }
 
+.scale-field {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--background);
+  /* Abaixo de 16px o iPhone aproxima a página ao tocar no campo. */
+  font-size: 16px;
+  text-align: center;
+  appearance: textfield;
+}
+
+.scale-field::-webkit-inner-spin-button {
+  display: none;
+}
+
+.scale-field:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 1px;
+}
+
 .scale-table {
   width: 100%;
   table-layout: fixed;

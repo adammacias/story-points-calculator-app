@@ -32,7 +32,7 @@ A mesma tabela aparece no app, com a posição atual destacada. Além da pontua�
 
 ## Escala do time
 
-A tabela usa nove valores, um para cada soma de níveis. Na engrenagem, o time escolhe entre cinco escalas prontas:
+A tabela usa nove valores, um para cada soma de níveis. Na engrenagem, o time escolhe uma das cinco escalas prontas ou define os próprios valores em "Personalizada":
 
 | Escala | Valores |
 | --- | --- |

@@ -33,11 +33,19 @@ describe('link da estimativa', () => {
     expect(parseHash('#u=1&c=1')?.scaleId).toBe(DEFAULT_SCALE_ID)
   })
 
+  it('leva os valores da escala personalizada', () => {
+    const scaleId: ScaleId = '0.5-1-2-3-5-8-13-21-21'
+    const estimate = { uncertainty: 0, complexity: 0, task: '', scaleId }
+
+    expect(buildHash(estimate)).toBe(`#u=1&c=1&s=${scaleId}`)
+    expect(parseHash(buildHash(estimate))).toEqual(estimate)
+  })
+
   it('corta nomes longos demais', () => {
     expect(parseHash(`#u=1&c=1&t=${'a'.repeat(500)}`)?.task).toHaveLength(MAX_TASK_LENGTH)
   })
 
-  it.each(['', '#', '#u=1', '#u=0&c=1', '#u=6&c=1', '#u=1.5&c=1', '#u=a&c=1', '#u=&c=1', '#u=1&c=1&s=outra', '#u=1&c=1&s='])(
+  it.each(['', '#', '#u=1', '#u=0&c=1', '#u=6&c=1', '#u=1.5&c=1', '#u=a&c=1', '#u=&c=1', '#u=1&c=1&s=outra', '#u=1&c=1&s=3-2-1', '#u=1&c=1&s='])(
     'ignora o link inválido "%s"',
     (hash) => expect(parseHash(hash)).toBeNull(),
   )
