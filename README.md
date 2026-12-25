@@ -52,7 +52,7 @@ O botão de copiar leva o título da tarefa, a pontuação, os níveis escolhido
 
 ## Histórico
 
-A estimativa pode ser salva no histórico e reaberta depois. Ficam guardadas as últimas 100, só no navegador de quem salvou. Quem não usa o histórico ou o título da tarefa pode ocultar cada um na engrenagem.
+A estimativa pode ser salva no histórico, que abre em um modal ao lado do botão de salvar, e reaberta depois. Ficam guardadas as últimas 100, só no navegador de quem salvou. Quem não usa o histórico ou o título da tarefa pode ocultar cada um na engrenagem.
 
 ## Idiomas e temas
 

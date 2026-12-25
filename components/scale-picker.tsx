@@ -11,7 +11,7 @@ type ScalePickerProps = {
 };
 
 export const ScalePicker: React.FC<ScalePickerProps> = ({ scaleId, messages, onChange }) => (
-  <fieldset className="mt-4">
+  <fieldset>
     <legend className="font-medium">{messages.scale}</legend>
 
     <div className="grid gap-2 mt-3 sm:grid-cols-2">

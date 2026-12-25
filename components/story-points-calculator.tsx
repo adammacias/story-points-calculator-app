@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { SaveOutlined } from '@ant-design/icons';
 
 import { CopyButton } from '@/components/copy-button'
-import { HistoryList } from '@/components/history-list'
+import { HistoryDialog } from '@/components/history-dialog'
 import { LanguageSwitch } from '@/components/language-switch'
 import { LevelSlider } from '@/components/level-slider'
 import { ScaleTable } from '@/components/scale-table'
@@ -227,10 +227,13 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
           {(showHistory || !showTask) && (
             <div className="flex flex-wrap justify-center gap-3">
               {showHistory && (
-                <button type="button" className="button" onClick={handleSave}>
-                  <SaveOutlined aria-hidden />
-                  {messages.save}
-                </button>
+                <>
+                  <button type="button" className="button" onClick={handleSave}>
+                    <SaveOutlined aria-hidden />
+                    {messages.save}
+                  </button>
+                  <HistoryDialog messages={messages} onOpen={handleOpen} />
+                </>
               )}
               {!showTask && (
                 <CopyButton
@@ -249,8 +252,6 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
         </div>
 
         <ScaleTable estimate={formData} scale={scale} messages={messages} />
-
-        {showHistory && <HistoryList messages={messages} onOpen={handleOpen} />}
       </div>
     </main>
   );
