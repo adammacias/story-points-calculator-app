@@ -89,7 +89,7 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
   };
 
   const handleSave = () => {
-    // Sem nome, o navegador leva ao campo e explica o que falta.
+    // Sem título, o navegador leva ao campo e explica o que falta.
     if (taskRef.current && !taskRef.current.reportValidity()) return
 
     historyStore.write(addEntry(historyStore.read(), { ...formData, task, scaleId, savedAt: Date.now() }))
@@ -165,31 +165,28 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
 
         <div className="grid content-center min-w-0 gap-8 sm:gap-10">
           {showTask && (
-            <div className="text-left">
-              <label htmlFor="task" className="block mb-1 font-medium">{messages.taskName}</label>
-              <div className="field-group">
-                <input
-                  ref={taskRef}
-                  id="task"
-                  type="text"
-                  required={showHistory}
-                  // Exige algo além de espaços.
-                  pattern=".*\S.*"
-                  maxLength={MAX_TASK_LENGTH}
-                  autoComplete="off"
-                  placeholder={messages.taskPlaceholder}
-                  className="field"
-                  value={formData.task}
-                  onChange={event => updateEstimate({ task: event.target.value })}
-                />
-                <CopyButton
-                  className="field-button"
-                  label={messages.copy}
-                  copiedLabel={messages.copied}
-                  errorLabel={messages.copyError}
-                  getText={getShareText}
-                />
-              </div>
+            <div className="field-group">
+              <input
+                ref={taskRef}
+                type="text"
+                aria-label={messages.taskTitle}
+                required={showHistory}
+                // Exige algo além de espaços.
+                pattern=".*\S.*"
+                maxLength={MAX_TASK_LENGTH}
+                autoComplete="off"
+                placeholder={messages.taskPlaceholder}
+                className="field"
+                value={formData.task}
+                onChange={event => updateEstimate({ task: event.target.value })}
+              />
+              <CopyButton
+                className="field-button"
+                label={messages.copy}
+                copiedLabel={messages.copied}
+                errorLabel={messages.copyError}
+                getText={getShareText}
+              />
             </div>
           )}
 

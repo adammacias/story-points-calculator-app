@@ -16,7 +16,7 @@ type HistoryListProps = {
 export const HistoryList: React.FC<HistoryListProps> = ({ messages, onOpen }) => {
   const entries = useBrowserStore(historyStore)
 
-  const getName = ({ task }: HistoryEntry) => task || messages.unnamedTask
+  const getTitle = ({ task }: HistoryEntry) => task || messages.untitledTask
 
   const formatDate = (savedAt: number) =>
     new Date(savedAt).toLocaleDateString(messages.htmlLang, { day: '2-digit', month: 'short', year: 'numeric' })
@@ -37,7 +37,7 @@ export const HistoryList: React.FC<HistoryListProps> = ({ messages, onOpen }) =>
             >
               <button type="button" className="history-entry" onClick={() => onOpen(entry)}>
                 <span className="min-w-0">
-                  <span className="block font-medium wrap-anywhere">{getName(entry)}</span>
+                  <span className="block font-medium wrap-anywhere">{getTitle(entry)}</span>
                   <span className="block text-sm text-gray-600 dark:text-gray-400">
                     {messages.uncertainty}: {messages.levels[entry.uncertainty]}
                     {' · '}
@@ -51,8 +51,8 @@ export const HistoryList: React.FC<HistoryListProps> = ({ messages, onOpen }) =>
               <button
                 type="button"
                 className="toolbar-button"
-                aria-label={messages.removeFromHistory(getName(entry))}
-                title={messages.removeFromHistory(getName(entry))}
+                aria-label={messages.removeFromHistory(getTitle(entry))}
+                title={messages.removeFromHistory(getTitle(entry))}
                 onClick={() => historyStore.write(removeEntry(historyStore.read(), entry.savedAt))}
               >
                 <DeleteOutlined aria-hidden />

@@ -48,11 +48,11 @@ A escolha fica salva no navegador e vai junto nos links. Quem abre uma estimativ
 
 ## Compartilhar
 
-O botão de copiar leva o nome da tarefa, a pontuação, os níveis escolhidos e um link que abre a mesma estimativa, prontos para colar no Jira ou no chat. A estimativa fica no hash da URL, que o navegador não envia ao servidor.
+O botão de copiar leva o título da tarefa, a pontuação, os níveis escolhidos e um link que abre a mesma estimativa, prontos para colar no Jira ou no chat. A estimativa fica no hash da URL, que o navegador não envia ao servidor.
 
 ## Histórico
 
-A estimativa pode ser salva no histórico e reaberta depois. Ficam guardadas as últimas 100, só no navegador de quem salvou. Quem não usa o histórico ou o nome da tarefa pode ocultar cada um na engrenagem.
+A estimativa pode ser salva no histórico e reaberta depois. Ficam guardadas as últimas 100, só no navegador de quem salvou. Quem não usa o histórico ou o título da tarefa pode ocultar cada um na engrenagem.
 
 ## Idiomas e temas
 

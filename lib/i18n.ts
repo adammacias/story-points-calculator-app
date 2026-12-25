@@ -25,14 +25,14 @@ export type Dictionary = {
   copyEstimate: string;
   copied: string;
   copyError: string;
-  taskName: string;
+  taskTitle: string;
   taskPlaceholder: string;
   save: string;
   saved: string;
   history: string;
   historyHint: string;
   historyEmpty: string;
-  unnamedTask: string;
+  untitledTask: string;
   removeFromHistory: (task: string) => string;
   scaleTitle: string;
   scale: string;
@@ -98,14 +98,14 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     copyEstimate: 'Copy estimate',
     copied: 'Copied',
     copyError: 'Could not copy. Use the link in the address bar.',
-    taskName: 'Task name',
-    taskPlaceholder: 'E.g. PROJ-123 Sign in with Google',
+    taskTitle: 'Task title',
+    taskPlaceholder: 'Enter the task title...',
     save: 'Save to history',
     saved: 'Saved to history.',
     history: 'History',
     historyHint: 'The last 100 estimates, saved only in this browser. Select one to open it again.',
     historyEmpty: 'Save an estimate to find it here later. It stays only in this browser.',
-    unnamedTask: 'Unnamed task',
+    untitledTask: 'Untitled task',
     removeFromHistory: (task) => `Remove from history: ${task}`,
     scaleTitle: 'Where the number comes from',
     scale: 'Team scale',
@@ -165,14 +165,14 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     copyEstimate: 'Copiar estimativa',
     copied: 'Copiado',
     copyError: 'Não foi possível copiar. Use o link da barra de endereço.',
-    taskName: 'Nome da tarefa',
-    taskPlaceholder: 'Ex.: PROJ-123 Login com Google',
+    taskTitle: 'Título da tarefa',
+    taskPlaceholder: 'Digite o título da tarefa...',
     save: 'Salvar no histórico',
     saved: 'Salvo no histórico.',
     history: 'Histórico',
     historyHint: 'As últimas 100 estimativas, salvas só neste navegador. Selecione uma para abrir de novo.',
     historyEmpty: 'Salve uma estimativa para achar aqui depois. Ela fica só neste navegador.',
-    unnamedTask: 'Tarefa sem nome',
+    untitledTask: 'Tarefa sem título',
     removeFromHistory: (task) => `Remover do histórico: ${task}`,
     scaleTitle: 'De onde vem o número',
     scale: 'Escala do time',

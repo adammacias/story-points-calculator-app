@@ -68,7 +68,7 @@ export const SettingsDialog: React.FC<SettingsDialogProps> = ({ scaleId, message
                 type="checkbox"
                 checked={settings.showTask}
                 onChange={event => settingsStore.write({ ...settings, showTask: event.target.checked })}
-                label={messages.taskName}
+                label={messages.taskTitle}
                 icon={<EditOutlined aria-hidden />}
               />
               <OptionCard
