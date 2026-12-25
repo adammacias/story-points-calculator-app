@@ -1,4 +1,4 @@
-import { Estimate, isEstimate } from './estimate'
+import { Estimate, getStep, isEstimate } from './estimate'
 import { ScaleId, isScaleId } from './scale'
 import { MAX_TASK_LENGTH } from './share'
 
@@ -22,6 +22,7 @@ export type Room = {
   hostKey: string;
   scaleId: ScaleId;
   task: string;
+  round: number;
   isRevealed: boolean;
   expiresAt: number;
   nextId: number;
@@ -52,6 +53,7 @@ export type ParticipantView = {
 
 export type RoomView = {
   ownId: number;
+  round: number;
   scaleId: ScaleId;
   task: string;
   isRevealed: boolean;
@@ -101,7 +103,7 @@ export const parseMessage = (data: unknown): ClientMessage | null => {
 }
 
 export const createRoom = (options: RoomOptions, hostKey: string, expiresAt: number): Room =>
-  ({ ...options, hostKey, expiresAt, isRevealed: false, nextId: 1, participants: [] })
+  ({ ...options, hostKey, expiresAt, round: 1, isRevealed: false, nextId: 1, participants: [] })
 
 export const findParticipant = (room: Room, key: string) =>
   room.participants.find((participant) => participant.key === key)
@@ -155,6 +157,7 @@ export const applyAction = (
   return {
     ...room,
     task: action.task,
+    round: room.round + 1,
     isRevealed: false,
     participants: room.participants
       .filter(({ id }) => onlineIds.has(id))
@@ -165,6 +168,7 @@ export const applyAction = (
 // O que cada pessoa pode ver: antes da revelação, só o próprio voto.
 export const getRoomView = (room: Room, ownId: number, onlineIds: ReadonlySet<number>): RoomView => ({
   ownId,
+  round: room.round,
   scaleId: room.scaleId,
   task: room.task,
   isRevealed: room.isRevealed,
@@ -178,3 +182,33 @@ export const getRoomView = (room: Room, ownId: number, onlineIds: ReadonlySet<nu
     vote: room.isRevealed || id === ownId ? vote : null,
   })),
 })
+
+// Onde os votos se separam. É por aí que a conversa do time começa.
+export type Agreement = 'single' | 'same' | 'samePoints' | 'uncertainty' | 'complexity' | 'both';
+
+export type VoteSummary = {
+  lowest: Estimate;
+  highest: Estimate;
+  agreement: Agreement;
+};
+
+const getSpread = (values: number[]) => Math.max(...values) - Math.min(...values)
+
+const getAgreement = (votes: Estimate[]): Agreement => {
+  if (votes.length === 1) return 'single'
+
+  const uncertainty = getSpread(votes.map((vote) => vote.uncertainty))
+  const complexity = getSpread(votes.map((vote) => vote.complexity))
+
+  if (uncertainty === 0 && complexity === 0) return 'same'
+  if (getSpread(votes.map(getStep)) === 0) return 'samePoints'
+  if (uncertainty === complexity) return 'both'
+  return uncertainty > complexity ? 'uncertainty' : 'complexity'
+}
+
+export const summarizeVotes = (votes: Estimate[]): VoteSummary | null => {
+  if (votes.length === 0) return null
+
+  const sorted = [...votes].sort((first, second) => getStep(first) - getStep(second))
+  return { lowest: sorted[0], highest: sorted[sorted.length - 1], agreement: getAgreement(votes) }
+}

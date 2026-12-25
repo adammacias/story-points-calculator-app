@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import {
   MAX_NAME_LENGTH, MAX_PARTICIPANTS, Room, RoomAction, RoomError, applyAction, createRoom, getRoomView, joinRoom,
-  parseMessage, parseRoomOptions,
+  parseMessage, parseRoomOptions, summarizeVotes,
 } from './room'
 import { MAX_TASK_LENGTH } from './share'
 
@@ -71,7 +71,7 @@ describe('votação', () => {
     const revealed = apply(votedRoom(), HOST, { type: 'reveal' })
     const room = apply(revealed, HOST, { type: 'start', task: 'Busca' }, new Set([HOST]))
 
-    expect(room).toMatchObject({ task: 'Busca', isRevealed: false })
+    expect(room).toMatchObject({ task: 'Busca', round: 2, isRevealed: false })
     expect(room.participants).toEqual([{ id: HOST, key: HOST_KEY, name: 'Ana', vote: null }])
   })
 
@@ -133,5 +133,26 @@ describe('parseRoomOptions', () => {
     expect(parseRoomOptions({ scaleId: 'fibonacci' })).toEqual({ scaleId: 'fibonacci', task: '' })
     expect(parseRoomOptions({ scaleId: 'outra' })).toBeNull()
     expect(parseRoomOptions(null)).toBeNull()
+  })
+})
+
+describe('summarizeVotes', () => {
+  it.each([
+    ['single', [[1, 2]]],
+    ['same', [[1, 2], [1, 2]]],
+    ['samePoints', [[3, 1], [0, 4]]],
+    ['uncertainty', [[0, 1], [3, 2]]],
+    ['complexity', [[1, 0], [1, 4]]],
+    ['both', [[0, 0], [2, 2]]],
+  ])('reconhece %s', (agreement, votes) => {
+    const estimates = votes.map(([uncertainty, complexity]) => ({ uncertainty, complexity }))
+    expect(summarizeVotes(estimates)?.agreement).toBe(agreement)
+  })
+
+  it('acha o menor e o maior voto', () => {
+    const votes = [{ uncertainty: 2, complexity: 2 }, { uncertainty: 0, complexity: 1 }, { uncertainty: 4, complexity: 3 }]
+
+    expect(summarizeVotes(votes)).toMatchObject({ lowest: votes[1], highest: votes[2] })
+    expect(summarizeVotes([])).toBeNull()
   })
 })
