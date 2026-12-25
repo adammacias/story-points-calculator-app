@@ -1,17 +1,19 @@
 "use client";
 
 import React, { useEffect, useState } from 'react';
-import { FrownOutlined, SmileOutlined } from '@ant-design/icons';
+import { FrownOutlined, SaveOutlined, SmileOutlined } from '@ant-design/icons';
 import { ConfigProvider, Slider, SliderSingleProps } from 'antd';
 
 import { CopyButton } from '@/components/copy-button'
+import { HistoryList } from '@/components/history-list'
 import { LanguageSwitch } from '@/components/language-switch'
 import { ScaleTable } from '@/components/scale-table'
 import { STATUS_COLORS } from '@/components/status-colors'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { Estimate, MAX_LEVEL, getAdvice, getPoints, getStatus } from '@/lib/estimate'
+import { addEntry, historyStore } from '@/lib/history'
 import { DICTIONARIES, LOCALE_PATHS, Locale } from '@/lib/i18n'
-import { DEFAULT_ESTIMATE, buildHash, parseHash } from '@/lib/share'
+import { DEFAULT_ESTIMATE, MAX_TASK_LENGTH, SharedEstimate, buildHash, parseHash } from '@/lib/share'
 import { useHydrated } from '@/lib/use-hydrated'
 
 // O Safari limita quantas vezes por minuto a URL pode mudar.
@@ -47,7 +49,7 @@ type StoryPointsCalculatorProps = {
 };
 
 type CalculatorProps = StoryPointsCalculatorProps & {
-  initialEstimate: Estimate;
+  initialEstimate: SharedEstimate;
 };
 
 const IconSlider: React.FC<SliderSingleProps> = (props) => {
@@ -72,6 +74,10 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
 
   const [formData, setFormData] = useState(initialEstimate);
 
+  const [isSaved, setIsSaved] = useState(false)
+
+  const task = formData.task.trim()
+
   const hash = buildHash(formData)
 
   useEffect(() => {
@@ -93,15 +99,23 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
     return () => window.removeEventListener('hashchange', handleHashChange)
   }, [])
 
-  const handleInputChange = (
-    value: number,
-    field: keyof Estimate
-  ) => {
-    setFormData({
-      ...formData,
-      [field]: value,
-    });
+  const updateEstimate = (changes: Partial<SharedEstimate>) => {
+    setFormData({ ...formData, ...changes });
+    setIsSaved(false)
   };
+
+  const handleSave = (event: React.SyntheticEvent) => {
+    event.preventDefault()
+    if (!task) return
+
+    historyStore.write(addEntry(historyStore.read(), { ...formData, task, savedAt: Date.now() }))
+    setIsSaved(true)
+  }
+
+  const handleOpen = ({ uncertainty, complexity, task }: SharedEstimate) => {
+    updateEstimate({ uncertainty, complexity, task })
+    window.scrollTo({ top: 0 })
+  }
 
   const result = getPoints(formData)
 
@@ -112,7 +126,7 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
       .map((field) => `${messages[field]}: ${messages.levels[formData[field]]}`)
       .join(', ')
 
-    return `${messages.points(result)} (${levels})\n${location.origin}${LOCALE_PATHS[locale]}${hash}`
+    return `${task && `${task}: `}${messages.points(result)} (${levels})\n${location.origin}${LOCALE_PATHS[locale]}${hash}`
   }
 
   return (
@@ -147,7 +161,7 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
         className="grid items-center w-full max-w-[800px] gap-10 px-6 py-8 justify-self-center lg:max-w-6xl lg:grid-cols-2 lg:gap-16"
         style={{ gridArea: 'form' }}
       >
-        <form className="grid content-center min-w-0 gap-8 sm:gap-12">
+        <form className="grid content-center min-w-0 gap-8 sm:gap-10" onSubmit={handleSave}>
           <div>
             <p className="mb-4 text-2xl">
               {messages.uncertainty}: <strong key={formData.uncertainty} className="inline-block fade-in">{messages.levels[formData.uncertainty]}</strong>
@@ -158,7 +172,7 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
               tooltip={{ open: false }}
               ariaLabelForHandle={messages.uncertainty}
               ariaValueTextFormatterForHandle={value => `${messages.levels[value]}. ${messages.levelExamples.uncertainty[value]}`}
-              onChange={value => handleInputChange(value, 'uncertainty')}
+              onChange={value => updateEstimate({ uncertainty: value })}
             />
             <p key={`example-${formData.uncertainty}`} className="mt-4 text-base text-gray-600 fade-in dark:text-gray-400 min-h-12">
               {messages.levelExamples.uncertainty[formData.uncertainty]}
@@ -175,7 +189,7 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
               tooltip={{ open: false }}
               ariaLabelForHandle={messages.complexity}
               ariaValueTextFormatterForHandle={value => `${messages.levels[value]}. ${messages.levelExamples.complexity[value]}`}
-              onChange={value => handleInputChange(value, 'complexity')}
+              onChange={value => updateEstimate({ complexity: value })}
             />
             <p key={`example-${formData.complexity}`} className="mt-4 text-base text-gray-600 fade-in dark:text-gray-400 min-h-12">
               {messages.levelExamples.complexity[formData.complexity]}
@@ -183,16 +197,40 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
           </div>
 
           <div className="flex flex-wrap justify-center gap-3">
+            <label className="text-left basis-full">
+              <span className="block mb-1 font-medium">{messages.taskName}</span>
+              <input
+                type="text"
+                required
+                // Exige algo além de espaços.
+                pattern=".*\S.*"
+                maxLength={MAX_TASK_LENGTH}
+                autoComplete="off"
+                placeholder={messages.taskPlaceholder}
+                className="field"
+                value={formData.task}
+                onChange={event => updateEstimate({ task: event.target.value })}
+              />
+            </label>
+            <button type="submit" className="button">
+              <SaveOutlined aria-hidden />
+              {messages.save}
+            </button>
             <CopyButton
               label={messages.copy}
               copiedLabel={messages.copied}
               errorLabel={messages.copyError}
               getText={getShareText}
             />
+            <p role="status" className="text-sm basis-full min-h-5">
+              {isSaved && messages.saved}
+            </p>
           </div>
         </form>
 
         <ScaleTable estimate={formData} messages={messages} />
+
+        <HistoryList messages={messages} onOpen={handleOpen} />
       </div>
     </main>
   );

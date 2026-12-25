@@ -13,6 +13,16 @@ const HIGH_LEVEL = 3
 
 const SPLIT_FROM_POINTS = 13
 
+const isLevel = (value: unknown) =>
+  Number.isInteger(value) && Number(value) >= 0 && Number(value) <= MAX_LEVEL
+
+export const isEstimate = (value: unknown): value is Estimate => {
+  if (typeof value !== 'object' || value === null) return false
+
+  const { uncertainty, complexity } = value as Partial<Estimate>
+  return isLevel(uncertainty) && isLevel(complexity)
+}
+
 // Linhas: incerteza. Colunas: complexidade.
 export const MATRIX = [
   [1, 2, 3, 5, 8],

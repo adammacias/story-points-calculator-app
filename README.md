@@ -32,7 +32,11 @@ A mesma tabela aparece no app, com a posição atual destacada. Além da pontua�
 
 ## Compartilhar
 
-O botão de copiar leva a pontuação, os níveis escolhidos e um link que abre a mesma estimativa, prontos para colar no Jira ou no chat. A estimativa fica no hash da URL, que o navegador não envia ao servidor.
+O botão de copiar leva o nome da tarefa, a pontuação, os níveis escolhidos e um link que abre a mesma estimativa, prontos para colar no Jira ou no chat. A estimativa fica no hash da URL, que o navegador não envia ao servidor.
+
+## Histórico
+
+Com um nome, a estimativa pode ser salva no histórico e reaberta depois. Ficam guardadas as últimas 100, só no navegador de quem salvou.
 
 ## Idiomas e temas
 

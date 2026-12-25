@@ -1,6 +1,12 @@
 import { Estimate, MAX_LEVEL } from './estimate'
 
-export const DEFAULT_ESTIMATE: Estimate = { uncertainty: 0, complexity: 0 }
+export const MAX_TASK_LENGTH = 120
+
+export type SharedEstimate = Estimate & {
+  task: string;
+};
+
+export const DEFAULT_ESTIMATE: SharedEstimate = { uncertainty: 0, complexity: 0, task: '' }
 
 // Nos links os níveis vão de 1 a 5, como as pessoas contam.
 const parseLevel = (value: string | null) => {
@@ -9,13 +15,18 @@ const parseLevel = (value: string | null) => {
 }
 
 // A estimativa fica no hash, que o navegador não envia ao servidor.
-export const buildHash = ({ uncertainty, complexity }: Estimate) =>
-  `#${new URLSearchParams({ u: `${uncertainty + 1}`, c: `${complexity + 1}` })}`
+export const buildHash = ({ uncertainty, complexity, task }: SharedEstimate) => {
+  const params = new URLSearchParams({ u: `${uncertainty + 1}`, c: `${complexity + 1}` })
+  if (task.trim()) params.set('t', task.trim())
 
-export const parseHash = (hash: string): Estimate | null => {
+  return `#${params}`
+}
+
+export const parseHash = (hash: string): SharedEstimate | null => {
   const params = new URLSearchParams(hash.replace(/^#/, ''))
   const uncertainty = parseLevel(params.get('u'))
   const complexity = parseLevel(params.get('c'))
+  if (uncertainty === null || complexity === null) return null
 
-  return uncertainty === null || complexity === null ? null : { uncertainty, complexity }
+  return { uncertainty, complexity, task: (params.get('t') ?? '').trim().slice(0, MAX_TASK_LENGTH) }
 }

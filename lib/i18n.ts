@@ -17,6 +17,14 @@ export type Dictionary = {
   copy: string;
   copied: string;
   copyError: string;
+  taskName: string;
+  taskPlaceholder: string;
+  save: string;
+  saved: string;
+  history: string;
+  historyHint: string;
+  historyEmpty: string;
+  removeFromHistory: (task: string) => string;
   scaleTitle: string;
   levels: string[];
   levelExamples: Record<keyof Estimate, string[]>;
@@ -68,6 +76,14 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     copy: 'Copy estimate',
     copied: 'Copied!',
     copyError: 'Could not copy. Use the link in the address bar.',
+    taskName: 'Task name',
+    taskPlaceholder: 'E.g. PROJ-123 Sign in with Google',
+    save: 'Save to history',
+    saved: 'Saved to history.',
+    history: 'History',
+    historyHint: 'The last 100 estimates, saved only in this browser. Select one to open it again.',
+    historyEmpty: 'Name the task and save it to find the estimate here later. It stays only in this browser.',
+    removeFromHistory: (task) => `Remove from history: ${task}`,
     scaleTitle: 'Where the number comes from',
     levels: ['Minimal', 'Low', 'Moderate', 'Extreme', 'Maximum'],
     levelExamples: {
@@ -107,6 +123,14 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     copy: 'Copiar estimativa',
     copied: 'Copiado!',
     copyError: 'Não foi possível copiar. Use o link da barra de endereço.',
+    taskName: 'Nome da tarefa',
+    taskPlaceholder: 'Ex.: PROJ-123 Login com Google',
+    save: 'Salvar no histórico',
+    saved: 'Salvo no histórico.',
+    history: 'Histórico',
+    historyHint: 'As últimas 100 estimativas, salvas só neste navegador. Selecione uma para abrir de novo.',
+    historyEmpty: 'Dê um nome à tarefa e salve para achar a estimativa aqui depois. Ela fica só neste navegador.',
+    removeFromHistory: (task) => `Remover do histórico: ${task}`,
     scaleTitle: 'De onde vem o número',
     levels: ['Mínima', 'Pouca', 'Moderada', 'Extrema', 'Máxima'],
     levelExamples: {
