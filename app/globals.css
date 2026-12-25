@@ -85,6 +85,17 @@ body {
   background: color-mix(in srgb, var(--button) 88%, var(--foreground));
 }
 
+/* A largura mínima evita que a linha se mexa quando o texto vira "Copiado". */
+.copy-button {
+  min-width: 128px;
+}
+
+.copy-button[data-copied] {
+  border-color: var(--copied);
+  background: color-mix(in srgb, var(--copied) 25%, var(--background));
+  color: var(--foreground);
+}
+
 .button:focus-visible {
   outline: 2px solid currentcolor;
   outline-offset: 2px;
@@ -96,13 +107,12 @@ body {
 
 .field {
   width: 100%;
-  min-height: 44px;
-  padding: 0 14px;
+  min-height: 56px;
+  padding: 0 18px;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--background);
-  /* Abaixo de 16px o iPhone aproxima a página ao tocar no campo. */
-  font-size: 16px;
+  font-size: 18px;
 }
 
 .field::placeholder {
@@ -112,48 +122,6 @@ body {
 .field:focus-visible {
   outline: 2px solid var(--foreground);
   outline-offset: 1px;
-}
-
-.field-group {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  row-gap: 4px;
-}
-
-.field-group .field {
-  border-radius: 10px 0 0 10px;
-}
-
-/* A largura fixa evita que o campo mude de tamanho quando o texto vira "Copiado". */
-.field-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-width: 116px;
-  margin-left: -1px;
-  border: 1px solid var(--border);
-  border-radius: 0 10px 10px 0;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.field-button:hover {
-  background: color-mix(in srgb, currentcolor 6%, transparent);
-}
-
-.field-button[data-copied] {
-  border-color: var(--copied);
-  background: color-mix(in srgb, var(--copied) 25%, transparent);
-}
-
-.field-button:focus-visible {
-  outline: 2px solid var(--foreground);
-  outline-offset: 1px;
-}
-
-.field-group :focus-visible {
-  z-index: 1;
 }
 
 .history-entry {

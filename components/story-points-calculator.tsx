@@ -165,29 +165,20 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
 
         <div className="grid content-center min-w-0 gap-8 sm:gap-10">
           {showTask && (
-            <div className="field-group">
-              <input
-                ref={taskRef}
-                type="text"
-                aria-label={messages.taskTitle}
-                required={showHistory}
-                // Exige algo além de espaços.
-                pattern=".*\S.*"
-                maxLength={MAX_TASK_LENGTH}
-                autoComplete="off"
-                placeholder={messages.taskPlaceholder}
-                className="field"
-                value={formData.task}
-                onChange={event => updateEstimate({ task: event.target.value })}
-              />
-              <CopyButton
-                className="field-button"
-                label={messages.copy}
-                copiedLabel={messages.copied}
-                errorLabel={messages.copyError}
-                getText={getShareText}
-              />
-            </div>
+            <input
+              ref={taskRef}
+              type="text"
+              aria-label={messages.taskTitle}
+              required={showHistory}
+              // Exige algo além de espaços.
+              pattern=".*\S.*"
+              maxLength={MAX_TASK_LENGTH}
+              autoComplete="off"
+              placeholder={messages.taskPlaceholder}
+              className="field"
+              value={formData.task}
+              onChange={event => updateEstimate({ task: event.target.value })}
+            />
           )}
 
           <div>
@@ -224,31 +215,26 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
             </p>
           </div>
 
-          {(showHistory || !showTask) && (
-            <div className="flex flex-wrap justify-center gap-3">
-              {showHistory && (
-                <>
-                  <button type="button" className="button" onClick={handleSave}>
-                    <SaveOutlined aria-hidden />
-                    {messages.save}
-                  </button>
-                  <HistoryDialog messages={messages} onOpen={handleOpen} />
-                </>
-              )}
-              {!showTask && (
-                <CopyButton
-                  className="button button-primary"
-                  label={messages.copyEstimate}
-                  copiedLabel={messages.copied}
-                  errorLabel={messages.copyError}
-                  getText={getShareText}
-                />
-              )}
-              <p role="status" className="text-sm basis-full min-h-5">
-                {isSaved && messages.saved}
-              </p>
-            </div>
-          )}
+          <div className="flex flex-wrap justify-center gap-3">
+            <CopyButton
+              label={messages.copy}
+              copiedLabel={messages.copied}
+              errorLabel={messages.copyError}
+              getText={getShareText}
+            />
+            {showHistory && (
+              <>
+                <button type="button" className="button" onClick={handleSave}>
+                  <SaveOutlined aria-hidden />
+                  {messages.save}
+                </button>
+                <HistoryDialog messages={messages} onOpen={handleOpen} />
+              </>
+            )}
+            <p role="status" className="text-sm basis-full min-h-5">
+              {isSaved && messages.saved}
+            </p>
+          </div>
         </div>
 
         {showTable && <ScaleTable estimate={formData} scale={scale} messages={messages} />}

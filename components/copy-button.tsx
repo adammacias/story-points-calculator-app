@@ -6,14 +6,13 @@ import { useEffect, useState } from 'react'
 const FEEDBACK_MS = 2500
 
 type CopyButtonProps = {
-  className: string;
   label: string;
   copiedLabel: string;
   errorLabel: string;
   getText: () => string;
 };
 
-export const CopyButton: React.FC<CopyButtonProps> = ({ className, label, copiedLabel, errorLabel, getText }) => {
+export const CopyButton: React.FC<CopyButtonProps> = ({ label, copiedLabel, errorLabel, getText }) => {
   const [feedback, setFeedback] = useState<'copied' | 'error' | null>(null)
 
   useEffect(() => {
@@ -34,11 +33,11 @@ export const CopyButton: React.FC<CopyButtonProps> = ({ className, label, copied
 
   return (
     <>
-      <button type="button" className={className} data-copied={feedback === 'copied' || undefined} onClick={handleCopy}>
+      <button type="button" className="button button-primary copy-button" data-copied={feedback === 'copied' || undefined} onClick={handleCopy}>
         {feedback === 'copied' ? <CheckOutlined aria-hidden /> : <CopyOutlined aria-hidden />}
         {feedback === 'copied' ? copiedLabel : label}
       </button>
-      <span role="status" className={feedback === 'error' ? 'basis-full col-span-full text-sm' : 'sr-only'}>
+      <span role="status" className={feedback === 'error' ? 'order-last basis-full text-sm' : 'sr-only'}>
         {feedback === 'copied' && copiedLabel}
         {feedback === 'error' && errorLabel}
       </span>

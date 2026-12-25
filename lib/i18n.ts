@@ -23,7 +23,6 @@ export type Dictionary = {
   points: (points: number) => string;
   advice: Record<Advice, string>;
   copy: string;
-  copyEstimate: string;
   copied: string;
   copyError: string;
   taskTitle: string;
@@ -97,12 +96,11 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       ok: 'All good! This task is the ideal size.',
     },
     copy: 'Copy',
-    copyEstimate: 'Copy estimate',
     copied: 'Copied',
     copyError: 'Could not copy. Use the link in the address bar.',
     taskTitle: 'Task title',
     taskPlaceholder: 'Enter the task title...',
-    save: 'Save estimate',
+    save: 'Save',
     saved: 'Saved to history.',
     history: 'History',
     historyHint: 'The last 100 estimates, saved only in this browser. Select one to open it again.',
@@ -165,12 +163,11 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       ok: 'Tudo certo! Tarefa com tamanho ideal.',
     },
     copy: 'Copiar',
-    copyEstimate: 'Copiar estimativa',
     copied: 'Copiado',
     copyError: 'Não foi possível copiar. Use o link da barra de endereço.',
     taskTitle: 'Título da tarefa',
     taskPlaceholder: 'Digite o título da tarefa...',
-    save: 'Salvar estimativa',
+    save: 'Salvar',
     saved: 'Salvo no histórico.',
     history: 'Histórico',
     historyHint: 'As últimas 100 estimativas, salvas só neste navegador. Selecione uma para abrir de novo.',
