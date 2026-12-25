@@ -1,4 +1,5 @@
 import { Advice, Estimate } from './estimate'
+import { ScaleId } from './scale'
 
 export type Locale = 'en' | 'pt-br'
 
@@ -28,13 +29,9 @@ export type Dictionary = {
   historyEmpty: string;
   removeFromHistory: (task: string) => string;
   scaleTitle: string;
-  scaleEdit: string;
+  scale: string;
   scaleHint: string;
-  scaleValue: (position: number, total: number) => string;
-  scaleSave: string;
-  scaleReset: string;
-  scaleSaved: string;
-  scaleError: string;
+  scaleNames: Record<ScaleId, string>;
   otherScale: string;
   adoptScale: string;
   useMyScale: string;
@@ -99,13 +96,15 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     historyEmpty: 'Name the task and save it to find the estimate here later. It stays only in this browser.',
     removeFromHistory: (task) => `Remove from history: ${task}`,
     scaleTitle: 'Where the number comes from',
-    scaleEdit: 'Adjust team scale',
-    scaleHint: 'Values from the smallest to the biggest task. From the 6th value on, the app suggests splitting. To share the scale with your team, send a copied estimate: whoever opens the link can adopt it.',
-    scaleValue: (position, total) => `Scale value ${position} of ${total}`,
-    scaleSave: 'Save scale',
-    scaleReset: 'Restore default',
-    scaleSaved: 'Scale saved in this browser.',
-    scaleError: 'Each value must be equal to or greater than the previous one.',
+    scale: 'Team scale',
+    scaleHint: 'The choice stays in this browser and goes along in copied links. The tip to split a task starts at the 6th value.',
+    scaleNames: {
+      default: 'Default',
+      fibonacci: 'Fibonacci',
+      half: 'With half point',
+      double: 'Doubling',
+      linear: '1 to 9',
+    },
     otherScale: 'This estimate uses a different scale from yours.',
     adoptScale: 'Adopt this scale',
     useMyScale: 'Use my scale',
@@ -158,13 +157,15 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     historyEmpty: 'Dê um nome à tarefa e salve para achar a estimativa aqui depois. Ela fica só neste navegador.',
     removeFromHistory: (task) => `Remover do histórico: ${task}`,
     scaleTitle: 'De onde vem o número',
-    scaleEdit: 'Ajustar escala do time',
-    scaleHint: 'Valores da menor para a maior tarefa. A partir do 6º, o app sugere dividir. Para passar a escala ao time, envie uma estimativa copiada: quem abrir o link pode adotar a escala.',
-    scaleValue: (position, total) => `Valor ${position} de ${total} da escala`,
-    scaleSave: 'Salvar escala',
-    scaleReset: 'Voltar ao padrão',
-    scaleSaved: 'Escala salva neste navegador.',
-    scaleError: 'Cada valor precisa ser igual ou maior que o anterior.',
+    scale: 'Escala do time',
+    scaleHint: 'A escolha fica neste navegador e vai junto nos links copiados. A sugestão de dividir começa no 6º valor.',
+    scaleNames: {
+      default: 'Padrão',
+      fibonacci: 'Fibonacci',
+      half: 'Com meio ponto',
+      double: 'Dobrando',
+      linear: 'De 1 a 9',
+    },
     otherScale: 'Esta estimativa usa uma escala diferente da sua.',
     adoptScale: 'Adotar esta escala',
     useMyScale: 'Usar a minha',

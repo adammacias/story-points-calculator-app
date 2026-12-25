@@ -7,15 +7,15 @@ import { CopyButton } from '@/components/copy-button'
 import { HistoryList } from '@/components/history-list'
 import { LanguageSwitch } from '@/components/language-switch'
 import { LevelSlider } from '@/components/level-slider'
-import { ScaleEditor } from '@/components/scale-editor'
+import { ScalePicker } from '@/components/scale-picker'
 import { ScaleTable } from '@/components/scale-table'
 import { STATUS_COLORS } from '@/components/status-colors'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { useBrowserStore } from '@/lib/browser-store'
-import { Scale, getAdvice, getPoints, getStatus, getStep } from '@/lib/estimate'
+import { getAdvice, getPoints, getStatus, getStep } from '@/lib/estimate'
 import { addEntry, historyStore } from '@/lib/history'
 import { DICTIONARIES, LOCALE_PATHS, Locale } from '@/lib/i18n'
-import { isSameScale, scaleStore } from '@/lib/scale'
+import { SCALES, ScaleId, scaleStore } from '@/lib/scale'
 import { MAX_TASK_LENGTH, SharedEstimate, buildHash, parseHash } from '@/lib/share'
 import { useHydrated } from '@/lib/use-hydrated'
 
@@ -30,11 +30,11 @@ type StoryPointsCalculatorProps = {
 };
 
 // Sem escala própria, a estimativa segue a escala do time salva no navegador.
-type FormData = Omit<SharedEstimate, 'scale'> & {
-  scale: Scale | null;
+type FormData = Omit<SharedEstimate, 'scaleId'> & {
+  scaleId: ScaleId | null;
 };
 
-const EMPTY_FORM: FormData = { uncertainty: 0, complexity: 0, task: '', scale: null }
+const EMPTY_FORM: FormData = { uncertainty: 0, complexity: 0, task: '', scaleId: null }
 
 type CalculatorProps = StoryPointsCalculatorProps & {
   initialEstimate: FormData;
@@ -49,13 +49,15 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
 
   const task = formData.task.trim()
 
-  const teamScale = useBrowserStore(scaleStore)
+  const teamScaleId = useBrowserStore(scaleStore)
 
-  const scale = formData.scale ?? teamScale
+  const scaleId = formData.scaleId ?? teamScaleId
 
-  const hash = buildHash({ ...formData, scale })
+  const scale = SCALES[scaleId]
 
-  const emptyHash = buildHash({ ...EMPTY_FORM, scale: teamScale })
+  const hash = buildHash({ ...formData, scaleId })
+
+  const emptyHash = buildHash({ ...EMPTY_FORM, scaleId: teamScaleId })
 
   useEffect(() => {
     const isUntouched = !location.hash && hash === emptyHash
@@ -85,18 +87,18 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
     event.preventDefault()
     if (!task) return
 
-    historyStore.write(addEntry(historyStore.read(), { ...formData, task, scale, savedAt: Date.now() }))
+    historyStore.write(addEntry(historyStore.read(), { ...formData, task, scaleId, savedAt: Date.now() }))
     setIsSaved(true)
   }
 
-  const handleOpen = ({ uncertainty, complexity, task, scale }: SharedEstimate) => {
-    updateEstimate({ uncertainty, complexity, task, scale })
+  const handleOpen = ({ uncertainty, complexity, task, scaleId }: SharedEstimate) => {
+    updateEstimate({ uncertainty, complexity, task, scaleId })
     window.scrollTo({ top: 0 })
   }
 
-  const handleSaveScale = (newScale: Scale) => {
-    scaleStore.write(newScale)
-    updateEstimate({ scale: null })
+  const handleChangeScale = (newScaleId: ScaleId) => {
+    scaleStore.write(newScaleId)
+    updateEstimate({ scaleId: null })
   }
 
   const result = getPoints(formData, scale)
@@ -143,13 +145,13 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
         className="grid content-start w-full max-w-[640px] gap-10 px-6 py-8 justify-self-center lg:px-10 lg:pt-20"
         style={{ gridArea: 'form' }}
       >
-        {!isSameScale(scale, teamScale) && (
+        {scaleId !== teamScaleId && (
           <div className="flex flex-wrap items-center justify-center gap-3">
             <p role="status">{messages.otherScale}</p>
-            <button type="button" className="button" onClick={() => handleSaveScale(scale)}>
+            <button type="button" className="button" onClick={() => handleChangeScale(scaleId)}>
               {messages.adoptScale}
             </button>
-            <button type="button" className="button" onClick={() => updateEstimate({ scale: null })}>
+            <button type="button" className="button" onClick={() => updateEstimate({ scaleId: null })}>
               {messages.useMyScale}
             </button>
           </div>
@@ -224,7 +226,7 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
 
         <div className="min-w-0">
           <ScaleTable estimate={formData} scale={scale} messages={messages} />
-          <ScaleEditor scale={scale} messages={messages} onSave={handleSaveScale} />
+          <ScalePicker scaleId={scaleId} messages={messages} onChange={handleChangeScale} />
         </div>
 
         <HistoryList messages={messages} onOpen={handleOpen} />

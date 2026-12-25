@@ -1,29 +1,25 @@
 import { describe, expect, it } from 'vitest'
 
-import { DEFAULT_SCALE } from './estimate'
-import { isSameScale, isScale } from './scale'
+import { DEFAULT_SCALE, MAX_LEVEL } from './estimate'
+import { DEFAULT_SCALE_ID, SCALES, SCALE_IDS, isScaleId } from './scale'
 
-describe('isScale', () => {
-  it.each([
-    ['a escala padrão', [...DEFAULT_SCALE]],
-    ['meio ponto', [0.5, 1, 2, 3, 5, 8, 13, 20, 40]],
-    ['valores repetidos', [1, 2, 3, 5, 8, 13, 21, 21, 21]],
-  ])('aceita %s', (_, scale) => expect(isScale(scale)).toBe(true))
+describe('escalas prontas', () => {
+  it('mantém a escala atual como padrão', () => {
+    expect(SCALES[DEFAULT_SCALE_ID]).toBe(DEFAULT_SCALE)
+  })
 
-  it.each([
-    ['ordem decrescente', [1, 2, 3, 5, 8, 13, 40, 20, 100]],
-    ['menos valores', [1, 2, 3]],
-    ['zero', [0, 2, 3, 5, 8, 13, 20, 40, 100]],
-    ['valor alto demais', [1, 2, 3, 5, 8, 13, 20, 40, 1000]],
-    ['texto', [1, 2, 3, 5, 8, 13, 20, 40, '100']],
-    ['valor vazio', [NaN, 2, 3, 5, 8, 13, 20, 40, 100]],
-    ['nada', null],
-  ])('recusa %s', (_, scale) => expect(isScale(scale)).toBe(false))
+  it.each(SCALE_IDS)('%s tem um valor crescente para cada soma de níveis', (id) => {
+    const scale = SCALES[id]
+
+    expect(scale).toHaveLength(MAX_LEVEL * 2 + 1)
+    scale.slice(1).forEach((points, index) => expect(points).toBeGreaterThan(scale[index]))
+  })
 })
 
-describe('isSameScale', () => {
-  it('compara os valores', () => {
-    expect(isSameScale(DEFAULT_SCALE, [...DEFAULT_SCALE])).toBe(true)
-    expect(isSameScale(DEFAULT_SCALE, [1, 2, 3, 5, 8, 13, 21, 40, 100])).toBe(false)
+describe('isScaleId', () => {
+  it.each(SCALE_IDS)('aceita %s', (id) => expect(isScaleId(id)).toBe(true))
+
+  it.each(['', 'outra', 'toString', null, [1, 2, 3]])('recusa %s', (value) => {
+    expect(isScaleId(value)).toBe(false)
   })
 })

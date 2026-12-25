@@ -1,24 +1,26 @@
 import { createBrowserStore } from './browser-store'
 import { DEFAULT_SCALE, Scale } from './estimate'
 
-export const MIN_POINTS = 0.1
+export type ScaleId = 'default' | 'fibonacci' | 'half' | 'double' | 'linear';
 
-export const MAX_POINTS = 999
+export const DEFAULT_SCALE_ID: ScaleId = 'default'
 
-const isPoints = (value: unknown) =>
-  typeof value === 'number' && value >= MIN_POINTS && value <= MAX_POINTS && Number(value.toFixed(1)) === value
+// Links e histórico guardam só o nome da escala, então mudar valores daqui
+// muda estimativas já feitas. Para outros valores, crie uma escala nova.
+export const SCALES: Record<ScaleId, Scale> = {
+  default: DEFAULT_SCALE,
+  fibonacci: [1, 2, 3, 5, 8, 13, 21, 34, 55],
+  half: [0.5, 1, 2, 3, 5, 8, 13, 20, 40],
+  double: [1, 2, 4, 8, 16, 32, 64, 128, 256],
+  linear: [1, 2, 3, 4, 5, 6, 7, 8, 9],
+}
 
-// Valores podem se repetir, para times que usam menos de nove tamanhos.
-export const isScale = (value: unknown): value is Scale =>
-  Array.isArray(value)
-  && value.length === DEFAULT_SCALE.length
-  && value.every(isPoints)
-  && value.every((points, step) => step === 0 || points >= value[step - 1])
+export const SCALE_IDS = Object.keys(SCALES) as ScaleId[]
 
-export const isSameScale = (a: Scale, b: Scale) => a.every((points, step) => points === b[step])
+export const isScaleId = (value: unknown): value is ScaleId => SCALE_IDS.some((id) => id === value)
 
-export const scaleStore = createBrowserStore<Scale>(
+export const scaleStore = createBrowserStore<ScaleId>(
   'scale',
-  DEFAULT_SCALE,
-  (json) => (isScale(json) ? json : DEFAULT_SCALE),
+  DEFAULT_SCALE_ID,
+  (json) => (isScaleId(json) ? json : DEFAULT_SCALE_ID),
 )

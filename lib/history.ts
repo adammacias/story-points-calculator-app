@@ -1,12 +1,12 @@
 import { createBrowserStore } from './browser-store'
-import { Estimate, Scale, isEstimate } from './estimate'
-import { isScale } from './scale'
+import { Estimate, isEstimate } from './estimate'
+import { ScaleId, isScaleId } from './scale'
 
 export type HistoryEntry = Estimate & {
   task: string;
   savedAt: number;
-  // A escala do momento, para os pontos não mudarem se o time trocar os valores.
-  scale: Scale;
+  // A escala do momento, para os pontos não mudarem se o time trocar de escala.
+  scaleId: ScaleId;
 };
 
 export const MAX_ENTRIES = 100
@@ -14,8 +14,8 @@ export const MAX_ENTRIES = 100
 const isEntry = (value: unknown): value is HistoryEntry => {
   if (!isEstimate(value)) return false
 
-  const { task, savedAt, scale } = value as Partial<HistoryEntry>
-  return typeof task === 'string' && Number.isFinite(savedAt) && isScale(scale)
+  const { task, savedAt, scaleId } = value as Partial<HistoryEntry>
+  return typeof task === 'string' && Number.isFinite(savedAt) && isScaleId(scaleId)
 }
 
 export const parseHistory = (json: unknown): HistoryEntry[] =>

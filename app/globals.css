@@ -134,6 +134,37 @@ body {
   outline-offset: -2px;
 }
 
+.scale-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--slider-rail);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.scale-option input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  accent-color: var(--accent);
+}
+
+.scale-option:hover {
+  background: color-mix(in srgb, currentcolor 6%, transparent);
+}
+
+.scale-option:has(:checked) {
+  border-color: var(--accent);
+}
+
+.scale-option:has(:focus-visible) {
+  outline: 2px solid currentcolor;
+  outline-offset: 2px;
+}
+
 .scale-table {
   width: 100%;
   table-layout: fixed;

@@ -32,9 +32,19 @@ A mesma tabela aparece no app, com a posição atual destacada. Além da pontua�
 
 ## Escala do time
 
-A tabela usa nove valores, um para cada soma de níveis. O time pode trocar esses valores em "Ajustar escala do time", e a tabela acima continua como padrão. As sugestões seguem a posição na escala: dividir aparece a partir do sexto valor.
+A tabela usa nove valores, um para cada soma de níveis. O time escolhe entre cinco escalas prontas:
 
-A escala fica salva no navegador e vai junto nos links. Quem abre uma estimativa com outra escala vê um aviso e pode adotá-la ou usar a sua.
+| Escala | Valores |
+| --- | --- |
+| **Padrão** | 1, 2, 3, 5, 8, 13, 20, 40, 100 |
+| **Fibonacci** | 1, 2, 3, 5, 8, 13, 21, 34, 55 |
+| **Com meio ponto** | 0,5, 1, 2, 3, 5, 8, 13, 20, 40 |
+| **Dobrando** | 1, 2, 4, 8, 16, 32, 64, 128, 256 |
+| **De 1 a 9** | 1, 2, 3, 4, 5, 6, 7, 8, 9 |
+
+As sugestões seguem a posição na escala: dividir aparece a partir do sexto valor.
+
+A escolha fica salva no navegador e vai junto nos links. Quem abre uma estimativa com outra escala vê um aviso e pode adotá-la ou usar a sua.
 
 ## Compartilhar
 
