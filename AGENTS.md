@@ -27,6 +27,7 @@ Antes de concluir uma mudança, rode lint, testes e build. O GitHub Actions roda
 - `components/scale-table.tsx`: tabela 5×5 com a posição atual.
 - `components/dialog.tsx`: base dos modais. `components/history-dialog.tsx` mostra o histórico.
 - `components/settings-dialog.tsx`: modal da engrenagem, com a escala e as funcionalidades. As opções usam `components/option-card.tsx`.
+- `components/web-analytics.tsx`: Cloudflare Web Analytics, só em produção. Mantenha `spa: false` e nunca ponha dados da tarefa fora do hash da URL, que o script não envia.
 - `components/document.tsx`: `<html>`, fonte e scripts que rodam antes da primeira pintura.
 - `app/(en)` e `app/(pt-br)/pt-br`: rotas `/` e `/pt-br/`, cada grupo com o próprio layout raiz.
 

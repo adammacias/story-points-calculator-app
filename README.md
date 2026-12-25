@@ -62,6 +62,7 @@ O app está em inglês em `/` e em português em `/pt-br/`. Quem abre `/` com o 
 
 - **Regra separada da tela:** o cálculo fica em `lib/estimate.ts`, sem depender de React, e é coberto por testes.
 - **Sem servidor nem banco de dados:** a página é estática e as estimativas não saem do navegador.
+- **Visitas sem cookies:** o Cloudflare Web Analytics conta as visitas. Ele não recebe o hash da URL, onde ficam o título da tarefa e a estimativa.
 - **Idioma detectado no navegador:** as páginas continuam estáticas, e os textos ficam reunidos em `lib/i18n.ts`.
 - **Acessibilidade:** os controles funcionam pelo teclado e têm nome e descrição para leitores de tela.
 
