@@ -147,7 +147,7 @@ body {
 }
 
 .dialog {
-  width: min(560px, calc(100vw - 32px));
+  width: min(620px, calc(100vw - 32px));
   max-height: calc(100dvh - 32px);
   margin: auto;
   overflow-y: auto;
