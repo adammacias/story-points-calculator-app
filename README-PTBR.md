@@ -109,3 +109,7 @@ O GitHub Actions roda lint, testes e build a cada pull request e a cada push na 
 **Adam Macias**, Arquiteto de software, Engenheiro de IA e Analista de segurança da informação. JavaScript e TypeScript de ponta a ponta, com React, Next.js, Vue, Nuxt, Node.js e NestJS.
 
 [LinkedIn](https://www.linkedin.com/in/adamrmac) | [GitHub](https://github.com/adammacias) | [macias.dev](https://macias.dev) | [public@macias.dev](mailto:public@macias.dev)
+
+## Licença
+
+MIT, veja [LICENSE](LICENSE).
