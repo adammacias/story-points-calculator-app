@@ -6,7 +6,7 @@ App de uma página que transforma incerteza e complexidade em story points. É u
 
 Use o Node da versão em `.nvmrc`.
 
-- `npm run dev`: ambiente de desenvolvimento
+- `npm run dev`: ambiente de desenvolvimento. Para usar as salas, rode também o servidor de `worker/`.
 - `npm run lint`: ESLint
 - `npm test`: testes com Vitest
 - `npm run build`: build de produção, que também confere os tipos
@@ -27,13 +27,17 @@ O servidor das salas fica em `worker/`, com o próprio `package.json`, para o si
 - `lib/history.ts`: histórico de estimativas, salvo no `localStorage` por `lib/browser-store.ts`. Dados já salvos precisam continuar abrindo.
 - `lib/scale.ts`: escalas prontas e personalizada, sem React, porque o servidor das salas também usa. A escolhida pelo time fica no `localStorage`, em `lib/scale-store.ts`. Links e itens do histórico guardam o nome da escala pronta ou os valores da personalizada: não mude os valores de uma escala pronta existente.
 - `lib/room.ts`: regras da sala de votação e mensagens trocadas com o servidor, usadas dos dois lados.
+- `lib/room-connection.ts`: conexão do navegador com a sala, que reconecta sozinha. O endereço do servidor vem de `NEXT_PUBLIC_ROOMS_URL`. Sem ela, o site em produção esconde as salas.
+- `lib/room-sessions.ts`: quem a pessoa é em cada sala, salvo no `localStorage` para recarregar a página sem perder o lugar.
+- `components/room-page.tsx`: página da sala. Mostra `room-entry.tsx`, para criar ou entrar, ou `voting-room.tsx`, com a votação.
+- `components/level-fields.tsx` e `components/estimate-result.tsx`: controles e resultado, iguais na calculadora e na sala.
 - `worker/src/voting-room.ts`: a sala, um Durable Object por votação. Guarda os votos, avisa quem está conectado e se apaga em 24 horas.
 - `worker/src/index.ts`: cria salas, abre conexões e barra outros sites e excesso de pedidos.
 - `lib/settings.ts`: o que aparece na página, salvo no `localStorage`. Título e histórico começam desligados.
 - `lib/theme.ts`: tema claro e escuro.
 - `components/story-points-calculator.tsx`: a tela, igual para os dois idiomas.
 - `components/level-slider.tsx`: controle de nível, com botões de menos e mais e a cor do resultado (`--accent`).
-- `components/scale-table.tsx`: tabela 5×5 com a posição atual.
+- `components/scale-table.tsx`: tabela 5×5 com a posição atual ou, na sala, com os votos.
 - `components/dialog.tsx`: base dos modais. `components/history-dialog.tsx` mostra o histórico.
 - `components/settings-dialog.tsx`: modal da engrenagem, com a escala e as funcionalidades. As opções usam `components/option-card.tsx`.
 - `components/web-analytics.tsx`: Cloudflare Web Analytics, só em produção. Mantenha `spa: false` e nunca ponha dados da tarefa fora do hash da URL, que o script não envia.
@@ -41,7 +45,7 @@ O servidor das salas fica em `worker/`, com o próprio `package.json`, para o si
 - `public/sw.js`: service worker, que faz o app abrir sem internet. Uma página nova precisa entrar em `PAGES`. Só é registrado em produção: teste com `npm run build` e `npm start`.
 - `public/icons` e `app/apple-icon.png`: ícones do app instalado, com o mesmo desenho de `app/icon.svg`. Se um mudar, atualize todos.
 - `components/document.tsx`: `<html>`, fonte e scripts que rodam antes da primeira pintura.
-- `app/(en)` e `app/(pt-br)/pt-br`: rotas `/` e `/pt-br/`, cada grupo com o próprio layout raiz.
+- `app/(en)` e `app/(pt-br)/pt-br`: rotas `/` e `/pt-br/`, e a sala em `room/`, cada grupo com o próprio layout raiz.
 
 ## Regras do projeto
 
