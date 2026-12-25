@@ -13,13 +13,22 @@ Use o Node da versão em `.nvmrc`.
 
 Antes de concluir uma mudança, rode lint, testes e build. O GitHub Actions roda os três em cada pull request.
 
+O servidor das salas fica em `worker/`, com o próprio `package.json`, para o site não instalar as ferramentas da Cloudflare. Dentro dessa pasta:
+
+- `npm run dev`: servidor local em `http://localhost:8787`
+- `npm run typecheck` e `npm test`: tipos e testes no ambiente da Cloudflare. Rode os dois se mudar `worker/`, `lib/room.ts` ou algo que ele importa.
+- `npm run deploy`: publica na Cloudflare. Só com pedido explícito.
+
 ## Onde fica cada coisa
 
 - `lib/estimate.ts`: regra de cálculo, sem React. Os testes ficam em `lib/estimate.test.ts`.
 - `lib/i18n.ts`: todos os textos, em inglês e português, e a detecção de idioma.
 - `lib/share.ts`: link da estimativa, lido e escrito no hash da URL. Links já enviados precisam continuar abrindo.
 - `lib/history.ts`: histórico de estimativas, salvo no `localStorage` por `lib/browser-store.ts`. Dados já salvos precisam continuar abrindo.
-- `lib/scale.ts`: escalas prontas, personalizada e a escolhida pelo time, salva no `localStorage`. Links e itens do histórico guardam o nome da escala pronta ou os valores da personalizada: não mude os valores de uma escala pronta existente.
+- `lib/scale.ts`: escalas prontas e personalizada, sem React, porque o servidor das salas também usa. A escolhida pelo time fica no `localStorage`, em `lib/scale-store.ts`. Links e itens do histórico guardam o nome da escala pronta ou os valores da personalizada: não mude os valores de uma escala pronta existente.
+- `lib/room.ts`: regras da sala de votação e mensagens trocadas com o servidor, usadas dos dois lados.
+- `worker/src/voting-room.ts`: a sala, um Durable Object por votação. Guarda os votos, avisa quem está conectado e se apaga em 24 horas.
+- `worker/src/index.ts`: cria salas, abre conexões e barra outros sites e excesso de pedidos.
 - `lib/settings.ts`: o que aparece na página, salvo no `localStorage`. Título e histórico começam desligados.
 - `lib/theme.ts`: tema claro e escuro.
 - `components/story-points-calculator.tsx`: a tela, igual para os dois idiomas.
@@ -39,7 +48,8 @@ Antes de concluir uma mudança, rode lint, testes e build. O GitHub Actions roda
 - **Pontuação:** não mude `DEFAULT_SCALE` nem os limites de `lib/estimate.ts` sem pedido explícito, porque times já usam esses valores. Se mudar, atualize os testes e a tabela dos dois READMEs.
 - **Textos:** nada de texto fixo nos componentes. Todo texto novo entra nos dois idiomas em `lib/i18n.ts`.
 - **README:** `README.md` em inglês e `README-PTBR.md` em português dizem o mesmo. Mude os dois juntos.
-- **Páginas estáticas:** não há servidor nem banco de dados. Idioma e tema são resolvidos no navegador.
+- **Páginas estáticas:** o site não tem servidor nem banco de dados, e a calculadora funciona sem as salas. Idioma e tema são resolvidos no navegador.
+- **Salas:** antes da revelação, nenhum voto alheio sai do servidor. Tudo que vai para o navegador passa por `getRoomView`, que também esconde as chaves.
 - **Temas:** toda cor precisa funcionar no claro e no escuro. O tema é a classe `dark` no `<html>`.
 - **Telas pequenas:** o layout precisa funcionar a partir de 320px de largura, sem rolagem lateral.
 - **Acessibilidade:** mantenha o uso por teclado, os nomes dos controles e o respeito a `prefers-reduced-motion`.
