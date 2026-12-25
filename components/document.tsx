@@ -1,4 +1,5 @@
 import '@/app/globals.css'
+import { AntdRegistry } from '@ant-design/nextjs-registry'
 import { Inter } from 'next/font/google'
 
 import { DICTIONARIES, LOCALE_SCRIPT, Locale } from '@/lib/i18n'
@@ -17,6 +18,8 @@ export const Document: React.FC<DocumentProps> = ({ locale, children }) => (
       {locale === 'en' && <script dangerouslySetInnerHTML={{ __html: LOCALE_SCRIPT }} />}
       <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
     </head>
-    <body className={inter.className}>{children}</body>
+    <body className={inter.className}>
+      <AntdRegistry>{children}</AntdRegistry>
+    </body>
   </html>
 )

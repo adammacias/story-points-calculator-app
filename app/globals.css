@@ -110,3 +110,52 @@ main {
     "result"
     "form";
 }
+
+/* Quem pede menos movimento no sistema não recebe nenhuma destas animações. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  .result {
+    transition: background-color 400ms ease;
+  }
+
+  .toolbar-button {
+    transition: background-color 200ms ease;
+  }
+
+  .icon-wrapper .anticon {
+    transition: color 200ms ease;
+  }
+
+  .icon-wrapper .ant-slider-handle {
+    transition: left 200ms ease;
+  }
+
+  .icon-wrapper .ant-slider-track {
+    transition: width 200ms ease;
+  }
+
+  .fade-in {
+    animation: fade-in 300ms ease-out;
+  }
+
+  .pop-in {
+    animation: pop-in 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+}

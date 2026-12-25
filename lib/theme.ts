@@ -8,7 +8,7 @@ export const THEME_SCRIPT = `(function () {
   document.documentElement.classList.toggle('dark', dark)
 })()`
 
-export const toggleTheme = () => {
+const applyToggle = () => {
   const isDark = document.documentElement.classList.toggle('dark')
 
   try {
@@ -16,4 +16,15 @@ export const toggleTheme = () => {
   } catch {
     // Sem acesso ao localStorage, a escolha vale só para esta visita.
   }
+}
+
+export const toggleTheme = () => {
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  if (reduceMotion || !document.startViewTransition) {
+    applyToggle()
+    return
+  }
+
+  document.startViewTransition(applyToggle)
 }

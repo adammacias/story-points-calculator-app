@@ -95,17 +95,17 @@ export const StoryPointsCalculator: React.FC<StoryPointsCalculatorProps> = ({ lo
       <section
         role="status"
         aria-label={messages.result}
-        className={`grid content-center gap-2 px-6 py-8 ${STATUS_COLORS[status]}`}
+        className={`result grid content-center gap-2 px-6 py-8 ${STATUS_COLORS[status]}`}
         style={{ gridArea: 'result' }}
       >
-        <p aria-hidden className="leading-normal text-7xl sm:text-8xl">
+        <p key={`icon-${result}`} aria-hidden className="pop-in leading-normal text-7xl sm:text-8xl">
           {POINT_ICONS.get(result)}
         </p>
-        <p className="text-4xl font-bold leading-normal sm:text-5xl">
+        <p key={`points-${result}`} className="fade-in text-4xl font-bold leading-normal sm:text-5xl">
           {messages.points(result)}
         </p>
         {getAdvice(formData).map((advice) => (
-          <p key={advice} className="max-w-2xl mx-auto text-xl leading-snug sm:text-3xl">
+          <p key={advice} className="fade-in max-w-2xl mx-auto text-xl leading-snug sm:text-3xl">
             {messages.advice[advice]}
           </p>
         ))}
@@ -117,7 +117,7 @@ export const StoryPointsCalculator: React.FC<StoryPointsCalculatorProps> = ({ lo
       >
         <div>
           <p className="mb-4 text-2xl">
-            {messages.uncertainty}: <strong>{messages.levels[formData.uncertainty]}</strong>
+            {messages.uncertainty}: <strong key={formData.uncertainty} className="inline-block fade-in">{messages.levels[formData.uncertainty]}</strong>
           </p>
           <IconSlider
             min={0} max={MAX_LEVEL}
@@ -127,14 +127,14 @@ export const StoryPointsCalculator: React.FC<StoryPointsCalculatorProps> = ({ lo
             ariaValueTextFormatterForHandle={value => `${messages.levels[value]}. ${messages.levelExamples.uncertainty[value]}`}
             onChange={value => handleInputChange(value, 'uncertainty')}
           />
-          <p className="mt-4 text-base text-gray-600 dark:text-gray-400 min-h-12">
+          <p key={`example-${formData.uncertainty}`} className="mt-4 text-base text-gray-600 fade-in dark:text-gray-400 min-h-12">
             {messages.levelExamples.uncertainty[formData.uncertainty]}
           </p>
         </div>
 
         <div>
           <p className="mb-4 text-2xl">
-            {messages.complexity}: <strong>{messages.levels[formData.complexity]}</strong>
+            {messages.complexity}: <strong key={formData.complexity} className="inline-block fade-in">{messages.levels[formData.complexity]}</strong>
           </p>
           <IconSlider
             min={0} max={MAX_LEVEL}
@@ -144,7 +144,7 @@ export const StoryPointsCalculator: React.FC<StoryPointsCalculatorProps> = ({ lo
             ariaValueTextFormatterForHandle={value => `${messages.levels[value]}. ${messages.levelExamples.complexity[value]}`}
             onChange={value => handleInputChange(value, 'complexity')}
           />
-          <p className="mt-4 text-base text-gray-600 dark:text-gray-400 min-h-12">
+          <p key={`example-${formData.complexity}`} className="mt-4 text-base text-gray-600 fade-in dark:text-gray-400 min-h-12">
             {messages.levelExamples.complexity[formData.complexity]}
           </p>
         </div>
