@@ -7,6 +7,7 @@ export type Dictionary = {
   htmlLang: string;
   openGraphLocale: string;
   title: string;
+  shortTitle: string;
   description: string;
   tagline: string;
   toggleTheme: string;
@@ -79,6 +80,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     htmlLang: 'en',
     openGraphLocale: 'en_US',
     title: 'Story Points Calculator',
+    shortTitle: 'Story Points',
     description: 'Estimate tasks in story points from their uncertainty and complexity, on a Fibonacci scale.',
     tagline: 'Set uncertainty and complexity to find the size of a task.',
     toggleTheme: 'Toggle light and dark theme',
@@ -150,6 +152,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     htmlLang: 'pt-BR',
     openGraphLocale: 'pt_BR',
     title: 'Calculadora de Story Points',
+    shortTitle: 'Story Points',
     description: 'Estime tarefas em story points a partir da incerteza e da complexidade, na escala de Fibonacci.',
     tagline: 'Ajuste incerteza e complexidade e descubra o tamanho da tarefa.',
     toggleTheme: 'Alternar tema claro e escuro',
