@@ -1,13 +1,17 @@
 import type { Metadata } from 'next'
 
 import { DICTIONARIES, LOCALE_PATHS, Locale } from './i18n'
+import { getManifestPath } from './manifest'
 
 export const getMetadata = (locale: Locale): Metadata => {
-  const { title, description, openGraphLocale } = DICTIONARIES[locale]
+  const { title, shortTitle, description, openGraphLocale } = DICTIONARIES[locale]
 
   return {
     title,
     description,
+    manifest: getManifestPath(locale),
+    // O nome embaixo do ícone no iPhone.
+    appleWebApp: { title: shortTitle },
     alternates: {
       canonical: LOCALE_PATHS[locale],
       languages: {

@@ -28,6 +28,9 @@ Antes de concluir uma mudança, rode lint, testes e build. O GitHub Actions roda
 - `components/dialog.tsx`: base dos modais. `components/history-dialog.tsx` mostra o histórico.
 - `components/settings-dialog.tsx`: modal da engrenagem, com a escala e as funcionalidades. As opções usam `components/option-card.tsx`.
 - `components/web-analytics.tsx`: Cloudflare Web Analytics, só em produção. Mantenha `spa: false` e nunca ponha dados da tarefa fora do hash da URL, que o script não envia.
+- `lib/manifest.ts`: manifesto do PWA, um por idioma. Não mude `id`, porque os apps já instalados deixariam de ser reconhecidos.
+- `public/sw.js`: service worker, que faz o app abrir sem internet. Uma página nova precisa entrar em `PAGES`. Só é registrado em produção: teste com `npm run build` e `npm start`.
+- `public/icons` e `app/apple-icon.png`: ícones do app instalado, com o mesmo desenho de `app/icon.svg`. Se um mudar, atualize todos.
 - `components/document.tsx`: `<html>`, fonte e scripts que rodam antes da primeira pintura.
 - `app/(en)` e `app/(pt-br)/pt-br`: rotas `/` e `/pt-br/`, cada grupo com o próprio layout raiz.
 

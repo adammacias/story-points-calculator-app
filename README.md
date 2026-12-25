@@ -54,6 +54,17 @@ O botão de copiar leva o título da tarefa, quando houver, a pontuação, os n�
 
 A estimativa pode ser salva no histórico, que abre em um modal ao lado do botão de salvar, e reaberta depois. Ficam guardadas as últimas 100, só no navegador de quem salvou. O histórico e o título da tarefa começam desligados, e a tabela começa ligada. Cada um pode ser trocado na engrenagem.
 
+## Instalar como app
+
+A calculadora é um PWA: pode ser instalada pelo navegador, abre em janela própria e funciona sem internet depois da primeira visita.
+
+- **Chrome e Edge no computador:** ícone de instalar na barra de endereço.
+- **Android:** menu do navegador e "Instalar app" ou "Adicionar à tela inicial".
+- **iPhone e iPad:** botão de compartilhar e "Adicionar à Tela de Início".
+- **Safari no Mac:** menu Arquivo e "Adicionar ao Dock".
+
+No iPhone, no iPad e no Safari do Mac, o app instalado guarda ajustes e histórico separados dos do navegador.
+
 ## Idiomas e temas
 
 O app está em inglês em `/` e em português em `/pt-br/`. Quem abre `/` com o navegador em português vai direto para `/pt-br/`, e a escolha feita no botão de idioma fica salva. O tema claro ou escuro segue o sistema até a pessoa trocar.
@@ -62,6 +73,7 @@ O app está em inglês em `/` e em português em `/pt-br/`. Quem abre `/` com o 
 
 - **Regra separada da tela:** o cálculo fica em `lib/estimate.ts`, sem depender de React, e é coberto por testes.
 - **Sem servidor nem banco de dados:** a página é estática e as estimativas não saem do navegador.
+- **Offline sem biblioteca:** um service worker pequeno, em `public/sw.js`, busca a página na rede e só usa a versão salva quando a conexão falha ou demora. Assim, uma versão nova aparece logo na primeira abertura.
 - **Visitas sem cookies:** o Cloudflare Web Analytics conta as visitas. Ele não recebe o hash da URL, onde ficam o título da tarefa e a estimativa.
 - **Idioma detectado no navegador:** as páginas continuam estáticas, e os textos ficam reunidos em `lib/i18n.ts`.
 - **Acessibilidade:** os controles funcionam pelo teclado e têm nome e descrição para leitores de tela.
