@@ -6,7 +6,7 @@ Estime tarefas em story points a partir de duas perguntas simples: **quanta ince
 
 ![Calculadora no desktop mostrando 5 pontos](docs/desktop.png)
 
-<img src="docs/celular.png" alt="Calculadora no celular mostrando 100 pontos" width="260">
+<img src="docs/celular.png" alt="Calculadora no celular mostrando 55 pontos" width="260">
 
 ## O problema
 
@@ -14,20 +14,20 @@ Em uma estimativa, é comum cada pessoa chegar a um número sem conseguir explic
 
 ## Como funciona
 
-Cada critério tem cinco níveis, de "Mínima" a "Máxima", com um exemplo para cada um. A combinação dos dois define a pontuação, em uma escala de Fibonacci adaptada:
+Cada critério tem cinco níveis, de "Mínima" a "Máxima", com um exemplo para cada um. A combinação dos dois define a pontuação, na escala de Fibonacci:
 
 | Incerteza ↓ / Complexidade → | Mínima | Pouca | Moderada | Extrema | Máxima |
 | --- | --- | --- | --- | --- | --- |
 | **Mínima** | 1 | 2 | 3 | 5 | 8 |
 | **Pouca** | 2 | 3 | 5 | 8 | 13 |
-| **Moderada** | 3 | 5 | 8 | 13 | 20 |
-| **Extrema** | 5 | 8 | 13 | 20 | 40 |
-| **Máxima** | 8 | 13 | 20 | 40 | 100 |
+| **Moderada** | 3 | 5 | 8 | 13 | 21 |
+| **Extrema** | 5 | 8 | 13 | 21 | 34 |
+| **Máxima** | 8 | 13 | 21 | 34 | 55 |
 
 A mesma tabela aparece no app, com a posição atual destacada. Além da pontuação, o app sugere o próximo passo:
 
 - **Refinar**, quando a incerteza é extrema ou máxima.
-- **Dividir**, quando a tarefa tem 13 pontos ou mais na escala padrão.
+- **Dividir**, quando a tarefa tem 13 pontos ou mais na escala inicial.
 - **Simplificar**, quando a complexidade é extrema ou máxima, mas a tarefa tem menos de 13 pontos.
 
 ## Escala do time
@@ -36,8 +36,8 @@ A tabela usa nove valores, um para cada soma de níveis. Na engrenagem, o time e
 
 | Escala | Valores |
 | --- | --- |
-| **Padrão** | 1, 2, 3, 5, 8, 13, 20, 40, 100 |
-| **Fibonacci** | 1, 2, 3, 5, 8, 13, 21, 34, 55 |
+| **Fibonacci** (inicial) | 1, 2, 3, 5, 8, 13, 21, 34, 55 |
+| **Planning Poker** | 1, 2, 3, 5, 8, 13, 20, 40, 100 |
 | **Com meio ponto** | 0,5, 1, 2, 3, 5, 8, 13, 20, 40 |
 | **Dobrando** | 1, 2, 4, 8, 16, 32, 64, 128, 256 |
 | **De 1 a 9** | 1, 2, 3, 4, 5, 6, 7, 8, 9 |

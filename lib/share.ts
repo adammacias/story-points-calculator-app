@@ -18,7 +18,8 @@ const parseLevel = (value: string | null) => {
 export const buildHash = ({ uncertainty, complexity, task, scaleId }: SharedEstimate) => {
   const params = new URLSearchParams({ u: `${uncertainty + 1}`, c: `${complexity + 1}` })
   if (task.trim()) params.set('t', task.trim())
-  if (scaleId !== DEFAULT_SCALE_ID) params.set('s', scaleId)
+  // Sempre no link, para ele não mudar de pontos se a escala inicial mudar.
+  params.set('s', scaleId)
 
   return `#${params}`
 }
@@ -27,7 +28,7 @@ export const parseHash = (hash: string): SharedEstimate | null => {
   const params = new URLSearchParams(hash.replace(/^#/, ''))
   const uncertainty = parseLevel(params.get('u'))
   const complexity = parseLevel(params.get('c'))
-  // Sem escala no link, vale a padrão.
+  // Sem escala no link, vale a inicial.
   const scaleId = params.get('s') ?? DEFAULT_SCALE_ID
   if (uncertainty === null || complexity === null || !isScaleId(scaleId)) return null
 

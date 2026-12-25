@@ -111,8 +111,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     scale: 'Team scale',
     scaleHint: 'The choice stays in this browser and goes along in copied links. The tip to split a task starts at the 6th value.',
     scaleNames: {
-      default: 'Default',
       fibonacci: 'Fibonacci',
+      poker: 'Planning Poker',
       half: 'With half point',
       double: 'Doubling',
       linear: '1 to 9',
@@ -178,8 +178,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     scale: 'Escala do time',
     scaleHint: 'A escolha fica neste navegador e vai junto nos links copiados. A sugestão de dividir começa no 6º valor.',
     scaleNames: {
-      default: 'Padrão',
       fibonacci: 'Fibonacci',
+      poker: 'Planning Poker',
       half: 'Com meio ponto',
       double: 'Dobrando',
       linear: 'De 1 a 9',

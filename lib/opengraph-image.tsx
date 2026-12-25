@@ -2,7 +2,7 @@ import { ImageResponse } from 'next/og'
 
 import { DICTIONARIES, Locale } from './i18n'
 
-const POINTS = [1, 2, 3, 5, 8, 13, 20, 40, 100]
+const POINTS = [1, 2, 3, 5, 8, 13, 21, 34, 55]
 
 const getColor = (points: number) => (points >= 13 ? '#fecaca' : '#bbf7d0')
 

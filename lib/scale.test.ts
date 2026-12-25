@@ -4,8 +4,9 @@ import { DEFAULT_SCALE, MAX_LEVEL } from './estimate'
 import { DEFAULT_SCALE_ID, SCALES, SCALE_IDS, isScaleId } from './scale'
 
 describe('escalas prontas', () => {
-  it('mantém a escala atual como padrão', () => {
-    expect(SCALES[DEFAULT_SCALE_ID]).toBe(DEFAULT_SCALE)
+  it('começa em Fibonacci', () => {
+    expect(DEFAULT_SCALE_ID).toBe('fibonacci')
+    expect(SCALES.fibonacci).toBe(DEFAULT_SCALE)
   })
 
   it.each(SCALE_IDS)('%s tem um valor crescente para cada soma de níveis', (id) => {

@@ -28,7 +28,7 @@ export const isEstimate = (value: unknown): value is Estimate => {
 }
 
 // Cada nível a mais, de incerteza ou de complexidade, avança uma posição.
-export const DEFAULT_SCALE: Scale = [1, 2, 3, 5, 8, 13, 20, 40, 100]
+export const DEFAULT_SCALE: Scale = [1, 2, 3, 5, 8, 13, 21, 34, 55]
 
 export const getStep = ({ uncertainty, complexity }: Estimate) => uncertainty + complexity
 

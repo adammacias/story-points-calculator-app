@@ -8,7 +8,7 @@ const levels = Array.from({ length: MAX_LEVEL + 1 }, (_, level) => level)
 
 describe('link da estimativa', () => {
   it('conta os níveis de 1 a 5', () => {
-    expect(buildHash({ uncertainty: 0, complexity: 4, task: '', scaleId: DEFAULT_SCALE_ID })).toBe('#u=1&c=5')
+    expect(buildHash({ uncertainty: 0, complexity: 4, task: '', scaleId: DEFAULT_SCALE_ID })).toBe('#u=1&c=5&s=fibonacci')
   })
 
   it('volta à mesma estimativa em todas as combinações', () => {
@@ -25,7 +25,7 @@ describe('link da estimativa', () => {
     expect(parseHash(buildHash(estimate))).toEqual(estimate)
   })
 
-  it('leva a escala do time só quando ela não é a padrão', () => {
+  it('leva a escala, e sem ela vale a inicial', () => {
     const estimate = { uncertainty: 0, complexity: 0, task: '', scaleId: 'half' as ScaleId }
 
     expect(buildHash(estimate)).toBe('#u=1&c=1&s=half')
