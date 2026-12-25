@@ -1,4 +1,3 @@
-import { createBrowserStore } from './browser-store'
 import { DEFAULT_SCALE, Scale } from './estimate'
 
 export type PresetId = 'poker' | 'fibonacci' | 'half' | 'double' | 'linear';
@@ -47,18 +46,3 @@ export const isCustomScaleId = (value: unknown): value is CustomScaleId =>
 export const isScaleId = (value: unknown): value is ScaleId => isPresetId(value) || isCustomScaleId(value)
 
 export const getScale = (id: ScaleId): Scale => (isPresetId(id) ? PRESETS[id] : parseValues(id))
-
-export const scaleStore = createBrowserStore<ScaleId>(
-  'scale',
-  DEFAULT_SCALE_ID,
-  (json) => (isScaleId(json) ? json : DEFAULT_SCALE_ID),
-)
-
-const INITIAL_CUSTOM_ID = DEFAULT_SCALE.join('-') as CustomScaleId
-
-// Guarda os valores digitados mesmo enquanto o time usa uma escala pronta.
-export const customScaleStore = createBrowserStore<CustomScaleId>(
-  'custom-scale',
-  INITIAL_CUSTOM_ID,
-  (json) => (isCustomScaleId(json) ? json : INITIAL_CUSTOM_ID),
-)

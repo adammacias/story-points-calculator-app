@@ -1,10 +1,16 @@
 import type { Metadata } from 'next'
 
-import { DICTIONARIES, LOCALE_PATHS, Locale } from './i18n'
+import { DICTIONARIES, LOCALE_PATHS, Locale, ROOM_PATHS } from './i18n'
 import { getManifestPath } from './manifest'
 
-export const getMetadata = (locale: Locale): Metadata => {
-  const { title, shortTitle, description, openGraphLocale } = DICTIONARIES[locale]
+type Page = {
+  title: string;
+  description: string;
+  paths: Record<Locale, string>;
+};
+
+const getPageMetadata = (locale: Locale, { title, description, paths }: Page): Metadata => {
+  const { shortTitle, openGraphLocale } = DICTIONARIES[locale]
 
   return {
     title,
@@ -13,11 +19,11 @@ export const getMetadata = (locale: Locale): Metadata => {
     // O nome embaixo do ícone no iPhone.
     appleWebApp: { title: shortTitle },
     alternates: {
-      canonical: LOCALE_PATHS[locale],
+      canonical: paths[locale],
       languages: {
-        en: LOCALE_PATHS.en,
-        'pt-BR': LOCALE_PATHS['pt-br'],
-        'x-default': LOCALE_PATHS.en,
+        en: paths.en,
+        'pt-BR': paths['pt-br'],
+        'x-default': paths.en,
       },
     },
     openGraph: {
@@ -31,3 +37,9 @@ export const getMetadata = (locale: Locale): Metadata => {
     },
   }
 }
+
+export const getMetadata = (locale: Locale) =>
+  getPageMetadata(locale, { ...DICTIONARIES[locale], paths: LOCALE_PATHS })
+
+export const getRoomMetadata = (locale: Locale) =>
+  getPageMetadata(locale, { ...DICTIONARIES[locale].room, paths: ROOM_PATHS })

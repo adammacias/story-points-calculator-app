@@ -54,6 +54,12 @@ A escolha fica salva no navegador e vai junto nos links. Quem abre uma estimativ
 
 O botão de copiar leva o título da tarefa, quando houver, a pontuação, os níveis escolhidos e um link que abre a mesma estimativa, prontos para colar no Jira ou no chat. Quem abre um link com título vê o título, mesmo com o campo desligado. A estimativa fica no hash da URL, que o navegador não envia ao servidor.
 
+## Votar em time
+
+"Votar em time" cria uma sala, e o link de convite deixa os outros entrarem só com um nome. Cada pessoa vota em incerteza e complexidade no próprio aparelho, e os votos ficam escondidos até quem criou a sala revelar. A tabela mostra então quem votou onde, e o app aponta se o time discorda na incerteza ou na complexidade.
+
+Cabem 30 pessoas em uma sala. Nomes, títulos de tarefas e votos passam pelo servidor e são apagados 24 horas depois de criar a sala.
+
 ## Histórico
 
 A estimativa pode ser salva no histórico, que abre em um modal ao lado do botão de salvar, e reaberta depois. Ficam guardadas as últimas 100, só no navegador de quem salvou. O histórico e o título da tarefa começam desligados, e a tabela começa ligada. Cada um pode ser trocado na engrenagem.
@@ -76,13 +82,14 @@ O app está em inglês em `/` e em português em `/pt-br/`. Quem abre `/` com o 
 ## Decisões técnicas
 
 - **Regra separada da tela:** o cálculo fica em `lib/estimate.ts`, sem depender de React, e é coberto por testes.
-- **Sem servidor nem banco de dados:** a página é estática e as estimativas não saem do navegador, a menos que você as compartilhe.
+- **Páginas estáticas:** a calculadora não precisa de servidor, e as estimativas não saem do navegador, a menos que você as compartilhe ou vote em uma sala.
+- **Um pequeno servidor por sala:** cada sala é um Durable Object da Cloudflare, que conversa com os navegadores por WebSocket e dorme entre as mensagens sem derrubar ninguém. O voto dos outros só sai do servidor depois da revelação.
 - **Offline sem biblioteca:** um service worker pequeno, em `public/sw.js`, busca a página na rede e só usa a versão salva quando a conexão falha ou demora. Assim, uma versão nova aparece logo na primeira abertura.
 - **Visitas sem cookies:** o Cloudflare Web Analytics conta as visitas. Ele não recebe o hash da URL, onde ficam o título da tarefa e a estimativa.
 - **Idioma detectado no navegador:** as páginas continuam estáticas, e os textos ficam reunidos em `lib/i18n.ts`.
 - **Acessibilidade:** os controles funcionam pelo teclado e têm nome e descrição para leitores de tela.
 
-Feito com Next.js, React, TypeScript, Ant Design, Tailwind CSS e Vitest.
+Feito com Next.js, React, TypeScript, Ant Design, Tailwind CSS, Cloudflare Workers e Vitest.
 
 ## Como rodar
 
@@ -94,6 +101,16 @@ npm run dev
 ```
 
 Abra [http://localhost:3000](http://localhost:3000).
+
+Para usar as salas de votação, inicie o servidor delas em outro terminal:
+
+```bash
+cd worker
+npm install
+npm run dev
+```
+
+Em produção, o site encontra o servidor pela variável `NEXT_PUBLIC_ROOMS_URL`. Sem ela, as salas ficam escondidas.
 
 | Comando | O que faz |
 | --- | --- |
