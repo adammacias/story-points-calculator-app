@@ -2,6 +2,8 @@
 
 Estime tarefas em story points a partir de duas perguntas simples: **quanta incerteza** existe e **quão complexa** é a entrega.
 
+**[Abrir a calculadora](https://story-points-calculator-app.vercel.app/)**
+
 ![Calculadora no desktop mostrando 5 pontos](docs/desktop.png)
 
 <img src="docs/celular.png" alt="Calculadora no celular mostrando 100 pontos" width="260">
