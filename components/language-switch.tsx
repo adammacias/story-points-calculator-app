@@ -11,14 +11,15 @@ const OTHER_LOCALE = {
 
 type LanguageSwitchProps = {
   locale: Locale;
+  hash: string;
 };
 
-export const LanguageSwitch: React.FC<LanguageSwitchProps> = ({ locale }) => {
+export const LanguageSwitch: React.FC<LanguageSwitchProps> = ({ locale, hash }) => {
   const other = OTHER_LOCALE[locale]
 
   return (
     <Link
-      href={LOCALE_PATHS[other.locale]}
+      href={LOCALE_PATHS[other.locale] + hash}
       hrefLang={other.lang}
       lang={other.lang}
       prefetch={false}

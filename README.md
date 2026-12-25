@@ -30,6 +30,10 @@ Além da pontuação, o app sugere o próximo passo:
 - **Dividir**, quando a tarefa tem 13 pontos ou mais.
 - **Simplificar**, quando a complexidade é extrema ou máxima, mas a tarefa tem menos de 13 pontos.
 
+## Compartilhar
+
+O botão de copiar leva a pontuação, os níveis escolhidos e um link que abre a mesma estimativa, prontos para colar no Jira ou no chat. A estimativa fica no hash da URL, que o navegador não envia ao servidor.
+
 ## Idiomas e temas
 
 O app está em inglês em `/` e em português em `/pt-br/`. Quem abre `/` com o navegador em português vai direto para `/pt-br/`, e a escolha feita no botão de idioma fica salva. O tema claro ou escuro segue o sistema até a pessoa trocar.

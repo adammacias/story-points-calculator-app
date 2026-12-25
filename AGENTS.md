@@ -17,6 +17,7 @@ Antes de concluir uma mudança, rode lint, testes e build. O GitHub Actions roda
 
 - `lib/estimate.ts`: regra de cálculo, sem React. Os testes ficam em `lib/estimate.test.ts`.
 - `lib/i18n.ts`: todos os textos, em inglês e português, e a detecção de idioma.
+- `lib/share.ts`: link da estimativa, lido e escrito no hash da URL. Links já enviados precisam continuar abrindo.
 - `lib/theme.ts`: tema claro e escuro.
 - `components/story-points-calculator.tsx`: a tela, igual para os dois idiomas.
 - `components/document.tsx`: `<html>`, fonte e scripts que rodam antes da primeira pintura.

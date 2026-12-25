@@ -14,6 +14,9 @@ export type Dictionary = {
   complexity: string;
   points: (points: number) => string;
   advice: Record<Advice, string>;
+  copy: string;
+  copied: string;
+  copyError: string;
   levels: string[];
   levelExamples: Record<keyof Estimate, string[]>;
 }
@@ -61,6 +64,9 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       simplify: 'Complexity is high, but the size is acceptable. Can you SIMPLIFY anything?',
       ok: 'All good! This task is the ideal size.',
     },
+    copy: 'Copy estimate',
+    copied: 'Copied!',
+    copyError: 'Could not copy. Use the link in the address bar.',
     levels: ['Minimal', 'Low', 'Moderate', 'Extreme', 'Maximum'],
     levelExamples: {
       uncertainty: [
@@ -96,6 +102,9 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       simplify: 'Complexidade está alta, mas o tamanho é aceitável. Dá para SIMPLIFICAR algo?',
       ok: 'Tudo certo! Tarefa com tamanho ideal.',
     },
+    copy: 'Copiar estimativa',
+    copied: 'Copiado!',
+    copyError: 'Não foi possível copiar. Use o link da barra de endereço.',
     levels: ['Mínima', 'Pouca', 'Moderada', 'Extrema', 'Máxima'],
     levelExamples: {
       uncertainty: [

@@ -1,13 +1,19 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { FrownOutlined, SmileOutlined } from '@ant-design/icons';
 import { ConfigProvider, Slider, SliderSingleProps } from 'antd';
 
+import { CopyButton } from '@/components/copy-button'
 import { LanguageSwitch } from '@/components/language-switch'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { Estimate, MAX_LEVEL, getAdvice, getPoints, getStatus } from '@/lib/estimate'
-import { DICTIONARIES, Locale } from '@/lib/i18n'
+import { DICTIONARIES, LOCALE_PATHS, Locale } from '@/lib/i18n'
+import { DEFAULT_ESTIMATE, buildHash, parseHash } from '@/lib/share'
+import { useHydrated } from '@/lib/use-hydrated'
+
+// O Safari limita quantas vezes por minuto a URL pode mudar.
+const URL_DELAY_MS = 300
 
 const POINT_ICONS = new Map([
   [1, '🛴'],
@@ -44,6 +50,10 @@ type StoryPointsCalculatorProps = {
   locale: Locale;
 };
 
+type CalculatorProps = StoryPointsCalculatorProps & {
+  initialEstimate: Estimate;
+};
+
 const IconSlider: React.FC<SliderSingleProps> = (props) => {
   const { max, min, value } = props;
   const mid = Number((((max || 0) - (min || 0)) / 2).toFixed(5));
@@ -61,13 +71,31 @@ const IconSlider: React.FC<SliderSingleProps> = (props) => {
   );
 };
 
-export const StoryPointsCalculator: React.FC<StoryPointsCalculatorProps> = ({ locale }) => {
+const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
   const messages = DICTIONARIES[locale]
 
-  const [formData, setFormData] = useState<Estimate>({
-    uncertainty: 0,
-    complexity: 0,
-  });
+  const [formData, setFormData] = useState(initialEstimate);
+
+  const hash = buildHash(formData)
+
+  useEffect(() => {
+    const isUntouched = !location.hash && hash === buildHash(DEFAULT_ESTIMATE)
+    if (isUntouched || location.hash === hash) return
+
+    const timer = setTimeout(() => history.replaceState(null, '', hash), URL_DELAY_MS)
+    return () => clearTimeout(timer)
+  }, [hash])
+
+  // Um link colado na mesma aba só troca o hash, sem recarregar a página.
+  useEffect(() => {
+    const handleHashChange = () => {
+      const estimate = parseHash(location.hash)
+      if (estimate) setFormData(estimate)
+    }
+
+    window.addEventListener('hashchange', handleHashChange)
+    return () => window.removeEventListener('hashchange', handleHashChange)
+  }, [])
 
   const handleInputChange = (
     value: number,
@@ -83,10 +111,18 @@ export const StoryPointsCalculator: React.FC<StoryPointsCalculatorProps> = ({ lo
 
   const status = getStatus(formData)
 
+  const getShareText = () => {
+    const levels = (['uncertainty', 'complexity'] as const)
+      .map((field) => `${messages[field]}: ${messages.levels[formData[field]]}`)
+      .join(', ')
+
+    return `${messages.points(result)} (${levels})\n${location.origin}${LOCALE_PATHS[locale]}${hash}`
+  }
+
   return (
     <main className="relative min-h-dvh text-center">
       <div className="toolbar">
-        <LanguageSwitch locale={locale} />
+        <LanguageSwitch locale={locale} hash={hash} />
         <ThemeToggle label={messages.toggleTheme} />
       </div>
 
@@ -148,7 +184,30 @@ export const StoryPointsCalculator: React.FC<StoryPointsCalculatorProps> = ({ lo
             {messages.levelExamples.complexity[formData.complexity]}
           </p>
         </div>
+
+        <div className="flex flex-wrap justify-center gap-3">
+          <CopyButton
+            label={messages.copy}
+            copiedLabel={messages.copied}
+            errorLabel={messages.copyError}
+            getText={getShareText}
+          />
+        </div>
       </form>
     </main>
   );
 };
+
+// O HTML estático não conhece o hash: a estimativa do link entra logo após a hidratação.
+export const StoryPointsCalculator: React.FC<StoryPointsCalculatorProps> = ({ locale }) => {
+  const isHydrated = useHydrated()
+  const linkEstimate = isHydrated ? parseHash(location.hash) : null
+
+  return (
+    <Calculator
+      key={isHydrated ? 'browser' : 'static'}
+      locale={locale}
+      initialEstimate={linkEstimate ?? DEFAULT_ESTIMATE}
+    />
+  )
+}

@@ -10,6 +10,9 @@
   --icon-active: rgba(0, 0, 0, 0.75);
   --slider-rail: rgba(0, 0, 0, 0.1);
   --slider-track: #1677ff;
+  --button: #0958d9;
+  --button-text: #ffffff;
+  --border: #6b7280;
 }
 
 .dark {
@@ -20,6 +23,9 @@
   --icon-active: rgba(255, 255, 255, 0.85);
   --slider-rail: rgba(255, 255, 255, 0.2);
   --slider-track: #69b1ff;
+  --button: #69b1ff;
+  --button-text: #111827;
+  --border: #9ca3af;
 }
 
 body {
@@ -54,6 +60,42 @@ body {
 .toolbar-button:focus-visible {
   outline: 2px solid currentcolor;
   outline-offset: 2px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: color-mix(in srgb, currentcolor 10%, transparent);
+}
+
+.button-primary {
+  border-color: transparent;
+  background: var(--button);
+  color: var(--button-text);
+}
+
+.button-primary:hover {
+  background: color-mix(in srgb, var(--button) 88%, var(--foreground));
+}
+
+.button:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 2px;
+}
+
+.button-primary:focus-visible {
+  outline-color: var(--button);
 }
 
 /*
