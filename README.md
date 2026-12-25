@@ -38,7 +38,7 @@ Feito com Next.js, React, TypeScript, Ant Design, Tailwind CSS e Vitest.
 
 ## Como rodar
 
-É preciso ter o Node.js 24.
+É preciso ter o Node.js 26.
 
 ```bash
 npm install
