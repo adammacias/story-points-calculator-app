@@ -17,6 +17,7 @@ export type Dictionary = {
   copy: string;
   copied: string;
   copyError: string;
+  scaleTitle: string;
   levels: string[];
   levelExamples: Record<keyof Estimate, string[]>;
 }
@@ -67,6 +68,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     copy: 'Copy estimate',
     copied: 'Copied!',
     copyError: 'Could not copy. Use the link in the address bar.',
+    scaleTitle: 'Where the number comes from',
     levels: ['Minimal', 'Low', 'Moderate', 'Extreme', 'Maximum'],
     levelExamples: {
       uncertainty: [
@@ -105,6 +107,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     copy: 'Copiar estimativa',
     copied: 'Copiado!',
     copyError: 'Não foi possível copiar. Use o link da barra de endereço.',
+    scaleTitle: 'De onde vem o número',
     levels: ['Mínima', 'Pouca', 'Moderada', 'Extrema', 'Máxima'],
     levelExamples: {
       uncertainty: [

@@ -20,6 +20,7 @@ Antes de concluir uma mudança, rode lint, testes e build. O GitHub Actions roda
 - `lib/share.ts`: link da estimativa, lido e escrito no hash da URL. Links já enviados precisam continuar abrindo.
 - `lib/theme.ts`: tema claro e escuro.
 - `components/story-points-calculator.tsx`: a tela, igual para os dois idiomas.
+- `components/scale-table.tsx`: tabela 5×5 com a posição atual.
 - `components/document.tsx`: `<html>`, fonte e scripts que rodam antes da primeira pintura.
 - `app/(en)` e `app/(pt-br)/pt-br`: rotas `/` e `/pt-br/`, cada grupo com o próprio layout raiz.
 

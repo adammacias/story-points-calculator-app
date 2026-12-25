@@ -6,6 +6,8 @@ import { ConfigProvider, Slider, SliderSingleProps } from 'antd';
 
 import { CopyButton } from '@/components/copy-button'
 import { LanguageSwitch } from '@/components/language-switch'
+import { ScaleTable } from '@/components/scale-table'
+import { STATUS_COLORS } from '@/components/status-colors'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { Estimate, MAX_LEVEL, getAdvice, getPoints, getStatus } from '@/lib/estimate'
 import { DICTIONARIES, LOCALE_PATHS, Locale } from '@/lib/i18n'
@@ -26,12 +28,6 @@ const POINT_ICONS = new Map([
   [40, '🛩'],
   [100, '🚀'],
 ])
-
-const STATUS_COLORS = {
-  danger: 'bg-red-200 dark:bg-red-900',
-  warning: 'bg-yellow-200 dark:bg-yellow-900',
-  ok: 'bg-green-200 dark:bg-green-900',
-}
 
 // Variáveis CSS deixam o slider trocar de tema junto com a página.
 const SLIDER_THEME = {
@@ -147,53 +143,57 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
         ))}
       </section>
 
-      <form
-        className='grid content-center w-full max-w-[800px] gap-8 px-6 py-8 justify-self-center sm:gap-12'
+      <div
+        className="grid items-center w-full max-w-[800px] gap-10 px-6 py-8 justify-self-center lg:max-w-6xl lg:grid-cols-2 lg:gap-16"
         style={{ gridArea: 'form' }}
       >
-        <div>
-          <p className="mb-4 text-2xl">
-            {messages.uncertainty}: <strong key={formData.uncertainty} className="inline-block fade-in">{messages.levels[formData.uncertainty]}</strong>
-          </p>
-          <IconSlider
-            min={0} max={MAX_LEVEL}
-            value={formData.uncertainty}
-            tooltip={{ open: false }}
-            ariaLabelForHandle={messages.uncertainty}
-            ariaValueTextFormatterForHandle={value => `${messages.levels[value]}. ${messages.levelExamples.uncertainty[value]}`}
-            onChange={value => handleInputChange(value, 'uncertainty')}
-          />
-          <p key={`example-${formData.uncertainty}`} className="mt-4 text-base text-gray-600 fade-in dark:text-gray-400 min-h-12">
-            {messages.levelExamples.uncertainty[formData.uncertainty]}
-          </p>
-        </div>
+        <form className="grid content-center min-w-0 gap-8 sm:gap-12">
+          <div>
+            <p className="mb-4 text-2xl">
+              {messages.uncertainty}: <strong key={formData.uncertainty} className="inline-block fade-in">{messages.levels[formData.uncertainty]}</strong>
+            </p>
+            <IconSlider
+              min={0} max={MAX_LEVEL}
+              value={formData.uncertainty}
+              tooltip={{ open: false }}
+              ariaLabelForHandle={messages.uncertainty}
+              ariaValueTextFormatterForHandle={value => `${messages.levels[value]}. ${messages.levelExamples.uncertainty[value]}`}
+              onChange={value => handleInputChange(value, 'uncertainty')}
+            />
+            <p key={`example-${formData.uncertainty}`} className="mt-4 text-base text-gray-600 fade-in dark:text-gray-400 min-h-12">
+              {messages.levelExamples.uncertainty[formData.uncertainty]}
+            </p>
+          </div>
 
-        <div>
-          <p className="mb-4 text-2xl">
-            {messages.complexity}: <strong key={formData.complexity} className="inline-block fade-in">{messages.levels[formData.complexity]}</strong>
-          </p>
-          <IconSlider
-            min={0} max={MAX_LEVEL}
-            value={formData.complexity}
-            tooltip={{ open: false }}
-            ariaLabelForHandle={messages.complexity}
-            ariaValueTextFormatterForHandle={value => `${messages.levels[value]}. ${messages.levelExamples.complexity[value]}`}
-            onChange={value => handleInputChange(value, 'complexity')}
-          />
-          <p key={`example-${formData.complexity}`} className="mt-4 text-base text-gray-600 fade-in dark:text-gray-400 min-h-12">
-            {messages.levelExamples.complexity[formData.complexity]}
-          </p>
-        </div>
+          <div>
+            <p className="mb-4 text-2xl">
+              {messages.complexity}: <strong key={formData.complexity} className="inline-block fade-in">{messages.levels[formData.complexity]}</strong>
+            </p>
+            <IconSlider
+              min={0} max={MAX_LEVEL}
+              value={formData.complexity}
+              tooltip={{ open: false }}
+              ariaLabelForHandle={messages.complexity}
+              ariaValueTextFormatterForHandle={value => `${messages.levels[value]}. ${messages.levelExamples.complexity[value]}`}
+              onChange={value => handleInputChange(value, 'complexity')}
+            />
+            <p key={`example-${formData.complexity}`} className="mt-4 text-base text-gray-600 fade-in dark:text-gray-400 min-h-12">
+              {messages.levelExamples.complexity[formData.complexity]}
+            </p>
+          </div>
 
-        <div className="flex flex-wrap justify-center gap-3">
-          <CopyButton
-            label={messages.copy}
-            copiedLabel={messages.copied}
-            errorLabel={messages.copyError}
-            getText={getShareText}
-          />
-        </div>
-      </form>
+          <div className="flex flex-wrap justify-center gap-3">
+            <CopyButton
+              label={messages.copy}
+              copiedLabel={messages.copied}
+              errorLabel={messages.copyError}
+              getText={getShareText}
+            />
+          </div>
+        </form>
+
+        <ScaleTable estimate={formData} messages={messages} />
+      </div>
     </main>
   );
 };

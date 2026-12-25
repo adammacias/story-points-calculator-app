@@ -24,7 +24,7 @@ Cada critério tem cinco níveis, de "Mínima" a "Máxima", com um exemplo para 
 | **Extrema** | 5 | 8 | 13 | 20 | 40 |
 | **Máxima** | 8 | 13 | 20 | 40 | 100 |
 
-Além da pontuação, o app sugere o próximo passo:
+A mesma tabela aparece no app, com a posição atual destacada. Além da pontuação, o app sugere o próximo passo:
 
 - **Refinar**, quando a incerteza é extrema ou máxima.
 - **Dividir**, quando a tarefa tem 13 pontos ou mais.
