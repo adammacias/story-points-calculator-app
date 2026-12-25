@@ -1,0 +1,58 @@
+# Calculadora de Story Points
+
+App de uma página que transforma incerteza e complexidade em story points. É usado por times no dia a dia e serve de portfólio, então clareza e acabamento contam tanto quanto a função.
+
+## Comandos
+
+Use o Node da versão em `.nvmrc`.
+
+- `npm run dev`: ambiente de desenvolvimento
+- `npm run lint`: ESLint
+- `npm test`: testes com Vitest
+- `npm run build`: build de produção, que também confere os tipos
+
+Antes de concluir uma mudança, rode lint, testes e build. O GitHub Actions roda os três em cada pull request.
+
+## Onde fica cada coisa
+
+- `lib/estimate.ts`: regra de cálculo, sem React. Os testes ficam em `lib/estimate.test.ts`.
+- `lib/i18n.ts`: todos os textos, em inglês e português, e a detecção de idioma.
+- `lib/theme.ts`: tema claro e escuro.
+- `components/story-points-calculator.tsx`: a tela, igual para os dois idiomas.
+- `components/document.tsx`: `<html>`, fonte e scripts que rodam antes da primeira pintura.
+- `app/(en)` e `app/(pt-br)/pt-br`: rotas `/` e `/pt-br/`, cada grupo com o próprio layout raiz.
+
+## Regras do projeto
+
+- **Pontuação:** não mude `MATRIX` nem os limites de `lib/estimate.ts` sem pedido explícito, porque times já usam esses valores. Se mudar, atualize os testes e a tabela do README.
+- **Textos:** nada de texto fixo nos componentes. Todo texto novo entra nos dois idiomas em `lib/i18n.ts`.
+- **Páginas estáticas:** não há servidor nem banco de dados. Idioma e tema são resolvidos no navegador.
+- **Temas:** toda cor precisa funcionar no claro e no escuro. O tema é a classe `dark` no `<html>`.
+- **Telas pequenas:** o layout precisa funcionar a partir de 320px de largura, sem rolagem lateral.
+- **Acessibilidade:** mantenha o uso por teclado, os nomes dos controles e o respeito a `prefers-reduced-motion`.
+
+## Commits
+
+Conventional Commits em inglês, com um emoji que represente a mudança na frente, e um assunto por commit:
+
+```
+🇧🇷 feat: add Portuguese page at /pt-br/
+```
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
