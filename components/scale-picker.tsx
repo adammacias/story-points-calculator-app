@@ -3,7 +3,8 @@
 import { CustomScaleFields } from '@/components/custom-scale-fields'
 import { OptionCard } from '@/components/option-card'
 import { Dictionary } from '@/lib/i18n'
-import { PRESETS, PRESET_IDS, ScaleId, customScaleStore, isCustomScaleId } from '@/lib/scale'
+import { PRESETS, PRESET_IDS, ScaleId, isCustomScaleId } from '@/lib/scale'
+import { customScaleStore } from '@/lib/scale-store'
 
 type ScalePickerProps = {
   scaleId: ScaleId;
