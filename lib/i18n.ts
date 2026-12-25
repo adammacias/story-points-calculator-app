@@ -12,6 +12,8 @@ export type Dictionary = {
   result: string;
   uncertainty: string;
   complexity: string;
+  decrease: Record<keyof Estimate, string>;
+  increase: Record<keyof Estimate, string>;
   points: (points: number) => string;
   advice: Record<Advice, string>;
   copy: string;
@@ -76,6 +78,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     result: 'Result',
     uncertainty: 'Uncertainty',
     complexity: 'Complexity',
+    decrease: { uncertainty: 'Decrease uncertainty', complexity: 'Decrease complexity' },
+    increase: { uncertainty: 'Increase uncertainty', complexity: 'Increase complexity' },
     points: (points) => (points === 1 ? '1 Point' : `${points.toLocaleString('en')} Points`),
     advice: {
       refine: 'Technical or business uncertainty is high. How about REFINING the task?',
@@ -133,6 +137,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     result: 'Resultado',
     uncertainty: 'Incerteza',
     complexity: 'Complexidade',
+    decrease: { uncertainty: 'Diminuir incerteza', complexity: 'Diminuir complexidade' },
+    increase: { uncertainty: 'Aumentar incerteza', complexity: 'Aumentar complexidade' },
     points: (points) => `${points.toLocaleString('pt-BR')} ${points < 2 ? 'Ponto' : 'Pontos'}`,
     advice: {
       refine: 'Incerteza técnica e/ou de negócio está alta, que tal REFINAR a tarefa?',

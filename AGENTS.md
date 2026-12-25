@@ -22,6 +22,7 @@ Antes de concluir uma mudança, rode lint, testes e build. O GitHub Actions roda
 - `lib/scale.ts`: escala do time, salva no `localStorage`. Links e itens do histórico carregam a própria escala.
 - `lib/theme.ts`: tema claro e escuro.
 - `components/story-points-calculator.tsx`: a tela, igual para os dois idiomas.
+- `components/level-slider.tsx`: controle de nível, com botões de menos e mais e a cor do resultado (`--accent`).
 - `components/scale-table.tsx`: tabela 5×5 com a posição atual. `components/scale-editor.tsx` edita os valores.
 - `components/document.tsx`: `<html>`, fonte e scripts que rodam antes da primeira pintura.
 - `app/(en)` e `app/(pt-br)/pt-br`: rotas `/` e `/pt-br/`, cada grupo com o próprio layout raiz.

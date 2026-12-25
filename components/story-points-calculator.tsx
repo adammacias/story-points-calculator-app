@@ -1,18 +1,18 @@
 "use client";
 
 import React, { useEffect, useState } from 'react';
-import { FrownOutlined, SaveOutlined, SmileOutlined } from '@ant-design/icons';
-import { ConfigProvider, Slider, SliderSingleProps } from 'antd';
+import { SaveOutlined } from '@ant-design/icons';
 
 import { CopyButton } from '@/components/copy-button'
 import { HistoryList } from '@/components/history-list'
 import { LanguageSwitch } from '@/components/language-switch'
+import { LevelSlider } from '@/components/level-slider'
 import { ScaleEditor } from '@/components/scale-editor'
 import { ScaleTable } from '@/components/scale-table'
 import { STATUS_COLORS } from '@/components/status-colors'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { useBrowserStore } from '@/lib/browser-store'
-import { MAX_LEVEL, Scale, getAdvice, getPoints, getStatus, getStep } from '@/lib/estimate'
+import { Scale, getAdvice, getPoints, getStatus, getStep } from '@/lib/estimate'
 import { addEntry, historyStore } from '@/lib/history'
 import { DICTIONARIES, LOCALE_PATHS, Locale } from '@/lib/i18n'
 import { isSameScale, scaleStore } from '@/lib/scale'
@@ -24,19 +24,6 @@ const URL_DELAY_MS = 300
 
 // Um ícone para cada posição da escala.
 const STEP_ICONS = ['🛴', '🚲', '🛵', '🚗', '🚛', '🚤', '🚁', '🛩', '🚀']
-
-// Variáveis CSS deixam o slider trocar de tema junto com a página.
-const SLIDER_THEME = {
-  components: {
-    Slider: {
-      railBg: 'var(--slider-rail)',
-      railHoverBg: 'var(--slider-rail)',
-      trackBg: 'var(--slider-track)',
-      trackHoverBg: 'var(--slider-track)',
-      handleColor: 'var(--slider-track)',
-    },
-  },
-}
 
 type StoryPointsCalculatorProps = {
   locale: Locale;
@@ -51,23 +38,6 @@ const EMPTY_FORM: FormData = { uncertainty: 0, complexity: 0, task: '', scale: n
 
 type CalculatorProps = StoryPointsCalculatorProps & {
   initialEstimate: FormData;
-};
-
-const IconSlider: React.FC<SliderSingleProps> = (props) => {
-  const { max, min, value } = props;
-  const mid = Number((((max || 0) - (min || 0)) / 2).toFixed(5));
-  const preColorCls = (value || 0) > mid ? '' : 'icon-wrapper-active';
-  const nextColorCls = (value || 0) > mid ? 'icon-wrapper-active' : '';
-
-  return (
-    <div className="icon-wrapper">
-      <SmileOutlined aria-hidden className={preColorCls} />
-      <ConfigProvider theme={SLIDER_THEME}>
-        <Slider {...props} />
-      </ConfigProvider>
-      <FrownOutlined aria-hidden className={nextColorCls} />
-    </div>
-  );
 };
 
 const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
@@ -142,7 +112,7 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
   }
 
   return (
-    <main className="relative min-h-dvh text-center">
+    <main data-status={status} className="relative min-h-dvh text-center">
       <div className="toolbar">
         <LanguageSwitch locale={locale} hash={hash} />
         <ThemeToggle label={messages.toggleTheme} />
@@ -190,13 +160,13 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
             <p className="mb-4 text-2xl">
               {messages.uncertainty}: <strong key={formData.uncertainty} className="inline-block fade-in">{messages.levels[formData.uncertainty]}</strong>
             </p>
-            <IconSlider
-              min={0} max={MAX_LEVEL}
+            <LevelSlider
+              label={messages.uncertainty}
+              decreaseLabel={messages.decrease.uncertainty}
+              increaseLabel={messages.increase.uncertainty}
               value={formData.uncertainty}
-              tooltip={{ open: false }}
-              ariaLabelForHandle={messages.uncertainty}
-              ariaValueTextFormatterForHandle={value => `${messages.levels[value]}. ${messages.levelExamples.uncertainty[value]}`}
-              onChange={value => updateEstimate({ uncertainty: value })}
+              describe={level => `${messages.levels[level]}. ${messages.levelExamples.uncertainty[level]}`}
+              onChange={uncertainty => updateEstimate({ uncertainty })}
             />
             <p key={`example-${formData.uncertainty}`} className="mt-4 text-base text-gray-600 fade-in dark:text-gray-400 min-h-12 lg:min-h-6">
               {messages.levelExamples.uncertainty[formData.uncertainty]}
@@ -207,13 +177,13 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
             <p className="mb-4 text-2xl">
               {messages.complexity}: <strong key={formData.complexity} className="inline-block fade-in">{messages.levels[formData.complexity]}</strong>
             </p>
-            <IconSlider
-              min={0} max={MAX_LEVEL}
+            <LevelSlider
+              label={messages.complexity}
+              decreaseLabel={messages.decrease.complexity}
+              increaseLabel={messages.increase.complexity}
               value={formData.complexity}
-              tooltip={{ open: false }}
-              ariaLabelForHandle={messages.complexity}
-              ariaValueTextFormatterForHandle={value => `${messages.levels[value]}. ${messages.levelExamples.complexity[value]}`}
-              onChange={value => updateEstimate({ complexity: value })}
+              describe={level => `${messages.levels[level]}. ${messages.levelExamples.complexity[level]}`}
+              onChange={complexity => updateEstimate({ complexity })}
             />
             <p key={`example-${formData.complexity}`} className="mt-4 text-base text-gray-600 fade-in dark:text-gray-400 min-h-12 lg:min-h-6">
               {messages.levelExamples.complexity[formData.complexity]}
