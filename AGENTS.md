@@ -36,8 +36,9 @@ Antes de concluir uma mudança, rode lint, testes e build. O GitHub Actions roda
 
 ## Regras do projeto
 
-- **Pontuação:** não mude `DEFAULT_SCALE` nem os limites de `lib/estimate.ts` sem pedido explícito, porque times já usam esses valores. Se mudar, atualize os testes e a tabela do README.
+- **Pontuação:** não mude `DEFAULT_SCALE` nem os limites de `lib/estimate.ts` sem pedido explícito, porque times já usam esses valores. Se mudar, atualize os testes e a tabela dos dois READMEs.
 - **Textos:** nada de texto fixo nos componentes. Todo texto novo entra nos dois idiomas em `lib/i18n.ts`.
+- **README:** `README.md` em inglês e `README-PTBR.md` em português dizem o mesmo. Mude os dois juntos.
 - **Páginas estáticas:** não há servidor nem banco de dados. Idioma e tema são resolvidos no navegador.
 - **Temas:** toda cor precisa funcionar no claro e no escuro. O tema é a classe `dark` no `<html>`.
 - **Telas pequenas:** o layout precisa funcionar a partir de 320px de largura, sem rolagem lateral.

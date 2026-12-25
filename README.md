@@ -1,99 +1,111 @@
-# 🧮 Calculadora de Story Points
+# 🧮 Story Points Calculator
 
-Estime tarefas em story points a partir de duas perguntas simples: **quanta incerteza** existe e **quão complexa** é a entrega.
+[![CI](https://github.com/adammacias/story-points-calculator-app/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/adammacias/story-points-calculator-app/actions/workflows/ci.yml)
 
-**[Abrir a calculadora](https://story-points-calculator-app.vercel.app/)**
+**English** | [Português](README-PTBR.md)
 
-![Calculadora no desktop mostrando 5 pontos](docs/desktop.png)
+Estimate tasks in story points by answering two simple questions: **how much uncertainty** is there, and **how complex** is the work?
 
-<img src="docs/celular.png" alt="Calculadora no celular mostrando 100 pontos" width="260">
+**[Open the calculator](https://story-points-calculator.macias.dev/)**
 
-## O problema
+![Calculator on desktop showing 5 points](docs/desktop-en.png)
 
-Em uma estimativa, é comum cada pessoa chegar a um número sem conseguir explicar o motivo. A calculadora dá ao time um critério comum: em vez de discutir o número, a conversa passa a ser sobre incerteza e complexidade.
+<img src="docs/mobile-en.png" alt="Calculator on a phone showing 100 points" width="260">
 
-## Como funciona
+## The problem
 
-Cada critério tem cinco níveis, de "Mínima" a "Máxima", com um exemplo para cada um. A combinação dos dois define a pontuação, na escala do Planning Poker, uma Fibonacci adaptada:
+In estimation sessions, people often land on a number without being able to explain why. The calculator gives the team shared criteria: instead of arguing about the number, the conversation turns to uncertainty and complexity.
 
-| Incerteza ↓ / Complexidade → | Mínima | Pouca | Moderada | Extrema | Máxima |
+## How it works
+
+Each criterion has five levels, from "Minimal" to "Maximum", with an example for each one. Together they set the score, on the Planning Poker scale, an adapted Fibonacci sequence:
+
+| Uncertainty ↓ / Complexity → | Minimal | Low | Moderate | Extreme | Maximum |
 | --- | --- | --- | --- | --- | --- |
-| **Mínima** | 1 | 2 | 3 | 5 | 8 |
-| **Pouca** | 2 | 3 | 5 | 8 | 13 |
-| **Moderada** | 3 | 5 | 8 | 13 | 20 |
-| **Extrema** | 5 | 8 | 13 | 20 | 40 |
-| **Máxima** | 8 | 13 | 20 | 40 | 100 |
+| **Minimal** | 1 | 2 | 3 | 5 | 8 |
+| **Low** | 2 | 3 | 5 | 8 | 13 |
+| **Moderate** | 3 | 5 | 8 | 13 | 20 |
+| **Extreme** | 5 | 8 | 13 | 20 | 40 |
+| **Maximum** | 8 | 13 | 20 | 40 | 100 |
 
-A mesma tabela aparece no app, com a posição atual destacada. Além da pontuação, o app sugere o próximo passo:
+The same table appears in the app, with the current position highlighted. Besides the score, the app suggests a next step:
 
-- **Refinar**, quando a incerteza é extrema ou máxima.
-- **Dividir**, quando a tarefa tem 13 pontos ou mais na escala inicial.
-- **Simplificar**, quando a complexidade é extrema ou máxima, mas a tarefa tem menos de 13 pontos.
+- **Refine**, when uncertainty is extreme or maximum.
+- **Split**, when the task has 13 points or more on the default scale.
+- **Simplify**, when complexity is extreme or maximum but the task has fewer than 13 points.
 
-## Escala do time
+## Team scale
 
-A tabela usa nove valores, um para cada soma de níveis. Na engrenagem, o time escolhe uma das cinco escalas prontas ou define os próprios valores em "Personalizada":
+The table uses nine values, one for each sum of levels. In the settings, the team picks one of five ready-made scales or sets its own values under "Custom":
 
-| Escala | Valores |
+| Scale | Values |
 | --- | --- |
-| **Planning Poker** (inicial) | 1, 2, 3, 5, 8, 13, 20, 40, 100 |
+| **Planning Poker** (default) | 1, 2, 3, 5, 8, 13, 20, 40, 100 |
 | **Fibonacci** | 1, 2, 3, 5, 8, 13, 21, 34, 55 |
-| **Com meio ponto** | 0,5, 1, 2, 3, 5, 8, 13, 20, 40 |
-| **Dobrando** | 1, 2, 4, 8, 16, 32, 64, 128, 256 |
-| **De 1 a 9** | 1, 2, 3, 4, 5, 6, 7, 8, 9 |
+| **With half point** | 0.5, 1, 2, 3, 5, 8, 13, 20, 40 |
+| **Doubling** | 1, 2, 4, 8, 16, 32, 64, 128, 256 |
+| **1 to 9** | 1, 2, 3, 4, 5, 6, 7, 8, 9 |
 
-As sugestões seguem a posição na escala: dividir aparece a partir do sexto valor.
+The suggestions follow the position on the scale: splitting is suggested from the sixth value on.
 
-A escolha fica salva no navegador e vai junto nos links. Quem abre uma estimativa com outra escala vê um aviso e pode adotá-la ou usar a sua.
+The choice is saved in the browser and travels with the links. Anyone who opens an estimate made with another scale sees a notice and can adopt that scale or keep their own.
 
-## Compartilhar
+## Sharing
 
-O botão de copiar leva o título da tarefa, quando houver, a pontuação, os níveis escolhidos e um link que abre a mesma estimativa, prontos para colar no Jira ou no chat. Quem abre um link com título vê o título, mesmo com o campo desligado. A estimativa fica no hash da URL, que o navegador não envia ao servidor.
+The copy button takes the task title, if there is one, the score, the chosen levels and a link that opens the same estimate, ready to paste into Jira or a chat. Anyone who opens a link with a title sees the title, even with that field turned off. The estimate lives in the URL hash, which the browser does not send to the server.
 
-## Histórico
+## History
 
-A estimativa pode ser salva no histórico, que abre em um modal ao lado do botão de salvar, e reaberta depois. Ficam guardadas as últimas 100, só no navegador de quem salvou. O histórico e o título da tarefa começam desligados, e a tabela começa ligada. Cada um pode ser trocado na engrenagem.
+An estimate can be saved to the history, which opens in a dialog next to the save button, and reopened later. The last 100 are kept, only in the browser that saved them. The history and the task title start turned off, and the table starts turned on. Each one can be changed in the settings.
 
-## Instalar como app
+## Install as an app
 
-A calculadora é um PWA: pode ser instalada pelo navegador, abre em janela própria e funciona sem internet depois da primeira visita.
+The calculator is a PWA: it can be installed from the browser, opens in its own window and works offline after the first visit.
 
-- **Chrome e Edge no computador:** ícone de instalar na barra de endereço.
-- **Android:** menu do navegador e "Instalar app" ou "Adicionar à tela inicial".
-- **iPhone e iPad:** botão de compartilhar e "Adicionar à Tela de Início".
-- **Safari no Mac:** menu Arquivo e "Adicionar ao Dock".
+- **Chrome and Edge on desktop:** install icon in the address bar.
+- **Android:** browser menu, then "Install app" or "Add to Home screen".
+- **iPhone and iPad:** share button, then "Add to Home Screen".
+- **Safari on Mac:** File menu, then "Add to Dock".
 
-No iPhone, no iPad e no Safari do Mac, o app instalado guarda ajustes e histórico separados dos do navegador.
+On iPhone, iPad and Safari on Mac, the installed app keeps its settings and history separate from the browser's.
 
-## Idiomas e temas
+## Languages and themes
 
-O app está em inglês em `/` e em português em `/pt-br/`. Quem abre `/` com o navegador em português vai direto para `/pt-br/`, e a escolha feita no botão de idioma fica salva. O tema claro ou escuro segue o sistema até a pessoa trocar.
+The app is in English at `/` and in Portuguese at `/pt-br/`. Anyone who opens `/` with a browser set to Portuguese goes straight to `/pt-br/`, and the choice made with the language button is saved. The light or dark theme follows the system until the person changes it.
 
-## Decisões técnicas
+## Technical decisions
 
-- **Regra separada da tela:** o cálculo fica em `lib/estimate.ts`, sem depender de React, e é coberto por testes.
-- **Sem servidor nem banco de dados:** a página é estática e as estimativas não saem do navegador.
-- **Offline sem biblioteca:** um service worker pequeno, em `public/sw.js`, busca a página na rede e só usa a versão salva quando a conexão falha ou demora. Assim, uma versão nova aparece logo na primeira abertura.
-- **Visitas sem cookies:** o Cloudflare Web Analytics conta as visitas. Ele não recebe o hash da URL, onde ficam o título da tarefa e a estimativa.
-- **Idioma detectado no navegador:** as páginas continuam estáticas, e os textos ficam reunidos em `lib/i18n.ts`.
-- **Acessibilidade:** os controles funcionam pelo teclado e têm nome e descrição para leitores de tela.
+- **Rules kept apart from the UI:** the calculation lives in `lib/estimate.ts`, does not depend on React and is covered by tests.
+- **No server or database:** the page is static and estimates never leave the browser unless you share them.
+- **Offline without a library:** a small service worker, in `public/sw.js`, fetches the page from the network and only uses the saved version when the connection fails or takes too long. A new version shows up the first time the app is opened.
+- **Cookieless visit counts:** Cloudflare Web Analytics counts the visits. It does not receive the URL hash, which holds the task title and the estimate.
+- **Language detected in the browser:** the pages stay static, and all texts live in `lib/i18n.ts`.
+- **Accessibility:** the controls work with the keyboard and have names and descriptions for screen readers.
 
-Feito com Next.js, React, TypeScript, Ant Design, Tailwind CSS e Vitest.
+Built with Next.js, React, TypeScript, Ant Design, Tailwind CSS and Vitest.
 
-## Como rodar
+## Running locally
 
-É preciso ter o Node.js 26.
+You need Node.js 26.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Abra [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000).
 
-| Comando | O que faz |
+| Command | What it does |
 | --- | --- |
-| `npm run dev` | Inicia o ambiente de desenvolvimento |
-| `npm run lint` | Verifica o código com ESLint |
-| `npm test` | Roda os testes |
-| `npm run build` | Gera a versão de produção |
+| `npm run dev` | Starts the development environment |
+| `npm run lint` | Checks the code with ESLint |
+| `npm test` | Runs the tests |
+| `npm run build` | Creates the production build |
+
+GitHub Actions runs lint, tests and build on every pull request and every push to `main`.
+
+## Author
+
+**Adam Macias**, Software Architect, AI Engineer and Information Security Analyst. JavaScript and TypeScript end to end, with React, Next.js, Vue, Nuxt, Node.js and NestJS.
+
+[LinkedIn](https://www.linkedin.com/in/adamrmac) | [GitHub](https://github.com/adammacias) | [macias.dev](https://macias.dev) | [public@macias.dev](mailto:public@macias.dev)
