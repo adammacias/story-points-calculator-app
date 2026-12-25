@@ -10,7 +10,7 @@ type ScaleTableProps = {
 
 export const ScaleTable: React.FC<ScaleTableProps> = ({ estimate, scale, messages }) => (
   <table className="scale-table">
-    <caption className="mb-3 text-lg font-medium">{messages.scaleTitle}</caption>
+    <caption className="sr-only">{messages.scaleTitle}</caption>
     <thead>
       <tr>
         <th scope="col" className="text-left">
