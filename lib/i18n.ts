@@ -12,8 +12,8 @@ export type Dictionary = {
   toggleTheme: string;
   settings: string;
   close: string;
-  show: string;
-  showHint: string;
+  features: string;
+  featuresHint: string;
   result: string;
   uncertainty: string;
   complexity: string;
@@ -80,8 +80,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     toggleTheme: 'Toggle light and dark theme',
     settings: 'Settings',
     close: 'Close',
-    show: 'Show on the page',
-    showHint: 'Hiding the history does not delete saved estimates.',
+    features: 'Features',
+    featuresHint: 'Turning the history off does not delete saved estimates.',
     result: 'Result',
     uncertainty: 'Uncertainty',
     complexity: 'Complexity',
@@ -147,8 +147,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     toggleTheme: 'Alternar tema claro e escuro',
     settings: 'Ajustes',
     close: 'Fechar',
-    show: 'Mostrar na página',
-    showHint: 'Ocultar o histórico não apaga as estimativas salvas.',
+    features: 'Funcionalidades',
+    featuresHint: 'Desativar o histórico não apaga as estimativas salvas.',
     result: 'Resultado',
     uncertainty: 'Incerteza',
     complexity: 'Complexidade',

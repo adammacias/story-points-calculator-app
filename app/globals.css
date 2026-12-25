@@ -196,21 +196,18 @@ body {
 }
 
 .option {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 10px 12px;
-  border: 1px solid var(--slider-rail);
+  position: relative;
+  display: block;
+  padding: 12px 14px;
+  overflow: hidden;
   border-radius: 10px;
+  box-shadow: inset 0 0 0 1px var(--slider-rail);
   cursor: pointer;
 }
 
-.option input {
-  flex: none;
-  width: 18px;
-  height: 18px;
-  margin-top: 3px;
-  accent-color: var(--accent);
+/* Um cartão sozinho na última linha ocupa a linha toda. */
+.option:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
 }
 
 .option:hover {
@@ -218,12 +215,32 @@ body {
 }
 
 .option:has(:checked) {
-  border-color: var(--accent);
+  box-shadow: inset 0 0 0 2px var(--foreground);
 }
 
 .option:has(:focus-visible) {
-  outline: 2px solid currentcolor;
+  outline: 2px solid var(--foreground);
   outline-offset: 2px;
+}
+
+.option-mark {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 30px;
+  height: 30px;
+  padding: 3px 4px;
+  background: var(--foreground);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  color: var(--background);
+  font-size: 11px;
+  line-height: 1;
+  text-align: right;
+  visibility: hidden;
+}
+
+.option :checked ~ .option-mark {
+  visibility: visible;
 }
 
 .scale-table {

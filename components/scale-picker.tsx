@@ -1,5 +1,6 @@
 "use client";
 
+import { OptionCard } from '@/components/option-card'
 import { Dictionary } from '@/lib/i18n'
 import { SCALES, SCALE_IDS, ScaleId } from '@/lib/scale'
 
@@ -15,21 +16,16 @@ export const ScalePicker: React.FC<ScalePickerProps> = ({ scaleId, messages, onC
 
     <div className="grid gap-2 mt-3 sm:grid-cols-2">
       {SCALE_IDS.map((id) => (
-        <label key={id} className="option">
-          <input
-            type="radio"
-            name="scale"
-            value={id}
-            checked={id === scaleId}
-            onChange={() => onChange(id)}
-          />
-          <span className="min-w-0">
-            <span className="block font-medium">{messages.scaleNames[id]}</span>
-            <span className="block text-sm text-gray-600 dark:text-gray-400">
-              {SCALES[id].map((points) => points.toLocaleString(messages.htmlLang)).join(' · ')}
-            </span>
-          </span>
-        </label>
+        <OptionCard
+          key={id}
+          type="radio"
+          name="scale"
+          value={id}
+          checked={id === scaleId}
+          onChange={() => onChange(id)}
+          label={messages.scaleNames[id]}
+          description={SCALES[id].map((points) => points.toLocaleString(messages.htmlLang)).join(' · ')}
+        />
       ))}
     </div>
 

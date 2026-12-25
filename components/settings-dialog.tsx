@@ -1,8 +1,9 @@
 "use client";
 
-import { CloseOutlined, SettingOutlined } from '@ant-design/icons'
+import { CloseOutlined, EditOutlined, HistoryOutlined, SettingOutlined } from '@ant-design/icons'
 import { useRef } from 'react'
 
+import { OptionCard } from '@/components/option-card'
 import { ScalePicker } from '@/components/scale-picker'
 import { useBrowserStore } from '@/lib/browser-store'
 import { Dictionary } from '@/lib/i18n'
@@ -61,26 +62,24 @@ export const SettingsDialog: React.FC<SettingsDialogProps> = ({ scaleId, message
           <ScalePicker scaleId={scaleId} messages={messages} onChange={onChangeScale} />
 
           <fieldset className="mt-6">
-            <legend className="font-medium">{messages.show}</legend>
+            <legend className="font-medium">{messages.features}</legend>
             <div className="grid gap-2 mt-3 sm:grid-cols-2">
-              <label className="option">
-                <input
-                  type="checkbox"
-                  checked={settings.showTask}
-                  onChange={event => settingsStore.write({ ...settings, showTask: event.target.checked })}
-                />
-                <span className="font-medium">{messages.taskName}</span>
-              </label>
-              <label className="option">
-                <input
-                  type="checkbox"
-                  checked={settings.showHistory}
-                  onChange={event => settingsStore.write({ ...settings, showHistory: event.target.checked })}
-                />
-                <span className="font-medium">{messages.history}</span>
-              </label>
+              <OptionCard
+                type="checkbox"
+                checked={settings.showTask}
+                onChange={event => settingsStore.write({ ...settings, showTask: event.target.checked })}
+                label={messages.taskName}
+                icon={<EditOutlined aria-hidden />}
+              />
+              <OptionCard
+                type="checkbox"
+                checked={settings.showHistory}
+                onChange={event => settingsStore.write({ ...settings, showHistory: event.target.checked })}
+                label={messages.history}
+                icon={<HistoryOutlined aria-hidden />}
+              />
             </div>
-            <p className="mt-3 text-sm text-gray-600 dark:text-gray-400">{messages.showHint}</p>
+            <p className="mt-3 text-sm text-gray-600 dark:text-gray-400">{messages.featuresHint}</p>
           </fieldset>
         </div>
       </dialog>
