@@ -2,8 +2,9 @@
 
 import React, { useState } from 'react';
 import { FrownOutlined, SmileOutlined } from '@ant-design/icons';
-import { Slider, SliderSingleProps } from 'antd';
+import { ConfigProvider, Slider, SliderSingleProps } from 'antd';
 
+import { ThemeToggle } from '@/components/theme-toggle'
 import { Estimate, MAX_LEVEL, getAdvice, getPoints, getStatus } from '@/lib/estimate'
 import { LEVEL_EXAMPLES, LEVEL_LABELS } from '@/lib/levels'
 
@@ -30,9 +31,22 @@ const MESSAGES = {
 }
 
 const STATUS_COLORS = {
-  danger: 'bg-red-200',
-  warning: 'bg-yellow-200',
-  ok: 'bg-green-200',
+  danger: 'bg-red-200 dark:bg-red-900',
+  warning: 'bg-yellow-200 dark:bg-yellow-900',
+  ok: 'bg-green-200 dark:bg-green-900',
+}
+
+// Variáveis CSS deixam o slider trocar de tema junto com a página.
+const SLIDER_THEME = {
+  components: {
+    Slider: {
+      railBg: 'var(--slider-rail)',
+      railHoverBg: 'var(--slider-rail)',
+      trackBg: 'var(--slider-track)',
+      trackHoverBg: 'var(--slider-track)',
+      handleColor: 'var(--slider-track)',
+    },
+  },
 }
 
 type FormProps = {};
@@ -46,7 +60,9 @@ const IconSlider: React.FC<SliderSingleProps> = (props) => {
   return (
     <div className="icon-wrapper">
       <SmileOutlined aria-hidden className={preColorCls} />
-      <Slider {...props} />
+      <ConfigProvider theme={SLIDER_THEME}>
+        <Slider {...props} />
+      </ConfigProvider>
       <FrownOutlined aria-hidden className={nextColorCls} />
     </div>
   );
@@ -73,7 +89,11 @@ const Home: React.FC<FormProps> = () => {
   const status = getStatus(formData)
 
   return (
-    <main className="min-h-dvh text-center bg-white">
+    <main className="relative min-h-dvh text-center">
+      <div className="toolbar">
+        <ThemeToggle label="Alternar tema claro e escuro" />
+      </div>
+
       <h1 className="sr-only">Calculadora de Story Points</h1>
 
       {
@@ -114,7 +134,7 @@ const Home: React.FC<FormProps> = () => {
             ariaValueTextFormatterForHandle={value => `${LEVEL_LABELS[value]}. ${LEVEL_EXAMPLES.uncertainty[value]}`}
             onChange={value => handleInputChange(value, 'uncertainty')}
           />
-          <p className="mt-4 text-base text-gray-600 min-h-12">
+          <p className="mt-4 text-base text-gray-600 dark:text-gray-400 min-h-12">
             {LEVEL_EXAMPLES.uncertainty[formData.uncertainty]}
           </p>
         </div>
@@ -131,7 +151,7 @@ const Home: React.FC<FormProps> = () => {
             ariaValueTextFormatterForHandle={value => `${LEVEL_LABELS[value]}. ${LEVEL_EXAMPLES.complexity[value]}`}
             onChange={value => handleInputChange(value, 'complexity')}
           />
-          <p className="mt-4 text-base text-gray-600 min-h-12">
+          <p className="mt-4 text-base text-gray-600 dark:text-gray-400 min-h-12">
             {LEVEL_EXAMPLES.complexity[formData.complexity]}
           </p>
         </div>

@@ -1,5 +1,61 @@
 @import 'tailwindcss';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #000000;
+  --icon: rgba(0, 0, 0, 0.25);
+  --icon-active: rgba(0, 0, 0, 0.75);
+  --slider-rail: rgba(0, 0, 0, 0.1);
+  --slider-track: #1677ff;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #111827;
+  --foreground: #f9fafb;
+  --icon: rgba(255, 255, 255, 0.3);
+  --icon-active: rgba(255, 255, 255, 0.85);
+  --slider-rail: rgba(255, 255, 255, 0.2);
+  --slider-track: #69b1ff;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.toolbar {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.toolbar-button {
+  display: grid;
+  place-items: center;
+  min-width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.toolbar-button:hover {
+  background: color-mix(in srgb, currentcolor 12%, transparent);
+}
+
+.toolbar-button:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 2px;
+}
+
 /*
   The default border color has changed to `currentcolor` in Tailwind CSS v4,
   so we've added these compatibility styles to make sure everything still
@@ -29,13 +85,13 @@
   top: -8px;
   width: 28px;
   height: 28px;
-  color: rgba(0, 0, 0, 0.25);
+  color: var(--icon);
   font-size: 22px;
   line-height: 1;
 }
 
 .icon-wrapper .icon-wrapper-active {
-  color: rgba(0, 0, 0, 0.75);
+  color: var(--icon-active);
 }
 
 .icon-wrapper .anticon:first-child {
