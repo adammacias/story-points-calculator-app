@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest'
 
-import { MATRIX, MAX_LEVEL, getAdvice, getPoints, getStatus } from './estimate'
+import { DEFAULT_SCALE, Estimate, MAX_LEVEL, getAdvice, getMatrix, getPoints as getScalePoints, getStatus } from './estimate'
 
 const levels = Array.from({ length: MAX_LEVEL + 1 }, (_, level) => level)
+
+const getPoints = (estimate: Estimate) => getScalePoints(estimate, DEFAULT_SCALE)
 
 describe('getPoints', () => {
   it.each([
@@ -15,9 +17,21 @@ describe('getPoints', () => {
     expect(getPoints({ uncertainty, complexity })).toBe(points)
   })
 
-  it('tem uma pontuação para cada combinação de níveis', () => {
-    expect(MATRIX).toHaveLength(levels.length)
-    MATRIX.forEach((row) => expect(row).toHaveLength(levels.length))
+  it('mantém a tabela da escala inicial', () => {
+    expect(getMatrix(DEFAULT_SCALE)).toEqual([
+      [1, 2, 3, 5, 8],
+      [2, 3, 5, 8, 13],
+      [3, 5, 8, 13, 20],
+      [5, 8, 13, 20, 40],
+      [8, 13, 20, 40, 100],
+    ])
+  })
+
+  it('usa os valores da escala do time', () => {
+    const scale = [0.5, 1, 2, 3, 5, 8, 13, 21, 34]
+
+    expect(getScalePoints({ uncertainty: 0, complexity: 0 }, scale)).toBe(0.5)
+    expect(getScalePoints({ uncertainty: 4, complexity: 4 }, scale)).toBe(34)
   })
 
   it('nunca diminui quando a incerteza ou a complexidade aumenta', () => {

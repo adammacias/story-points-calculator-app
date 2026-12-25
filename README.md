@@ -14,7 +14,7 @@ Em uma estimativa, é comum cada pessoa chegar a um número sem conseguir explic
 
 ## Como funciona
 
-Cada critério tem cinco níveis, de "Mínima" a "Máxima", com um exemplo para cada um. A combinação dos dois define a pontuação, em uma escala de Fibonacci adaptada:
+Cada critério tem cinco níveis, de "Mínima" a "Máxima", com um exemplo para cada um. A combinação dos dois define a pontuação, na escala do Planning Poker, uma Fibonacci adaptada:
 
 | Incerteza ↓ / Complexidade → | Mínima | Pouca | Moderada | Extrema | Máxima |
 | --- | --- | --- | --- | --- | --- |
@@ -24,11 +24,35 @@ Cada critério tem cinco níveis, de "Mínima" a "Máxima", com um exemplo para 
 | **Extrema** | 5 | 8 | 13 | 20 | 40 |
 | **Máxima** | 8 | 13 | 20 | 40 | 100 |
 
-Além da pontuação, o app sugere o próximo passo:
+A mesma tabela aparece no app, com a posição atual destacada. Além da pontuação, o app sugere o próximo passo:
 
 - **Refinar**, quando a incerteza é extrema ou máxima.
-- **Dividir**, quando a tarefa tem 13 pontos ou mais.
+- **Dividir**, quando a tarefa tem 13 pontos ou mais na escala inicial.
 - **Simplificar**, quando a complexidade é extrema ou máxima, mas a tarefa tem menos de 13 pontos.
+
+## Escala do time
+
+A tabela usa nove valores, um para cada soma de níveis. Na engrenagem, o time escolhe uma das cinco escalas prontas ou define os próprios valores em "Personalizada":
+
+| Escala | Valores |
+| --- | --- |
+| **Planning Poker** (inicial) | 1, 2, 3, 5, 8, 13, 20, 40, 100 |
+| **Fibonacci** | 1, 2, 3, 5, 8, 13, 21, 34, 55 |
+| **Com meio ponto** | 0,5, 1, 2, 3, 5, 8, 13, 20, 40 |
+| **Dobrando** | 1, 2, 4, 8, 16, 32, 64, 128, 256 |
+| **De 1 a 9** | 1, 2, 3, 4, 5, 6, 7, 8, 9 |
+
+As sugestões seguem a posição na escala: dividir aparece a partir do sexto valor.
+
+A escolha fica salva no navegador e vai junto nos links. Quem abre uma estimativa com outra escala vê um aviso e pode adotá-la ou usar a sua.
+
+## Compartilhar
+
+O botão de copiar leva o título da tarefa, quando houver, a pontuação, os níveis escolhidos e um link que abre a mesma estimativa, prontos para colar no Jira ou no chat. Quem abre um link com título vê o título, mesmo com o campo desligado. A estimativa fica no hash da URL, que o navegador não envia ao servidor.
+
+## Histórico
+
+A estimativa pode ser salva no histórico, que abre em um modal ao lado do botão de salvar, e reaberta depois. Ficam guardadas as últimas 100, só no navegador de quem salvou. O histórico e o título da tarefa começam desligados, e a tabela começa ligada. Cada um pode ser trocado na engrenagem.
 
 ## Idiomas e temas
 
@@ -38,6 +62,7 @@ O app está em inglês em `/` e em português em `/pt-br/`. Quem abre `/` com o 
 
 - **Regra separada da tela:** o cálculo fica em `lib/estimate.ts`, sem depender de React, e é coberto por testes.
 - **Sem servidor nem banco de dados:** a página é estática e as estimativas não saem do navegador.
+- **Visitas sem cookies:** o Cloudflare Web Analytics conta as visitas. Ele não recebe o hash da URL, onde ficam o título da tarefa e a estimativa.
 - **Idioma detectado no navegador:** as páginas continuam estáticas, e os textos ficam reunidos em `lib/i18n.ts`.
 - **Acessibilidade:** os controles funcionam pelo teclado e têm nome e descrição para leitores de tela.
 

@@ -2,6 +2,7 @@ import '@/app/globals.css'
 import { AntdRegistry } from '@ant-design/nextjs-registry'
 import { Inter } from 'next/font/google'
 
+import { WebAnalytics } from '@/components/web-analytics'
 import { DICTIONARIES, LOCALE_SCRIPT, Locale } from '@/lib/i18n'
 import { THEME_SCRIPT } from '@/lib/theme'
 
@@ -20,6 +21,7 @@ export const Document: React.FC<DocumentProps> = ({ locale, children }) => (
     </head>
     <body className={inter.className}>
       <AntdRegistry>{children}</AntdRegistry>
+      <WebAnalytics />
     </body>
   </html>
 )

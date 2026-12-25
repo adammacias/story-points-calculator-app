@@ -1,4 +1,5 @@
 import { Advice, Estimate } from './estimate'
+import { PresetId } from './scale'
 
 export type Locale = 'en' | 'pt-br'
 
@@ -9,11 +10,41 @@ export type Dictionary = {
   description: string;
   tagline: string;
   toggleTheme: string;
+  settings: string;
+  close: string;
+  table: string;
+  features: string;
+  featuresHint: string;
   result: string;
   uncertainty: string;
   complexity: string;
+  decrease: Record<keyof Estimate, string>;
+  increase: Record<keyof Estimate, string>;
   points: (points: number) => string;
   advice: Record<Advice, string>;
+  copy: string;
+  copied: string;
+  copyError: string;
+  taskTitle: string;
+  taskPlaceholder: string;
+  save: string;
+  saved: string;
+  history: string;
+  historyHint: string;
+  historyEmpty: string;
+  untitledTask: string;
+  removeFromHistory: (task: string) => string;
+  scaleTitle: string;
+  scale: string;
+  scaleHint: string;
+  scaleNames: Record<PresetId, string>;
+  customScale: string;
+  customScaleHint: string;
+  scaleValue: (position: number, total: number) => string;
+  scaleError: string;
+  otherScale: string;
+  adoptScale: string;
+  useMyScale: string;
   levels: string[];
   levelExamples: Record<keyof Estimate, string[]>;
 }
@@ -51,16 +82,52 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     description: 'Estimate tasks in story points from their uncertainty and complexity, on a Fibonacci scale.',
     tagline: 'Set uncertainty and complexity to find the size of a task.',
     toggleTheme: 'Toggle light and dark theme',
+    settings: 'Settings',
+    close: 'Close',
+    table: 'Points table',
+    features: 'Features',
+    featuresHint: 'Turning the history off does not delete saved estimates.',
     result: 'Result',
     uncertainty: 'Uncertainty',
     complexity: 'Complexity',
-    points: (points) => (points === 1 ? '1 Point' : `${points} Points`),
+    decrease: { uncertainty: 'Decrease uncertainty', complexity: 'Decrease complexity' },
+    increase: { uncertainty: 'Increase uncertainty', complexity: 'Increase complexity' },
+    points: (points) => (points === 1 ? '1 Point' : `${points.toLocaleString('en')} Points`),
     advice: {
       refine: 'Technical or business uncertainty is high. How about REFINING the task?',
       split: 'This task is big. How about SPLITTING it into smaller parts?',
       simplify: 'Complexity is high, but the size is acceptable. Can you SIMPLIFY anything?',
       ok: 'All good! This task is the ideal size.',
     },
+    copy: 'Copy',
+    copied: 'Copied',
+    copyError: 'Could not copy. Use the link in the address bar.',
+    taskTitle: 'Task title',
+    taskPlaceholder: 'Enter the task title...',
+    save: 'Save',
+    saved: 'Saved to history.',
+    history: 'History',
+    historyHint: 'The last 100 estimates, saved only in this browser. Select one to open it again.',
+    historyEmpty: 'Save an estimate to find it here later. It stays only in this browser.',
+    untitledTask: 'Untitled task',
+    removeFromHistory: (task) => `Remove from history: ${task}`,
+    scaleTitle: 'Where the number comes from',
+    scale: 'Team scale',
+    scaleHint: 'The choice stays in this browser and goes along in copied links. The tip to split a task starts at the 6th value.',
+    scaleNames: {
+      poker: 'Planning Poker',
+      fibonacci: 'Fibonacci',
+      half: 'With half point',
+      double: 'Doubling',
+      linear: '1 to 9',
+    },
+    customScale: 'Custom',
+    customScaleHint: 'You set the nine values.',
+    scaleValue: (position, total) => `Scale value ${position} of ${total}`,
+    scaleError: 'Use values from 0.1 to 999, with up to one decimal place, each equal to or greater than the previous one.',
+    otherScale: 'This estimate uses a different scale from yours.',
+    adoptScale: 'Adopt this scale',
+    useMyScale: 'Use my scale',
     levels: ['Minimal', 'Low', 'Moderate', 'Extreme', 'Maximum'],
     levelExamples: {
       uncertainty: [
@@ -86,16 +153,52 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     description: 'Estime tarefas em story points a partir da incerteza e da complexidade, na escala de Fibonacci.',
     tagline: 'Ajuste incerteza e complexidade e descubra o tamanho da tarefa.',
     toggleTheme: 'Alternar tema claro e escuro',
+    settings: 'Ajustes',
+    close: 'Fechar',
+    table: 'Tabela de pontos',
+    features: 'Funcionalidades',
+    featuresHint: 'Desativar o histórico não apaga as estimativas salvas.',
     result: 'Resultado',
     uncertainty: 'Incerteza',
     complexity: 'Complexidade',
-    points: (points) => (points === 1 ? '1 Ponto' : `${points} Pontos`),
+    decrease: { uncertainty: 'Diminuir incerteza', complexity: 'Diminuir complexidade' },
+    increase: { uncertainty: 'Aumentar incerteza', complexity: 'Aumentar complexidade' },
+    points: (points) => `${points.toLocaleString('pt-BR')} ${points < 2 ? 'Ponto' : 'Pontos'}`,
     advice: {
       refine: 'Incerteza técnica e/ou de negócio está alta, que tal REFINAR a tarefa?',
       split: 'A tarefa está grande, que tal DIVIDIR em partes menores?',
       simplify: 'Complexidade está alta, mas o tamanho é aceitável. Dá para SIMPLIFICAR algo?',
       ok: 'Tudo certo! Tarefa com tamanho ideal.',
     },
+    copy: 'Copiar',
+    copied: 'Copiado',
+    copyError: 'Não foi possível copiar. Use o link da barra de endereço.',
+    taskTitle: 'Título da tarefa',
+    taskPlaceholder: 'Digite o título da tarefa...',
+    save: 'Salvar',
+    saved: 'Salvo no histórico.',
+    history: 'Histórico',
+    historyHint: 'As últimas 100 estimativas, salvas só neste navegador. Selecione uma para abrir de novo.',
+    historyEmpty: 'Salve uma estimativa para achar aqui depois. Ela fica só neste navegador.',
+    untitledTask: 'Tarefa sem título',
+    removeFromHistory: (task) => `Remover do histórico: ${task}`,
+    scaleTitle: 'De onde vem o número',
+    scale: 'Escala do time',
+    scaleHint: 'A escolha fica neste navegador e vai junto nos links copiados. A sugestão de dividir começa no 6º valor.',
+    scaleNames: {
+      poker: 'Planning Poker',
+      fibonacci: 'Fibonacci',
+      half: 'Com meio ponto',
+      double: 'Dobrando',
+      linear: 'De 1 a 9',
+    },
+    customScale: 'Personalizada',
+    customScaleHint: 'Você define os nove valores.',
+    scaleValue: (position, total) => `Valor ${position} de ${total} da escala`,
+    scaleError: 'Use valores de 0,1 a 999, com até uma casa decimal, cada um igual ou maior que o anterior.',
+    otherScale: 'Esta estimativa usa uma escala diferente da sua.',
+    adoptScale: 'Adotar esta escala',
+    useMyScale: 'Usar a minha',
     levels: ['Mínima', 'Pouca', 'Moderada', 'Extrema', 'Máxima'],
     levelExamples: {
       uncertainty: [

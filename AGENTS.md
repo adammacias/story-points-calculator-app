@@ -17,14 +17,23 @@ Antes de concluir uma mudança, rode lint, testes e build. O GitHub Actions roda
 
 - `lib/estimate.ts`: regra de cálculo, sem React. Os testes ficam em `lib/estimate.test.ts`.
 - `lib/i18n.ts`: todos os textos, em inglês e português, e a detecção de idioma.
+- `lib/share.ts`: link da estimativa, lido e escrito no hash da URL. Links já enviados precisam continuar abrindo.
+- `lib/history.ts`: histórico de estimativas, salvo no `localStorage` por `lib/browser-store.ts`. Dados já salvos precisam continuar abrindo.
+- `lib/scale.ts`: escalas prontas, personalizada e a escolhida pelo time, salva no `localStorage`. Links e itens do histórico guardam o nome da escala pronta ou os valores da personalizada: não mude os valores de uma escala pronta existente.
+- `lib/settings.ts`: o que aparece na página, salvo no `localStorage`. Título e histórico começam desligados.
 - `lib/theme.ts`: tema claro e escuro.
 - `components/story-points-calculator.tsx`: a tela, igual para os dois idiomas.
+- `components/level-slider.tsx`: controle de nível, com botões de menos e mais e a cor do resultado (`--accent`).
+- `components/scale-table.tsx`: tabela 5×5 com a posição atual.
+- `components/dialog.tsx`: base dos modais. `components/history-dialog.tsx` mostra o histórico.
+- `components/settings-dialog.tsx`: modal da engrenagem, com a escala e as funcionalidades. As opções usam `components/option-card.tsx`.
+- `components/web-analytics.tsx`: Cloudflare Web Analytics, só em produção. Mantenha `spa: false` e nunca ponha dados da tarefa fora do hash da URL, que o script não envia.
 - `components/document.tsx`: `<html>`, fonte e scripts que rodam antes da primeira pintura.
 - `app/(en)` e `app/(pt-br)/pt-br`: rotas `/` e `/pt-br/`, cada grupo com o próprio layout raiz.
 
 ## Regras do projeto
 
-- **Pontuação:** não mude `MATRIX` nem os limites de `lib/estimate.ts` sem pedido explícito, porque times já usam esses valores. Se mudar, atualize os testes e a tabela do README.
+- **Pontuação:** não mude `DEFAULT_SCALE` nem os limites de `lib/estimate.ts` sem pedido explícito, porque times já usam esses valores. Se mudar, atualize os testes e a tabela do README.
 - **Textos:** nada de texto fixo nos componentes. Todo texto novo entra nos dois idiomas em `lib/i18n.ts`.
 - **Páginas estáticas:** não há servidor nem banco de dados. Idioma e tema são resolvidos no navegador.
 - **Temas:** toda cor precisa funcionar no claro e no escuro. O tema é a classe `dark` no `<html>`.
