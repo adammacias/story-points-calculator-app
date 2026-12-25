@@ -1,14 +1,15 @@
 import { ImageResponse } from 'next/og'
 
-import { DICTIONARIES, Locale } from './i18n'
-
 const POINTS = [1, 2, 3, 5, 8, 13, 20, 40, 100]
 
 const getColor = (points: number) => (points >= 13 ? '#fecaca' : '#bbf7d0')
 
-export const renderOpengraphImage = (locale: Locale) => {
-  const { title, tagline } = DICTIONARIES[locale]
+type OpengraphImageProps = {
+  title: string;
+  tagline: string;
+};
 
+export const renderOpengraphImage = ({ title, tagline }: OpengraphImageProps) => {
   return new ImageResponse(
     (
       <div

@@ -1,7 +1,8 @@
 "use client";
 
+import Link from 'next/link'
 import React, { useEffect, useRef, useState } from 'react';
-import { SaveOutlined } from '@ant-design/icons';
+import { SaveOutlined, TeamOutlined } from '@ant-design/icons';
 
 import { CopyButton } from '@/components/copy-button'
 import { EstimateResult } from '@/components/estimate-result'
@@ -15,7 +16,8 @@ import { ThemeToggle } from '@/components/theme-toggle'
 import { useBrowserStore } from '@/lib/browser-store'
 import { getPoints, getStatus } from '@/lib/estimate'
 import { addEntry, historyStore } from '@/lib/history'
-import { DICTIONARIES, LOCALE_PATHS, Locale } from '@/lib/i18n'
+import { DICTIONARIES, LOCALE_PATHS, Locale, ROOM_PATHS } from '@/lib/i18n'
+import { ROOMS_URL } from '@/lib/room-connection'
 import { ScaleId, getScale, isCustomScaleId } from '@/lib/scale'
 import { customScaleStore, scaleStore } from '@/lib/scale-store'
 import { Settings, settingsStore } from '@/lib/settings'
@@ -202,6 +204,12 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
               errorLabel={messages.copyError}
               getText={getShareText}
             />
+            {ROOMS_URL && (
+              <Link className="button" href={ROOM_PATHS[locale] + hash}>
+                <TeamOutlined aria-hidden />
+                {messages.room.link}
+              </Link>
+            )}
             {showHistory && (
               <>
                 <button type="button" className="button" onClick={handleSave}>

@@ -2,7 +2,7 @@
 // então uma versão nova aparece já na primeira abertura.
 
 const CACHE = 'calculator'
-const PAGES = ['/', '/pt-br/']
+const PAGES = ['/', '/pt-br/', '/room/', '/pt-br/room/']
 const ASSETS_PATH = '/_next/static/'
 const NETWORK_TIMEOUT_MS = 4000
 
