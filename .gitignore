@@ -2,6 +2,7 @@
 
 # dependencies
 /node_modules
+/worker/node_modules
 /.pnp
 .pnp.js
 
@@ -29,6 +30,9 @@ yarn-error.log*
 
 # local env files
 .env*.local
+
+# cloudflare
+/worker/.wrangler
 
 # vercel
 .vercel
