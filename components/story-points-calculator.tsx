@@ -16,7 +16,7 @@ import { getAdvice, getPoints, getStatus, getStep } from '@/lib/estimate'
 import { addEntry, historyStore } from '@/lib/history'
 import { DICTIONARIES, LOCALE_PATHS, Locale } from '@/lib/i18n'
 import { ScaleId, customScaleStore, getScale, isCustomScaleId, scaleStore } from '@/lib/scale'
-import { settingsStore } from '@/lib/settings'
+import { Settings, settingsStore } from '@/lib/settings'
 import { MAX_TASK_LENGTH, SharedEstimate, buildHash, parseHash } from '@/lib/share'
 import { useHydrated } from '@/lib/use-hydrated'
 
@@ -50,7 +50,14 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
 
   const taskRef = useRef<HTMLInputElement>(null)
 
-  const { showTask, showHistory, showTable } = useBrowserStore(settingsStore)
+  const savedSettings = useBrowserStore(settingsStore)
+
+  // Um título que veio em um link ou no histórico aparece mesmo com o campo desligado.
+  const [hasReceivedTask, setHasReceivedTask] = useState(initialEstimate.task !== '')
+
+  const settings = { ...savedSettings, showTask: savedSettings.showTask || hasReceivedTask }
+
+  const { showTask, showHistory, showTable } = settings
 
   const task = showTask ? formData.task.trim() : ''
 
@@ -76,7 +83,10 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
   useEffect(() => {
     const handleHashChange = () => {
       const estimate = parseHash(location.hash)
-      if (estimate) setFormData(estimate)
+      if (!estimate) return
+
+      setFormData(estimate)
+      setHasReceivedTask(estimate.task !== '')
     }
 
     window.addEventListener('hashchange', handleHashChange)
@@ -98,7 +108,13 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
 
   const handleOpen = ({ uncertainty, complexity, task, scaleId }: SharedEstimate) => {
     updateEstimate({ uncertainty, complexity, task, scaleId })
+    setHasReceivedTask(task !== '')
     window.scrollTo({ top: 0 })
+  }
+
+  const handleChangeSettings = (changes: Partial<Settings>) => {
+    settingsStore.write({ ...savedSettings, ...changes })
+    if ('showTask' in changes) setHasReceivedTask(false)
   }
 
   const handleChangeScale = (newScaleId: ScaleId) => {
@@ -124,7 +140,13 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
       <div className="toolbar">
         <LanguageSwitch locale={locale} hash={hash} />
         <ThemeToggle label={messages.toggleTheme} />
-        <SettingsDialog scaleId={scaleId} messages={messages} onChangeScale={handleChangeScale} />
+        <SettingsDialog
+          settings={settings}
+          scaleId={scaleId}
+          messages={messages}
+          onChangeSettings={handleChangeSettings}
+          onChangeScale={handleChangeScale}
+        />
       </div>
 
       <h1 className="sr-only">{messages.title}</h1>

@@ -6,21 +6,22 @@ import { useRef, useState } from 'react'
 import { Dialog } from '@/components/dialog'
 import { OptionCard } from '@/components/option-card'
 import { ScalePicker } from '@/components/scale-picker'
-import { useBrowserStore } from '@/lib/browser-store'
 import { Dictionary } from '@/lib/i18n'
 import { ScaleId } from '@/lib/scale'
-import { settingsStore } from '@/lib/settings'
+import { Settings } from '@/lib/settings'
 
 type SettingsDialogProps = {
+  settings: Settings;
   scaleId: ScaleId;
   messages: Dictionary;
+  onChangeSettings: (changes: Partial<Settings>) => void;
   onChangeScale: (scaleId: ScaleId) => void;
 };
 
-export const SettingsDialog: React.FC<SettingsDialogProps> = ({ scaleId, messages, onChangeScale }) => {
-  const dialogRef = useRef<HTMLDialogElement>(null)
+export const SettingsDialog: React.FC<SettingsDialogProps> = (props) => {
+  const { settings, scaleId, messages, onChangeSettings, onChangeScale } = props
 
-  const settings = useBrowserStore(settingsStore)
+  const dialogRef = useRef<HTMLDialogElement>(null)
 
   const [openCount, setOpenCount] = useState(0)
 
@@ -52,21 +53,21 @@ export const SettingsDialog: React.FC<SettingsDialogProps> = ({ scaleId, message
             <OptionCard
               type="checkbox"
               checked={settings.showTask}
-              onChange={event => settingsStore.write({ ...settings, showTask: event.target.checked })}
+              onChange={event => onChangeSettings({ showTask: event.target.checked })}
               label={messages.taskTitle}
               icon={<EditOutlined aria-hidden />}
             />
             <OptionCard
               type="checkbox"
               checked={settings.showHistory}
-              onChange={event => settingsStore.write({ ...settings, showHistory: event.target.checked })}
+              onChange={event => onChangeSettings({ showHistory: event.target.checked })}
               label={messages.history}
               icon={<HistoryOutlined aria-hidden />}
             />
             <OptionCard
               type="checkbox"
               checked={settings.showTable}
-              onChange={event => settingsStore.write({ ...settings, showTable: event.target.checked })}
+              onChange={event => onChangeSettings({ showTable: event.target.checked })}
               label={messages.table}
               icon={<TableOutlined aria-hidden />}
             />
