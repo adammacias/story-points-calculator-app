@@ -10,12 +10,12 @@ type ScalePickerProps = {
 };
 
 export const ScalePicker: React.FC<ScalePickerProps> = ({ scaleId, messages, onChange }) => (
-  <fieldset className="mt-6 text-left">
-    <legend className="mx-auto font-medium">{messages.scale}</legend>
+  <fieldset className="mt-4">
+    <legend className="font-medium">{messages.scale}</legend>
 
     <div className="grid gap-2 mt-3 sm:grid-cols-2">
       {SCALE_IDS.map((id) => (
-        <label key={id} className="scale-option">
+        <label key={id} className="option">
           <input
             type="radio"
             name="scale"
@@ -33,6 +33,6 @@ export const ScalePicker: React.FC<ScalePickerProps> = ({ scaleId, messages, onC
       ))}
     </div>
 
-    <p className="mt-3 text-sm text-center text-gray-600 dark:text-gray-400">{messages.scaleHint}</p>
+    <p className="mt-3 text-sm text-gray-600 dark:text-gray-400">{messages.scaleHint}</p>
   </fieldset>
 )

@@ -32,7 +32,7 @@ A mesma tabela aparece no app, com a posição atual destacada. Além da pontua�
 
 ## Escala do time
 
-A tabela usa nove valores, um para cada soma de níveis. O time escolhe entre cinco escalas prontas:
+A tabela usa nove valores, um para cada soma de níveis. Na engrenagem, o time escolhe entre cinco escalas prontas:
 
 | Escala | Valores |
 | --- | --- |
@@ -52,7 +52,7 @@ O botão de copiar leva o nome da tarefa, a pontuação, os níveis escolhidos e
 
 ## Histórico
 
-Com um nome, a estimativa pode ser salva no histórico e reaberta depois. Ficam guardadas as últimas 100, só no navegador de quem salvou.
+A estimativa pode ser salva no histórico e reaberta depois. Ficam guardadas as últimas 100, só no navegador de quem salvou. Quem não usa o histórico ou o nome da tarefa pode ocultar cada um na engrenagem.
 
 ## Idiomas e temas
 

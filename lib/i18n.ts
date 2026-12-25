@@ -10,6 +10,10 @@ export type Dictionary = {
   description: string;
   tagline: string;
   toggleTheme: string;
+  settings: string;
+  close: string;
+  show: string;
+  showHint: string;
   result: string;
   uncertainty: string;
   complexity: string;
@@ -27,6 +31,7 @@ export type Dictionary = {
   history: string;
   historyHint: string;
   historyEmpty: string;
+  unnamedTask: string;
   removeFromHistory: (task: string) => string;
   scaleTitle: string;
   scale: string;
@@ -72,6 +77,10 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     description: 'Estimate tasks in story points from their uncertainty and complexity, on a Fibonacci scale.',
     tagline: 'Set uncertainty and complexity to find the size of a task.',
     toggleTheme: 'Toggle light and dark theme',
+    settings: 'Settings',
+    close: 'Close',
+    show: 'Show on the page',
+    showHint: 'Hiding the history does not delete saved estimates.',
     result: 'Result',
     uncertainty: 'Uncertainty',
     complexity: 'Complexity',
@@ -93,7 +102,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     saved: 'Saved to history.',
     history: 'History',
     historyHint: 'The last 100 estimates, saved only in this browser. Select one to open it again.',
-    historyEmpty: 'Name the task and save it to find the estimate here later. It stays only in this browser.',
+    historyEmpty: 'Save an estimate to find it here later. It stays only in this browser.',
+    unnamedTask: 'Unnamed task',
     removeFromHistory: (task) => `Remove from history: ${task}`,
     scaleTitle: 'Where the number comes from',
     scale: 'Team scale',
@@ -133,6 +143,10 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     description: 'Estime tarefas em story points a partir da incerteza e da complexidade, na escala de Fibonacci.',
     tagline: 'Ajuste incerteza e complexidade e descubra o tamanho da tarefa.',
     toggleTheme: 'Alternar tema claro e escuro',
+    settings: 'Ajustes',
+    close: 'Fechar',
+    show: 'Mostrar na página',
+    showHint: 'Ocultar o histórico não apaga as estimativas salvas.',
     result: 'Resultado',
     uncertainty: 'Incerteza',
     complexity: 'Complexidade',
@@ -154,7 +168,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     saved: 'Salvo no histórico.',
     history: 'Histórico',
     historyHint: 'As últimas 100 estimativas, salvas só neste navegador. Selecione uma para abrir de novo.',
-    historyEmpty: 'Dê um nome à tarefa e salve para achar a estimativa aqui depois. Ela fica só neste navegador.',
+    historyEmpty: 'Salve uma estimativa para achar aqui depois. Ela fica só neste navegador.',
+    unnamedTask: 'Tarefa sem nome',
     removeFromHistory: (task) => `Remover do histórico: ${task}`,
     scaleTitle: 'De onde vem o número',
     scale: 'Escala do time',

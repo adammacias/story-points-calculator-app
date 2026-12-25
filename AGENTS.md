@@ -20,10 +20,12 @@ Antes de concluir uma mudança, rode lint, testes e build. O GitHub Actions roda
 - `lib/share.ts`: link da estimativa, lido e escrito no hash da URL. Links já enviados precisam continuar abrindo.
 - `lib/history.ts`: histórico de estimativas, salvo no `localStorage` por `lib/browser-store.ts`. Dados já salvos precisam continuar abrindo.
 - `lib/scale.ts`: escalas prontas e a escolhida pelo time, salva no `localStorage`. Links e itens do histórico guardam o nome da escala: não mude os valores de uma existente.
+- `lib/settings.ts`: o que aparece na página, salvo no `localStorage`.
 - `lib/theme.ts`: tema claro e escuro.
 - `components/story-points-calculator.tsx`: a tela, igual para os dois idiomas.
 - `components/level-slider.tsx`: controle de nível, com botões de menos e mais e a cor do resultado (`--accent`).
-- `components/scale-table.tsx`: tabela 5×5 com a posição atual. `components/scale-picker.tsx` troca a escala.
+- `components/scale-table.tsx`: tabela 5×5 com a posição atual.
+- `components/settings-dialog.tsx`: modal da engrenagem, com a escala e o que aparece na página.
 - `components/document.tsx`: `<html>`, fonte e scripts que rodam antes da primeira pintura.
 - `app/(en)` e `app/(pt-br)/pt-br`: rotas `/` e `/pt-br/`, cada grupo com o próprio layout raiz.
 

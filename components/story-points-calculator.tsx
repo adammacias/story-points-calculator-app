@@ -7,8 +7,8 @@ import { CopyButton } from '@/components/copy-button'
 import { HistoryList } from '@/components/history-list'
 import { LanguageSwitch } from '@/components/language-switch'
 import { LevelSlider } from '@/components/level-slider'
-import { ScalePicker } from '@/components/scale-picker'
 import { ScaleTable } from '@/components/scale-table'
+import { SettingsDialog } from '@/components/settings-dialog'
 import { STATUS_COLORS } from '@/components/status-colors'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { useBrowserStore } from '@/lib/browser-store'
@@ -16,6 +16,7 @@ import { getAdvice, getPoints, getStatus, getStep } from '@/lib/estimate'
 import { addEntry, historyStore } from '@/lib/history'
 import { DICTIONARIES, LOCALE_PATHS, Locale } from '@/lib/i18n'
 import { SCALES, ScaleId, scaleStore } from '@/lib/scale'
+import { settingsStore } from '@/lib/settings'
 import { MAX_TASK_LENGTH, SharedEstimate, buildHash, parseHash } from '@/lib/share'
 import { useHydrated } from '@/lib/use-hydrated'
 
@@ -47,7 +48,9 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
 
   const [isSaved, setIsSaved] = useState(false)
 
-  const task = formData.task.trim()
+  const { showTask, showHistory } = useBrowserStore(settingsStore)
+
+  const task = showTask ? formData.task.trim() : ''
 
   const teamScaleId = useBrowserStore(scaleStore)
 
@@ -55,7 +58,7 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
 
   const scale = SCALES[scaleId]
 
-  const hash = buildHash({ ...formData, scaleId })
+  const hash = buildHash({ ...formData, task, scaleId })
 
   const emptyHash = buildHash({ ...EMPTY_FORM, scaleId: teamScaleId })
 
@@ -85,7 +88,7 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
 
   const handleSave = (event: React.SyntheticEvent) => {
     event.preventDefault()
-    if (!task) return
+    if (!showHistory || (showTask && !task)) return
 
     historyStore.write(addEntry(historyStore.read(), { ...formData, task, scaleId, savedAt: Date.now() }))
     setIsSaved(true)
@@ -118,6 +121,7 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
       <div className="toolbar">
         <LanguageSwitch locale={locale} hash={hash} />
         <ThemeToggle label={messages.toggleTheme} />
+        <SettingsDialog scaleId={scaleId} messages={messages} onChangeScale={handleChangeScale} />
       </div>
 
       <h1 className="sr-only">{messages.title}</h1>
@@ -193,25 +197,29 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
           </div>
 
           <div className="flex flex-wrap justify-center gap-3">
-            <label className="text-left basis-full">
-              <span className="block mb-1 font-medium">{messages.taskName}</span>
-              <input
-                type="text"
-                required
-                // Exige algo além de espaços.
-                pattern=".*\S.*"
-                maxLength={MAX_TASK_LENGTH}
-                autoComplete="off"
-                placeholder={messages.taskPlaceholder}
-                className="field"
-                value={formData.task}
-                onChange={event => updateEstimate({ task: event.target.value })}
-              />
-            </label>
-            <button type="submit" className="button">
-              <SaveOutlined aria-hidden />
-              {messages.save}
-            </button>
+            {showTask && (
+              <label className="text-left basis-full">
+                <span className="block mb-1 font-medium">{messages.taskName}</span>
+                <input
+                  type="text"
+                  required={showHistory}
+                  // Exige algo além de espaços.
+                  pattern=".*\S.*"
+                  maxLength={MAX_TASK_LENGTH}
+                  autoComplete="off"
+                  placeholder={messages.taskPlaceholder}
+                  className="field"
+                  value={formData.task}
+                  onChange={event => updateEstimate({ task: event.target.value })}
+                />
+              </label>
+            )}
+            {showHistory && (
+              <button type="submit" className="button">
+                <SaveOutlined aria-hidden />
+                {messages.save}
+              </button>
+            )}
             <CopyButton
               label={messages.copy}
               copiedLabel={messages.copied}
@@ -224,12 +232,9 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
           </div>
         </form>
 
-        <div className="min-w-0">
-          <ScaleTable estimate={formData} scale={scale} messages={messages} />
-          <ScalePicker scaleId={scaleId} messages={messages} onChange={handleChangeScale} />
-        </div>
+        <ScaleTable estimate={formData} scale={scale} messages={messages} />
 
-        <HistoryList messages={messages} onOpen={handleOpen} />
+        {showHistory && <HistoryList messages={messages} onOpen={handleOpen} />}
       </div>
     </main>
   );

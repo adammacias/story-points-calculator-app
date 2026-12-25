@@ -134,7 +134,24 @@ body {
   outline-offset: -2px;
 }
 
-.scale-option {
+.settings-dialog {
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--slider-rail);
+  border-radius: 16px;
+  background: var(--background);
+  color: var(--foreground);
+  text-align: left;
+}
+
+.settings-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.option {
   display: flex;
   align-items: flex-start;
   gap: 10px;
@@ -144,7 +161,7 @@ body {
   cursor: pointer;
 }
 
-.scale-option input {
+.option input {
   flex: none;
   width: 18px;
   height: 18px;
@@ -152,15 +169,15 @@ body {
   accent-color: var(--accent);
 }
 
-.scale-option:hover {
+.option:hover {
   background: color-mix(in srgb, currentcolor 6%, transparent);
 }
 
-.scale-option:has(:checked) {
+.option:has(:checked) {
   border-color: var(--accent);
 }
 
-.scale-option:has(:focus-visible) {
+.option:has(:focus-visible) {
   outline: 2px solid currentcolor;
   outline-offset: 2px;
 }
@@ -344,6 +361,10 @@ main {
 
   .level-slider .ant-slider-track {
     transition: width 200ms ease, background-color 400ms ease;
+  }
+
+  .settings-dialog[open] {
+    animation: fade-in 200ms ease-out;
   }
 
   .fade-in {
