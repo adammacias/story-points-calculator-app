@@ -3,12 +3,14 @@ import { Estimate, Scale, getMatrix, getStatus } from '@/lib/estimate'
 import { Dictionary } from '@/lib/i18n'
 
 type ScaleTableProps = {
-  estimate: Estimate;
+  estimates: Estimate[];
   scale: Scale;
   messages: Dictionary;
+  // Um texto curto embaixo dos pontos, como as iniciais de quem votou ali.
+  getNote?: (estimate: Estimate) => string;
 };
 
-export const ScaleTable: React.FC<ScaleTableProps> = ({ estimate, scale, messages }) => (
+export const ScaleTable: React.FC<ScaleTableProps> = ({ estimates, scale, messages, getNote }) => (
   <table className="scale-table">
     <caption className="sr-only">{messages.scaleTitle}</caption>
     <thead>
@@ -20,7 +22,7 @@ export const ScaleTable: React.FC<ScaleTableProps> = ({ estimate, scale, message
           <th
             key={level}
             scope="col"
-            className={complexity === estimate.complexity ? 'scale-current-header' : ''}
+            className={estimates.some((estimate) => estimate.complexity === complexity) ? 'scale-current-header' : ''}
           >
             <span className="scale-column-label">{level}</span>
           </th>
@@ -32,12 +34,14 @@ export const ScaleTable: React.FC<ScaleTableProps> = ({ estimate, scale, message
         <tr key={messages.levels[uncertainty]}>
           <th
             scope="row"
-            className={`text-left ${uncertainty === estimate.uncertainty ? 'scale-current-header' : ''}`}
+            className={`text-left ${estimates.some((estimate) => estimate.uncertainty === uncertainty) ? 'scale-current-header' : ''}`}
           >
             {messages.levels[uncertainty]}
           </th>
           {row.map((points, complexity) => {
-            const isCurrent = uncertainty === estimate.uncertainty && complexity === estimate.complexity
+            const isCurrent = estimates.some((estimate) =>
+              estimate.uncertainty === uncertainty && estimate.complexity === complexity)
+            const note = getNote?.({ uncertainty, complexity })
 
             return (
               <td
@@ -46,6 +50,7 @@ export const ScaleTable: React.FC<ScaleTableProps> = ({ estimate, scale, message
                 className={`scale-cell ${STATUS_COLORS[getStatus({ uncertainty, complexity })]}`}
               >
                 {points.toLocaleString(messages.htmlLang)}
+                {note && <span className="scale-note">{note}</span>}
               </td>
             )
           })}

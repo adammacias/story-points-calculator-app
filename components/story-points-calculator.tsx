@@ -4,15 +4,16 @@ import React, { useEffect, useRef, useState } from 'react';
 import { SaveOutlined } from '@ant-design/icons';
 
 import { CopyButton } from '@/components/copy-button'
+import { EstimateResult } from '@/components/estimate-result'
 import { HistoryDialog } from '@/components/history-dialog'
 import { LanguageSwitch } from '@/components/language-switch'
-import { LevelSlider } from '@/components/level-slider'
+import { LevelFields } from '@/components/level-fields'
 import { ScaleTable } from '@/components/scale-table'
 import { SettingsDialog } from '@/components/settings-dialog'
 import { STATUS_COLORS } from '@/components/status-colors'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { useBrowserStore } from '@/lib/browser-store'
-import { getAdvice, getPoints, getStatus, getStep } from '@/lib/estimate'
+import { getPoints, getStatus } from '@/lib/estimate'
 import { addEntry, historyStore } from '@/lib/history'
 import { DICTIONARIES, LOCALE_PATHS, Locale } from '@/lib/i18n'
 import { ScaleId, getScale, isCustomScaleId } from '@/lib/scale'
@@ -23,9 +24,6 @@ import { useHydrated } from '@/lib/use-hydrated'
 
 // O Safari limita quantas vezes por minuto a URL pode mudar.
 const URL_DELAY_MS = 300
-
-// Um ícone para cada posição da escala.
-const STEP_ICONS = ['🛴', '🚲', '🛵', '🚗', '🚛', '🚤', '🚁', '🛩', '🚀']
 
 type StoryPointsCalculatorProps = {
   locale: Locale;
@@ -158,17 +156,7 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
         className={`result grid content-center gap-2 px-6 py-8 ${STATUS_COLORS[status]}`}
         style={{ gridArea: 'result' }}
       >
-        <p key={`icon-${getStep(formData)}`} aria-hidden className="pop-in leading-normal text-7xl sm:text-8xl">
-          {STEP_ICONS[getStep(formData)]}
-        </p>
-        <p key={`points-${result}`} className="fade-in text-4xl font-bold leading-normal sm:text-5xl">
-          {messages.points(result)}
-        </p>
-        {getAdvice(formData).map((advice) => (
-          <p key={advice} className="fade-in max-w-2xl mx-auto text-xl leading-snug sm:text-3xl">
-            {messages.advice[advice]}
-          </p>
-        ))}
+        <EstimateResult estimate={formData} scale={scale} messages={messages} />
       </section>
 
       <div
@@ -205,39 +193,7 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
             />
           )}
 
-          <div>
-            <p className="mb-4 text-2xl">
-              {messages.uncertainty}: <strong key={formData.uncertainty} className="inline-block fade-in">{messages.levels[formData.uncertainty]}</strong>
-            </p>
-            <LevelSlider
-              label={messages.uncertainty}
-              decreaseLabel={messages.decrease.uncertainty}
-              increaseLabel={messages.increase.uncertainty}
-              value={formData.uncertainty}
-              describe={level => `${messages.levels[level]}. ${messages.levelExamples.uncertainty[level]}`}
-              onChange={uncertainty => updateEstimate({ uncertainty })}
-            />
-            <p key={`example-${formData.uncertainty}`} className="mt-4 text-base text-gray-600 fade-in dark:text-gray-400 min-h-12 lg:min-h-6">
-              {messages.levelExamples.uncertainty[formData.uncertainty]}
-            </p>
-          </div>
-
-          <div>
-            <p className="mb-4 text-2xl">
-              {messages.complexity}: <strong key={formData.complexity} className="inline-block fade-in">{messages.levels[formData.complexity]}</strong>
-            </p>
-            <LevelSlider
-              label={messages.complexity}
-              decreaseLabel={messages.decrease.complexity}
-              increaseLabel={messages.increase.complexity}
-              value={formData.complexity}
-              describe={level => `${messages.levels[level]}. ${messages.levelExamples.complexity[level]}`}
-              onChange={complexity => updateEstimate({ complexity })}
-            />
-            <p key={`example-${formData.complexity}`} className="mt-4 text-base text-gray-600 fade-in dark:text-gray-400 min-h-12 lg:min-h-6">
-              {messages.levelExamples.complexity[formData.complexity]}
-            </p>
-          </div>
+          <LevelFields estimate={formData} messages={messages} onChange={updateEstimate} />
 
           <div className="flex flex-wrap justify-center gap-3">
             <CopyButton
@@ -261,7 +217,7 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
           </div>
         </div>
 
-        {showTable && <ScaleTable estimate={formData} scale={scale} messages={messages} />}
+        {showTable && <ScaleTable estimates={[formData]} scale={scale} messages={messages} />}
       </div>
     </main>
   );

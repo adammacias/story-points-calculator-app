@@ -96,6 +96,12 @@ body {
   color: var(--foreground);
 }
 
+/* `aria-disabled` mantém o foco do teclado no botão. */
+.button[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 .button:focus-visible {
   outline: 2px solid currentcolor;
   outline-offset: 2px;
@@ -275,6 +281,34 @@ body {
   background: var(--foreground);
   color: var(--background);
   font-size: 18px;
+  font-weight: 700;
+}
+
+/* Quem votou ali. */
+.scale-cell:has(.scale-note) {
+  line-height: 1.1;
+}
+
+.scale-note {
+  display: block;
+  padding: 0 2px;
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  background: var(--accent-soft);
+  font-size: 13px;
   font-weight: 700;
 }
 
