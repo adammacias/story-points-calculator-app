@@ -4,9 +4,9 @@ import { DEFAULT_SCALE, MAX_LEVEL } from './estimate'
 import { DEFAULT_SCALE_ID, PRESETS, PRESET_IDS, getCustomScaleId, getScale, isScaleId } from './scale'
 
 describe('escalas prontas', () => {
-  it('começa em Fibonacci', () => {
-    expect(DEFAULT_SCALE_ID).toBe('fibonacci')
-    expect(PRESETS.fibonacci).toBe(DEFAULT_SCALE)
+  it('começa em Planning Poker', () => {
+    expect(DEFAULT_SCALE_ID).toBe('poker')
+    expect(PRESETS.poker).toBe(DEFAULT_SCALE)
   })
 
   it.each(PRESET_IDS)('%s tem um valor crescente para cada soma de níveis', (id) => {

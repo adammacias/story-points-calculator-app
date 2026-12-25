@@ -1,14 +1,14 @@
 import { createBrowserStore } from './browser-store'
 import { DEFAULT_SCALE, Scale } from './estimate'
 
-export type PresetId = 'fibonacci' | 'poker' | 'half' | 'double' | 'linear';
+export type PresetId = 'poker' | 'fibonacci' | 'half' | 'double' | 'linear';
 
 // A escala personalizada é identificada pelos próprios valores, como "1-2-3-5-8-13-21-34-55".
 export type CustomScaleId = `${number}-${string}`;
 
 export type ScaleId = PresetId | CustomScaleId;
 
-export const DEFAULT_SCALE_ID: ScaleId = 'fibonacci'
+export const DEFAULT_SCALE_ID: ScaleId = 'poker'
 
 export const MIN_POINTS = 0.1
 
@@ -17,8 +17,8 @@ export const MAX_POINTS = 999
 // Links e histórico guardam só o nome da escala, então mudar valores daqui
 // muda estimativas já feitas. Para outros valores, crie uma escala nova.
 export const PRESETS: Record<PresetId, Scale> = {
-  fibonacci: DEFAULT_SCALE,
-  poker: [1, 2, 3, 5, 8, 13, 20, 40, 100],
+  poker: DEFAULT_SCALE,
+  fibonacci: [1, 2, 3, 5, 8, 13, 21, 34, 55],
   half: [0.5, 1, 2, 3, 5, 8, 13, 20, 40],
   double: [1, 2, 4, 8, 16, 32, 64, 128, 256],
   linear: [1, 2, 3, 4, 5, 6, 7, 8, 9],

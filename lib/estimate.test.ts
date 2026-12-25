@@ -12,7 +12,7 @@ describe('getPoints', () => {
     [1, 2, 5],
     [2, 2, 8],
     [3, 1, 8],
-    [4, 4, 55],
+    [4, 4, 100],
   ])('incerteza %i e complexidade %i = %i pontos', (uncertainty, complexity, points) => {
     expect(getPoints({ uncertainty, complexity })).toBe(points)
   })
@@ -21,9 +21,9 @@ describe('getPoints', () => {
     expect(getMatrix(DEFAULT_SCALE)).toEqual([
       [1, 2, 3, 5, 8],
       [2, 3, 5, 8, 13],
-      [3, 5, 8, 13, 21],
-      [5, 8, 13, 21, 34],
-      [8, 13, 21, 34, 55],
+      [3, 5, 8, 13, 20],
+      [5, 8, 13, 20, 40],
+      [8, 13, 20, 40, 100],
     ])
   })
 

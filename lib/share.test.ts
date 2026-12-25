@@ -8,7 +8,7 @@ const levels = Array.from({ length: MAX_LEVEL + 1 }, (_, level) => level)
 
 describe('link da estimativa', () => {
   it('conta os níveis de 1 a 5', () => {
-    expect(buildHash({ uncertainty: 0, complexity: 4, task: '', scaleId: DEFAULT_SCALE_ID })).toBe('#u=1&c=5&s=fibonacci')
+    expect(buildHash({ uncertainty: 0, complexity: 4, task: '', scaleId: DEFAULT_SCALE_ID })).toBe('#u=1&c=5&s=poker')
   })
 
   it('volta à mesma estimativa em todas as combinações', () => {

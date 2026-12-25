@@ -6,7 +6,7 @@ Estime tarefas em story points a partir de duas perguntas simples: **quanta ince
 
 ![Calculadora no desktop mostrando 5 pontos](docs/desktop.png)
 
-<img src="docs/celular.png" alt="Calculadora no celular mostrando 55 pontos" width="260">
+<img src="docs/celular.png" alt="Calculadora no celular mostrando 100 pontos" width="260">
 
 ## O problema
 
@@ -14,15 +14,15 @@ Em uma estimativa, é comum cada pessoa chegar a um número sem conseguir explic
 
 ## Como funciona
 
-Cada critério tem cinco níveis, de "Mínima" a "Máxima", com um exemplo para cada um. A combinação dos dois define a pontuação, na escala de Fibonacci:
+Cada critério tem cinco níveis, de "Mínima" a "Máxima", com um exemplo para cada um. A combinação dos dois define a pontuação, na escala do Planning Poker, uma Fibonacci adaptada:
 
 | Incerteza ↓ / Complexidade → | Mínima | Pouca | Moderada | Extrema | Máxima |
 | --- | --- | --- | --- | --- | --- |
 | **Mínima** | 1 | 2 | 3 | 5 | 8 |
 | **Pouca** | 2 | 3 | 5 | 8 | 13 |
-| **Moderada** | 3 | 5 | 8 | 13 | 21 |
-| **Extrema** | 5 | 8 | 13 | 21 | 34 |
-| **Máxima** | 8 | 13 | 21 | 34 | 55 |
+| **Moderada** | 3 | 5 | 8 | 13 | 20 |
+| **Extrema** | 5 | 8 | 13 | 20 | 40 |
+| **Máxima** | 8 | 13 | 20 | 40 | 100 |
 
 A mesma tabela aparece no app, com a posição atual destacada. Além da pontuação, o app sugere o próximo passo:
 
@@ -36,8 +36,8 @@ A tabela usa nove valores, um para cada soma de níveis. Na engrenagem, o time e
 
 | Escala | Valores |
 | --- | --- |
-| **Fibonacci** (inicial) | 1, 2, 3, 5, 8, 13, 21, 34, 55 |
-| **Planning Poker** | 1, 2, 3, 5, 8, 13, 20, 40, 100 |
+| **Planning Poker** (inicial) | 1, 2, 3, 5, 8, 13, 20, 40, 100 |
+| **Fibonacci** | 1, 2, 3, 5, 8, 13, 21, 34, 55 |
 | **Com meio ponto** | 0,5, 1, 2, 3, 5, 8, 13, 20, 40 |
 | **Dobrando** | 1, 2, 4, 8, 16, 32, 64, 128, 256 |
 | **De 1 a 9** | 1, 2, 3, 4, 5, 6, 7, 8, 9 |
