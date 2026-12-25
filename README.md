@@ -28,10 +28,15 @@ Além da pontuação, o app sugere o próximo passo:
 - **Dividir**, quando a tarefa tem 13 pontos ou mais.
 - **Simplificar**, quando a complexidade é extrema ou máxima, mas a tarefa tem menos de 13 pontos.
 
+## Idiomas e temas
+
+O app está em inglês em `/` e em português em `/pt-br/`. Quem abre `/` com o navegador em português vai direto para `/pt-br/`, e a escolha feita no botão de idioma fica salva. O tema claro ou escuro segue o sistema até a pessoa trocar.
+
 ## Decisões técnicas
 
 - **Regra separada da tela:** o cálculo fica em `lib/estimate.ts`, sem depender de React, e é coberto por testes.
 - **Sem servidor nem banco de dados:** a página é estática e as estimativas não saem do navegador.
+- **Idioma detectado no navegador:** as páginas continuam estáticas, e os textos ficam reunidos em `lib/i18n.ts`.
 - **Acessibilidade:** os controles funcionam pelo teclado e têm nome e descrição para leitores de tela.
 
 Feito com Next.js, React, TypeScript, Ant Design, Tailwind CSS e Vitest.

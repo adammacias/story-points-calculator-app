@@ -1,14 +1,14 @@
 import { ImageResponse } from 'next/og'
 
-export const alt = 'Calculadora de Story Points: incerteza e complexidade viram pontos'
-export const size = { width: 1200, height: 630 }
-export const contentType = 'image/png'
+import { DICTIONARIES, Locale } from './i18n'
 
 const POINTS = [1, 2, 3, 5, 8, 13, 20, 40, 100]
 
 const getColor = (points: number) => (points >= 13 ? '#fecaca' : '#bbf7d0')
 
-export default function OpengraphImage() {
+export const renderOpengraphImage = (locale: Locale) => {
+  const { title, tagline } = DICTIONARIES[locale]
+
   return new ImageResponse(
     (
       <div
@@ -23,9 +23,9 @@ export default function OpengraphImage() {
           color: '#111827',
         }}
       >
-        <div style={{ fontSize: 76 }}>Calculadora de Story Points</div>
+        <div style={{ fontSize: 76 }}>{title}</div>
         <div style={{ marginTop: 20, fontSize: 34, color: '#4b5563' }}>
-          Ajuste incerteza e complexidade e descubra o tamanho da tarefa.
+          {tagline}
         </div>
         <div style={{ display: 'flex', gap: 16, marginTop: 72 }}>
           {POINTS.map((points) => (
@@ -48,6 +48,6 @@ export default function OpengraphImage() {
         </div>
       </div>
     ),
-    size
+    { width: 1200, height: 630 }
   )
 }
