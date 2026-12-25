@@ -43,7 +43,7 @@ export const HistoryList: React.FC<HistoryListProps> = ({ messages, onOpen }) =>
                     {formatDate(entry.savedAt)}
                   </span>
                 </span>
-                <strong className="shrink-0">{messages.points(getPoints(entry))}</strong>
+                <strong className="shrink-0">{messages.points(getPoints(entry, entry.scale))}</strong>
               </button>
               <button
                 type="button"

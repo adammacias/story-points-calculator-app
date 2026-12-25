@@ -27,8 +27,14 @@ Cada critério tem cinco níveis, de "Mínima" a "Máxima", com um exemplo para 
 A mesma tabela aparece no app, com a posição atual destacada. Além da pontuação, o app sugere o próximo passo:
 
 - **Refinar**, quando a incerteza é extrema ou máxima.
-- **Dividir**, quando a tarefa tem 13 pontos ou mais.
+- **Dividir**, quando a tarefa tem 13 pontos ou mais na escala padrão.
 - **Simplificar**, quando a complexidade é extrema ou máxima, mas a tarefa tem menos de 13 pontos.
+
+## Escala do time
+
+A tabela usa nove valores, um para cada soma de níveis. O time pode trocar esses valores em "Ajustar escala do time", e a tabela acima continua como padrão. As sugestões seguem a posição na escala: dividir aparece a partir do sexto valor.
+
+A escala fica salva no navegador e vai junto nos links. Quem abre uma estimativa com outra escala vê um aviso e pode adotá-la ou usar a sua.
 
 ## Compartilhar
 

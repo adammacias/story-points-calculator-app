@@ -7,29 +7,23 @@ import { ConfigProvider, Slider, SliderSingleProps } from 'antd';
 import { CopyButton } from '@/components/copy-button'
 import { HistoryList } from '@/components/history-list'
 import { LanguageSwitch } from '@/components/language-switch'
+import { ScaleEditor } from '@/components/scale-editor'
 import { ScaleTable } from '@/components/scale-table'
 import { STATUS_COLORS } from '@/components/status-colors'
 import { ThemeToggle } from '@/components/theme-toggle'
-import { Estimate, MAX_LEVEL, getAdvice, getPoints, getStatus } from '@/lib/estimate'
+import { useBrowserStore } from '@/lib/browser-store'
+import { MAX_LEVEL, Scale, getAdvice, getPoints, getStatus, getStep } from '@/lib/estimate'
 import { addEntry, historyStore } from '@/lib/history'
 import { DICTIONARIES, LOCALE_PATHS, Locale } from '@/lib/i18n'
-import { DEFAULT_ESTIMATE, MAX_TASK_LENGTH, SharedEstimate, buildHash, parseHash } from '@/lib/share'
+import { isSameScale, scaleStore } from '@/lib/scale'
+import { MAX_TASK_LENGTH, SharedEstimate, buildHash, parseHash } from '@/lib/share'
 import { useHydrated } from '@/lib/use-hydrated'
 
 // O Safari limita quantas vezes por minuto a URL pode mudar.
 const URL_DELAY_MS = 300
 
-const POINT_ICONS = new Map([
-  [1, '🛴'],
-  [2, '🚲'],
-  [3, '🛵'],
-  [5, '🚗'],
-  [8, '🚛'],
-  [13, '🚤'],
-  [20, '🚁'],
-  [40, '🛩'],
-  [100, '🚀'],
-])
+// Um ícone para cada posição da escala.
+const STEP_ICONS = ['🛴', '🚲', '🛵', '🚗', '🚛', '🚤', '🚁', '🛩', '🚀']
 
 // Variáveis CSS deixam o slider trocar de tema junto com a página.
 const SLIDER_THEME = {
@@ -48,8 +42,15 @@ type StoryPointsCalculatorProps = {
   locale: Locale;
 };
 
+// Sem escala própria, a estimativa segue a escala do time salva no navegador.
+type FormData = Omit<SharedEstimate, 'scale'> & {
+  scale: Scale | null;
+};
+
+const EMPTY_FORM: FormData = { uncertainty: 0, complexity: 0, task: '', scale: null }
+
 type CalculatorProps = StoryPointsCalculatorProps & {
-  initialEstimate: SharedEstimate;
+  initialEstimate: FormData;
 };
 
 const IconSlider: React.FC<SliderSingleProps> = (props) => {
@@ -78,15 +79,21 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
 
   const task = formData.task.trim()
 
-  const hash = buildHash(formData)
+  const teamScale = useBrowserStore(scaleStore)
+
+  const scale = formData.scale ?? teamScale
+
+  const hash = buildHash({ ...formData, scale })
+
+  const emptyHash = buildHash({ ...EMPTY_FORM, scale: teamScale })
 
   useEffect(() => {
-    const isUntouched = !location.hash && hash === buildHash(DEFAULT_ESTIMATE)
+    const isUntouched = !location.hash && hash === emptyHash
     if (isUntouched || location.hash === hash) return
 
     const timer = setTimeout(() => history.replaceState(null, '', hash), URL_DELAY_MS)
     return () => clearTimeout(timer)
-  }, [hash])
+  }, [hash, emptyHash])
 
   // Um link colado na mesma aba só troca o hash, sem recarregar a página.
   useEffect(() => {
@@ -99,7 +106,7 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
     return () => window.removeEventListener('hashchange', handleHashChange)
   }, [])
 
-  const updateEstimate = (changes: Partial<SharedEstimate>) => {
+  const updateEstimate = (changes: Partial<FormData>) => {
     setFormData({ ...formData, ...changes });
     setIsSaved(false)
   };
@@ -108,16 +115,21 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
     event.preventDefault()
     if (!task) return
 
-    historyStore.write(addEntry(historyStore.read(), { ...formData, task, savedAt: Date.now() }))
+    historyStore.write(addEntry(historyStore.read(), { ...formData, task, scale, savedAt: Date.now() }))
     setIsSaved(true)
   }
 
-  const handleOpen = ({ uncertainty, complexity, task }: SharedEstimate) => {
-    updateEstimate({ uncertainty, complexity, task })
+  const handleOpen = ({ uncertainty, complexity, task, scale }: SharedEstimate) => {
+    updateEstimate({ uncertainty, complexity, task, scale })
     window.scrollTo({ top: 0 })
   }
 
-  const result = getPoints(formData)
+  const handleSaveScale = (newScale: Scale) => {
+    scaleStore.write(newScale)
+    updateEstimate({ scale: null })
+  }
+
+  const result = getPoints(formData, scale)
 
   const status = getStatus(formData)
 
@@ -144,8 +156,8 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
         className={`result grid content-center gap-2 px-6 py-8 ${STATUS_COLORS[status]}`}
         style={{ gridArea: 'result' }}
       >
-        <p key={`icon-${result}`} aria-hidden className="pop-in leading-normal text-7xl sm:text-8xl">
-          {POINT_ICONS.get(result)}
+        <p key={`icon-${getStep(formData)}`} aria-hidden className="pop-in leading-normal text-7xl sm:text-8xl">
+          {STEP_ICONS[getStep(formData)]}
         </p>
         <p key={`points-${result}`} className="fade-in text-4xl font-bold leading-normal sm:text-5xl">
           {messages.points(result)}
@@ -158,9 +170,21 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
       </section>
 
       <div
-        className="grid items-center w-full max-w-[800px] gap-10 px-6 py-8 justify-self-center lg:max-w-6xl lg:grid-cols-2 lg:gap-16"
+        className="grid items-start w-full max-w-[800px] gap-10 px-6 py-8 justify-self-center lg:max-w-6xl lg:grid-cols-2 lg:gap-16"
         style={{ gridArea: 'form' }}
       >
+        {!isSameScale(scale, teamScale) && (
+          <div className="flex flex-wrap items-center justify-center gap-3 lg:col-span-2">
+            <p role="status">{messages.otherScale}</p>
+            <button type="button" className="button" onClick={() => handleSaveScale(scale)}>
+              {messages.adoptScale}
+            </button>
+            <button type="button" className="button" onClick={() => updateEstimate({ scale: null })}>
+              {messages.useMyScale}
+            </button>
+          </div>
+        )}
+
         <form className="grid content-center min-w-0 gap-8 sm:gap-10" onSubmit={handleSave}>
           <div>
             <p className="mb-4 text-2xl">
@@ -228,7 +252,10 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
           </div>
         </form>
 
-        <ScaleTable estimate={formData} messages={messages} />
+        <div className="min-w-0">
+          <ScaleTable estimate={formData} scale={scale} messages={messages} />
+          <ScaleEditor scale={scale} messages={messages} onSave={handleSaveScale} />
+        </div>
 
         <HistoryList messages={messages} onOpen={handleOpen} />
       </div>
@@ -245,7 +272,7 @@ export const StoryPointsCalculator: React.FC<StoryPointsCalculatorProps> = ({ lo
     <Calculator
       key={isHydrated ? 'browser' : 'static'}
       locale={locale}
-      initialEstimate={linkEstimate ?? DEFAULT_ESTIMATE}
+      initialEstimate={linkEstimate ?? EMPTY_FORM}
     />
   )
 }

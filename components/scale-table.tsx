@@ -1,13 +1,14 @@
 import { STATUS_COLORS } from '@/components/status-colors'
-import { Estimate, MATRIX, getStatus } from '@/lib/estimate'
+import { Estimate, Scale, getMatrix, getStatus } from '@/lib/estimate'
 import { Dictionary } from '@/lib/i18n'
 
 type ScaleTableProps = {
   estimate: Estimate;
+  scale: Scale;
   messages: Dictionary;
 };
 
-export const ScaleTable: React.FC<ScaleTableProps> = ({ estimate, messages }) => (
+export const ScaleTable: React.FC<ScaleTableProps> = ({ estimate, scale, messages }) => (
   <table className="scale-table">
     <caption className="mb-3 text-lg font-medium">{messages.scaleTitle}</caption>
     <thead>
@@ -27,7 +28,7 @@ export const ScaleTable: React.FC<ScaleTableProps> = ({ estimate, messages }) =>
       </tr>
     </thead>
     <tbody>
-      {MATRIX.map((row, uncertainty) => (
+      {getMatrix(scale).map((row, uncertainty) => (
         <tr key={messages.levels[uncertainty]}>
           <th
             scope="row"
@@ -44,7 +45,7 @@ export const ScaleTable: React.FC<ScaleTableProps> = ({ estimate, messages }) =>
                 aria-current={isCurrent || undefined}
                 className={`scale-cell ${STATUS_COLORS[getStatus({ uncertainty, complexity })]}`}
               >
-                {points}
+                {points.toLocaleString(messages.htmlLang)}
               </td>
             )
           })}

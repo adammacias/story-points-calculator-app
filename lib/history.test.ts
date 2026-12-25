@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest'
 
+import { DEFAULT_SCALE } from './estimate'
 import { HistoryEntry, MAX_ENTRIES, addEntry, parseHistory, removeEntry } from './history'
 
 const entry = (savedAt: number, task = 'Login'): HistoryEntry =>
-  ({ task, savedAt, uncertainty: 1, complexity: 2 })
+  ({ task, savedAt, uncertainty: 1, complexity: 2, scale: DEFAULT_SCALE })
 
 describe('histórico', () => {
   it('põe a estimativa mais recente primeiro', () => {
@@ -28,7 +29,7 @@ describe('histórico', () => {
   })
 
   it('ignora o que não for uma estimativa válida', () => {
-    const invalid = [null, 'x', {}, { ...entry(1), uncertainty: 9 }, { ...entry(1), task: 1 }]
+    const invalid = [null, 'x', {}, { ...entry(1), uncertainty: 9 }, { ...entry(1), task: 1 }, { ...entry(1), scale: [1] }]
 
     expect(parseHistory([...invalid, entry(1)])).toEqual([entry(1)])
     expect(parseHistory({})).toEqual([])
