@@ -12,6 +12,7 @@ export type Dictionary = {
   toggleTheme: string;
   settings: string;
   close: string;
+  table: string;
   features: string;
   featuresHint: string;
   result: string;
@@ -80,6 +81,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     toggleTheme: 'Toggle light and dark theme',
     settings: 'Settings',
     close: 'Close',
+    table: 'Points table',
     features: 'Features',
     featuresHint: 'Turning the history off does not delete saved estimates.',
     result: 'Result',
@@ -147,6 +149,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     toggleTheme: 'Alternar tema claro e escuro',
     settings: 'Ajustes',
     close: 'Fechar',
+    table: 'Tabela de pontos',
     features: 'Funcionalidades',
     featuresHint: 'Desativar o histórico não apaga as estimativas salvas.',
     result: 'Resultado',

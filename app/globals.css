@@ -289,6 +289,15 @@ body {
   font-weight: 700;
 }
 
+/* Em telas pequenas os pontos descem para dar espaço ao título. */
+@media (max-width: 479px) {
+  .history-entry {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}
+
 /* Em telas pequenas os nomes das colunas não cabem deitados. */
 @media (max-width: 639px) {
   .scale-column-label {

@@ -1,6 +1,6 @@
 "use client";
 
-import { EditOutlined, HistoryOutlined, SettingOutlined } from '@ant-design/icons'
+import { EditOutlined, HistoryOutlined, SettingOutlined, TableOutlined } from '@ant-design/icons'
 import { useRef } from 'react'
 
 import { Dialog } from '@/components/dialog'
@@ -54,6 +54,13 @@ export const SettingsDialog: React.FC<SettingsDialogProps> = ({ scaleId, message
               onChange={event => settingsStore.write({ ...settings, showHistory: event.target.checked })}
               label={messages.history}
               icon={<HistoryOutlined aria-hidden />}
+            />
+            <OptionCard
+              type="checkbox"
+              checked={settings.showTable}
+              onChange={event => settingsStore.write({ ...settings, showTable: event.target.checked })}
+              label={messages.table}
+              icon={<TableOutlined aria-hidden />}
             />
           </div>
           <p className="mt-3 text-sm text-gray-600 dark:text-gray-400">{messages.featuresHint}</p>

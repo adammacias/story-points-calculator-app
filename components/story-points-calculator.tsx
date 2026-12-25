@@ -50,7 +50,7 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
 
   const taskRef = useRef<HTMLInputElement>(null)
 
-  const { showTask, showHistory } = useBrowserStore(settingsStore)
+  const { showTask, showHistory, showTable } = useBrowserStore(settingsStore)
 
   const task = showTask ? formData.task.trim() : ''
 
@@ -148,7 +148,7 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
       </section>
 
       <div
-        className="grid content-start w-full max-w-[640px] gap-10 px-6 py-8 justify-self-center lg:px-10 lg:pt-20"
+        className="grid content-start lg:content-center w-full max-w-[640px] gap-10 px-6 py-8 justify-self-center lg:px-10 lg:pt-20"
         style={{ gridArea: 'form' }}
       >
         {scaleId !== teamScaleId && (
@@ -251,7 +251,7 @@ const Calculator: React.FC<CalculatorProps> = ({ locale, initialEstimate }) => {
           )}
         </div>
 
-        <ScaleTable estimate={formData} scale={scale} messages={messages} />
+        {showTable && <ScaleTable estimate={formData} scale={scale} messages={messages} />}
       </div>
     </main>
   );
