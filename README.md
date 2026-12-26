@@ -6,7 +6,7 @@
 
 Estimate tasks in story points by answering two simple questions: **how much uncertainty** is there, and **how complex** is the work?
 
-**[Open the calculator](https://story-points-calculator.macias.dev/)**
+**[Open the calculator](https://points.macias.dev/)**
 
 ![Calculator on desktop showing 5 points](docs/desktop-en.png)
 
