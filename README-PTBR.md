@@ -6,7 +6,7 @@
 
 Estime tarefas em story points a partir de duas perguntas simples: **quanta incerteza** existe e **quão complexa** é a entrega.
 
-**[Abrir a calculadora](https://story-points-calculator.macias.dev/pt-br/)**
+**[Abrir a calculadora](https://points.macias.dev/pt-br/)**
 
 ![Calculadora no desktop mostrando 5 pontos](docs/desktop.png)
 

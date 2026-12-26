@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { CLOSE_CODES, ClientMessage, RoomView, ServerMessage } from '../../lib/room'
 
-const ORIGIN = 'https://story-points-calculator.macias.dev'
+const ORIGIN = 'https://points.macias.dev'
 
 const GUEST_KEY = 'guest-key-0123456789'
 
@@ -186,11 +186,13 @@ describe('proteções', () => {
   })
 
   it.each([
+    ['https://story-points-calculator.macias.dev', 201],
     ['https://story-points-calculator-app-git-feat-x-adam-macias.vercel.app', 201],
     ['http://localhost:3000', 201],
     ['https://outro.com', 403],
     ['https://story-points-calculator-app-x.outro.com/-adam-macias.vercel.app', 403],
     ['https://story-points-calculator.macias.dev.outro.com', 403],
+    ['https://points.macias.dev.outro.com', 403],
     ['', 403],
   ])('origem %s recebe %i', async (origin, status) => {
     const init = { method: 'POST', body: JSON.stringify({ scaleId: 'poker' }) }
