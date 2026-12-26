@@ -11,6 +11,7 @@
   "vars": {
     // Sites que podem usar as salas. O asterisco cobre as prévias da Vercel.
     "ALLOWED_ORIGINS": [
+      "https://points.macias.dev",
       "https://story-points-calculator.macias.dev",
       "https://story-points-calculator-app.vercel.app",
       "https://story-points-calculator-app-*-adam-macias.vercel.app",
